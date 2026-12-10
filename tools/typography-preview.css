@@ -1,0 +1,291 @@
+/**
+ * Local-only styles for the typography system preview.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.nz-typo-preview {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(196, 30, 58, 0.05), transparent 34%),
+    var(--nz-gradient-surface-soft, linear-gradient(180deg, #f7f9fc 0%, #fff 100%));
+  color: var(--nz-color-text-primary, #121826);
+  font-family: var(--nz-font-body);
+  line-height: var(--nz-leading-relaxed);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.nz-tp-wrap {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.25rem 0 4rem;
+}
+
+.nz-tp-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--nz-color-warning-border, #f0d59a);
+  border-radius: var(--nz-radius-md, 12px);
+  background: var(--nz-color-warning-bg, #fff8e8);
+  color: var(--nz-color-warning, #8a5a00);
+  font-size: var(--nz-font-size-helper);
+  font-weight: var(--nz-font-weight-semibold);
+}
+
+.nz-tp-hero {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--nz-color-border, #e6ebf2);
+}
+
+.nz-tp-brand img {
+  width: min(170px, 46vw);
+  height: auto;
+  display: block;
+}
+
+.nz-tp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.nz-tp-chip {
+  display: inline-flex;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--nz-color-border, #e6ebf2);
+  border-radius: var(--nz-radius-sm, 10px);
+  background: var(--nz-color-surface-white, #fff);
+  color: var(--nz-color-text-secondary, #3a4556);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.nz-tp-section {
+  margin: 0 0 2.5rem;
+}
+
+.nz-tp-section > h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--nz-font-display);
+  font-size: var(--nz-font-size-h3);
+  font-weight: var(--nz-font-weight-bold);
+  letter-spacing: var(--nz-tracking-heading);
+  color: var(--nz-color-primary, #0b1526);
+}
+
+.nz-tp-section > p.nz-tp-desc {
+  margin: 0 0 1.15rem;
+  color: var(--nz-color-text-muted, #5f6b7a);
+  font-size: var(--nz-font-size-body-sm);
+  max-width: var(--nz-measure);
+}
+
+.nz-tp-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.nz-tp-card {
+  border: 1px solid var(--nz-color-border, #e6ebf2);
+  border-radius: var(--nz-radius-md, 12px);
+  background: var(--nz-color-surface-card, #fff);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--nz-shadow-xs, 0 1px 2px rgba(11, 21, 38, 0.04));
+  overflow-wrap: anywhere;
+}
+
+.nz-tp-card .nz-tp-tag {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--nz-color-text-subtle, #7a8494);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nz-tp-scale .nz-tp-card h1,
+.nz-tp-scale .nz-tp-card h2,
+.nz-tp-scale .nz-tp-card h3,
+.nz-tp-scale .nz-tp-card h4,
+.nz-tp-scale .nz-tp-card h5,
+.nz-tp-scale .nz-tp-card h6,
+.nz-tp-scale .nz-tp-card p {
+  margin: 0;
+}
+
+.nz-tp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.nz-tp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.nz-tp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+}
+
+.nz-tp-nav a {
+  color: var(--nz-color-primary, #0b1526);
+  text-decoration: none;
+}
+
+.nz-tp-nav a:hover {
+  color: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-tp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.nz-tp-btn {
+  appearance: none;
+  border: 1px solid var(--nz-color-primary, #0b1526);
+  border-radius: var(--nz-radius-sm, 10px);
+  background: var(--nz-color-primary, #0b1526);
+  color: var(--nz-color-text-inverse, #fff);
+  padding: 0.7rem 1.05rem;
+  cursor: pointer;
+}
+
+.nz-tp-btn.is-accent {
+  background: var(--nz-color-accent, #c41e3a);
+  border-color: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-tp-btn.is-ghost {
+  background: transparent;
+  color: var(--nz-color-primary, #0b1526);
+}
+
+.nz-tp-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.nz-tp-stat-card strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.nz-tp-stat-card span {
+  color: var(--nz-color-text-muted, #5f6b7a);
+  font-size: var(--nz-font-size-body-sm);
+}
+
+.nz-tp-form {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 28rem;
+}
+
+.nz-tp-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.nz-tp-form input,
+.nz-tp-form textarea,
+.nz-tp-form select {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--nz-color-border-strong, #dbe2ec);
+  border-radius: var(--nz-radius-sm, 10px);
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-size: var(--nz-font-size-body);
+  color: var(--nz-color-text-primary, #121826);
+  background: var(--nz-color-surface-white, #fff);
+}
+
+.nz-tp-weights {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.nz-tp-weights p {
+  margin: 0;
+  font-family: var(--nz-font-display);
+  font-size: 1.25rem;
+  color: var(--nz-color-primary, #0b1526);
+}
+
+.nz-tp-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.nz-tp-compare .nz-tp-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--nz-color-text-muted, #5f6b7a);
+  font-family: var(--nz-font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.nz-tp-stress {
+  max-width: 100%;
+}
+
+.nz-tp-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--nz-color-border, #e6ebf2);
+  color: var(--nz-color-text-subtle, #7a8494);
+  font-size: var(--nz-font-size-helper);
+}
+
+.nz-tp-viewport-note {
+  margin-top: 0.75rem;
+  color: var(--nz-color-text-muted, #5f6b7a);
+  font-size: var(--nz-font-size-helper);
+}
+
+@media (max-width: 900px) {
+  .nz-tp-grid-3,
+  .nz-tp-stat-row,
+  .nz-tp-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .nz-tp-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nz-tp-wrap {
+    width: min(100% - 1.25rem, 1100px);
+    padding-top: 1.35rem;
+  }
+}

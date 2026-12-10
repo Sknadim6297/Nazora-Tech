@@ -45,9 +45,11 @@ if ($imgPath !== '') {
     $pagePreloadImage = $webpPath !== '' ? $webpPath : $imgPath;
 }
 
+$loadPagePremium = true;
 include 'header.php';
 ?>
 
+<main class="nz-page nz-case-page" id="nz-top">
   <div class="optech-breadcrumb nz-breadcrumb">
     <div class="container">
       <h1 class="post__title"><?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
@@ -61,9 +63,9 @@ include 'header.php';
     </div>
   </div>
 
-  <section class="nz-about-block">
+  <section class="nz-p-pad">
     <div class="container">
-      <div class="nz-case">
+      <div class="nz-case" data-nz-animate="fade-up">
         <div>
           <?php if ($imgPath !== '') : ?>
             <picture>
@@ -77,8 +79,8 @@ include 'header.php';
           <?php endif; ?>
 
           <div class="nz-case-copy">
-            <span class="nz-kicker"><?php echo htmlspecialchars($kindLabel, ENT_QUOTES, 'UTF-8'); ?></span>
-            <h2 class="nz-title"><?php echo htmlspecialchars($isSample ? 'About this sample case study' : 'Project overview', ENT_QUOTES, 'UTF-8'); ?></h2>
+            <p class="nz-p-eyebrow"><?php echo htmlspecialchars($kindLabel, ENT_QUOTES, 'UTF-8'); ?></p>
+            <h2 class="nz-p-title"><?php echo htmlspecialchars($isSample ? 'About this sample case study' : 'Project overview', ENT_QUOTES, 'UTF-8'); ?></h2>
             <?php if ($isSample) : ?>
               <p class="nz-case-note"><strong>Sample project:</strong> this is a demonstration case study, not work for a named client. It shows how we would scope and build a similar <?php echo htmlspecialchars(strtolower(portfolio_kind_label(['category' => $project['category']])), ENT_QUOTES, 'UTF-8'); ?>.</p>
             <?php endif; ?>
@@ -116,7 +118,7 @@ include 'header.php';
               <p><span>Date</span><?php echo htmlspecialchars($project['project_date'], ENT_QUOTES, 'UTF-8'); ?></p>
             <?php endif; ?>
             <?php if (!empty($project['live_url']) && preg_match('#^https?://#i', (string) $project['live_url'])) : ?>
-              <a class="nz-header-btn" href="<?php echo htmlspecialchars($project['live_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">Visit live site</a>
+              <a class="nz-btn nz-btn-accent" href="<?php echo htmlspecialchars($project['live_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">Visit live site</a>
             <?php endif; ?>
           </div>
           <div class="nz-case-next">
@@ -130,17 +132,17 @@ include 'header.php';
           <div class="nz-case-next">
             <h3>Start a similar project</h3>
             <p>Share a short brief and we will map the first version, timeline, and <a href="pricing">starting plan</a> with our Kolkata team.</p>
-            <div class="nz-case-cta-actions">
-              <a class="nz-header-btn" href="contact">Request a Quote</a>
-              <a class="nz-addon-link" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <div class="nz-case-cta-actions nz-p-actions">
+              <a class="nz-btn nz-btn-accent" href="contact">Request a Quote</a>
+              <a class="nz-btn nz-btn-outline" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">Chat on WhatsApp</a>
             </div>
           </div>
         </aside>
       </div>
 
       <?php if ($related) : ?>
-        <div class="nz-case-related">
-          <h2 class="nz-title">More <?php echo htmlspecialchars($project['category'], ENT_QUOTES, 'UTF-8'); ?> work</h2>
+        <div class="nz-case-related" data-nz-animate="fade-up">
+          <h2 class="nz-p-title">More <?php echo htmlspecialchars($project['category'], ENT_QUOTES, 'UTF-8'); ?> work</h2>
           <div class="nz-work-grid">
             <?php foreach ($related as $item) : ?>
               <?php
@@ -176,5 +178,7 @@ include 'header.php';
       <?php endif; ?>
     </div>
   </section>
+</main>
 
+<script src="assets/js/nz-pages-premium.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-pages-premium.js'); ?>" defer></script>
 <?php include 'footer.php'; ?>

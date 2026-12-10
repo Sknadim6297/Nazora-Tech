@@ -256,3 +256,5 @@ function site_whatsapp_url(string $phone = ''): string
 
     return 'https://wa.me/' . $phone . '?text=' . rawurlencode(SITE_WHATSAPP_MESSAGE);
 }
+
+require_once __DIR__ . '/pricing_catalog.php';

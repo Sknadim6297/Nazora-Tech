@@ -1,0 +1,123 @@
+/**
+ * Nazora motion CSS (Phase 3) — pairs with src/premium/motion.
+ * Content stays visible without JS. Hidden pre-states only when html.nz-motion-on.
+ */
+
+:root {
+  --nz-motion-will-change: transform, opacity;
+}
+
+/* No-JS / pre-init: fully visible */
+[data-nz-animate],
+[data-nz-stagger] > *,
+[data-nz-mask],
+[data-nz-split] {
+  opacity: 1;
+}
+
+/* JS-enabled: hide only pending opt-in targets (not legacy AOS/Slick/nz-reveal) */
+html.nz-motion-on [data-nz-animate]:not(.nz-motion-done):not(.nz-motion-live),
+html.nz-motion-on [data-nz-stagger]:not(.nz-motion-done) > *:not(.nz-motion-done):not([data-nz-timeline-step]) {
+  opacity: 0;
+}
+
+/* Timeline steps stay visible; motion only adjusts emphasis */
+html.nz-motion-on [data-nz-timeline-step] {
+  opacity: 1;
+}
+
+html.nz-motion-on .nz-motion-done,
+html.nz-motion-on .nz-motion-live {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html.nz-motion-reduced [data-nz-animate],
+html.nz-motion-reduced [data-nz-stagger] > *,
+html.nz-motion-reduced [data-nz-mask],
+html.nz-motion-reduced [data-nz-split] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+[data-nz-mask] {
+  display: block;
+  overflow: hidden;
+}
+
+[data-nz-zoom] {
+  display: block;
+  overflow: hidden;
+}
+
+[data-nz-zoom] img {
+  transform-origin: center center;
+  will-change: var(--nz-motion-will-change);
+}
+
+[data-nz-tilt],
+[data-nz-magnetic] {
+  transform-style: preserve-3d;
+  will-change: var(--nz-motion-will-change);
+}
+
+[data-nz-horizontal] {
+  overflow: hidden;
+}
+
+[data-nz-horizontal-track] {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+[data-nz-scroll-progress],
+[data-nz-progress-bar] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.nz-split-line {
+  overflow: hidden;
+  display: block;
+  padding-bottom: var(--nz-split-line-gap, 0.06em);
+}
+
+/* Avoid fighting CSS hover transforms on GSAP-tilted cards */
+html.nz-motion-on [data-nz-tilt]:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.nz-motion-on [data-nz-animate],
+  html.nz-motion-on [data-nz-stagger] > *,
+  html.nz-motion-on [data-nz-float],
+  html.nz-motion-on [data-nz-parallax] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Drop will-change after reveal to reduce compositing cost */
+html.nz-motion-on .nz-motion-done,
+html.nz-motion-on .nz-motion-live {
+  will-change: auto;
+}
+
+/* Touch / coarse pointer: no magnetic/tilt compositing hints */
+@media (hover: none), (pointer: coarse) {
+  [data-nz-tilt],
+  [data-nz-magnetic],
+  [data-nz-float] {
+    will-change: auto !important;
+    transform: none !important;
+  }
+}
+
+/* Prevent horizontal overflow from animated transforms */
+html.nz-motion-on .nz-page,
+html.nz-motion-on .nz-home-premium {
+  overflow-x: clip;
+}

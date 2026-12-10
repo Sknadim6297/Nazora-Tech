@@ -1,0 +1,157 @@
+/**
+ * Nazora Tech — Lucide icon system (Phase 2)
+ *
+ * Sizes, stroke, navy/crimson colors, containers, hover.
+ * NOT linked on public pages yet. Legacy Remix / FA unchanged.
+ */
+
+:root {
+  --nz-icon-stroke: 1.75;
+  --nz-icon-color: var(--nz-color-primary, #0b1526);
+  --nz-icon-color-accent: var(--nz-color-accent, #c41e3a);
+  --nz-icon-color-muted: var(--nz-color-text-muted, #5f6b7a);
+  --nz-icon-color-inverse: var(--nz-color-text-inverse, #fff);
+  --nz-icon-size-xs: 0.875rem;
+  --nz-icon-size-sm: 1rem;
+  --nz-icon-size-md: 1.25rem;
+  --nz-icon-size-lg: 1.5rem;
+  --nz-icon-size-xl: 1.75rem;
+  --nz-icon-box-sm: 2.25rem;
+  --nz-icon-box-md: 2.75rem;
+  --nz-icon-box-lg: 3.25rem;
+  --nz-icon-transition:
+    color var(--nz-duration-fast, 150ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--nz-duration-base, 250ms) var(--nz-ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Inline Lucide SVG (data-lucide / createIcons output) */
+.nz-icon,
+[data-nz-icon],
+.nz-icon-box > svg,
+.nz-icon-box > i[data-lucide] {
+  display: inline-block;
+  width: var(--nz-icon-size-md);
+  height: var(--nz-icon-size-md);
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: var(--nz-icon-stroke);
+  fill: none;
+  color: var(--nz-icon-color);
+  vertical-align: middle;
+  transition: var(--nz-icon-transition);
+}
+
+.nz-icon-xs { width: var(--nz-icon-size-xs); height: var(--nz-icon-size-xs); }
+.nz-icon-sm { width: var(--nz-icon-size-sm); height: var(--nz-icon-size-sm); }
+.nz-icon-md { width: var(--nz-icon-size-md); height: var(--nz-icon-size-md); }
+.nz-icon-lg { width: var(--nz-icon-size-lg); height: var(--nz-icon-size-lg); }
+.nz-icon-xl { width: var(--nz-icon-size-xl); height: var(--nz-icon-size-xl); }
+
+.nz-icon-accent { color: var(--nz-icon-color-accent); }
+.nz-icon-muted { color: var(--nz-icon-color-muted); }
+.nz-icon-inverse { color: var(--nz-icon-color-inverse); }
+
+/* Containers (extends Phase 1.5 .nz-icon-box when both sheets load) */
+.nz-icon-box {
+  --nz-icon-box-size: var(--nz-icon-box-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--nz-icon-box-size);
+  height: var(--nz-icon-box-size);
+  border: 1px solid var(--nz-color-border, #e6ebf2);
+  border-radius: var(--nz-radius-sm, 10px);
+  background: var(--nz-color-surface-white, #fff);
+  color: var(--nz-icon-color-accent);
+  transition: var(--nz-icon-transition);
+}
+
+.nz-icon-box > svg,
+.nz-icon-box .nz-icon {
+  width: var(--nz-icon-size-md);
+  height: var(--nz-icon-size-md);
+  color: currentColor;
+}
+
+.nz-icon-box-sm { --nz-icon-box-size: var(--nz-icon-box-sm); }
+.nz-icon-box-sm > svg,
+.nz-icon-box-sm .nz-icon {
+  width: var(--nz-icon-size-sm);
+  height: var(--nz-icon-size-sm);
+}
+
+.nz-icon-box-lg {
+  --nz-icon-box-size: var(--nz-icon-box-lg);
+  border-radius: var(--nz-radius-md, 12px);
+}
+
+.nz-icon-box-lg > svg,
+.nz-icon-box-lg .nz-icon {
+  width: var(--nz-icon-size-lg);
+  height: var(--nz-icon-size-lg);
+}
+
+.nz-icon-box-navy {
+  background: var(--nz-color-primary, #0b1526);
+  border-color: transparent;
+  color: var(--nz-icon-color-inverse);
+}
+
+.nz-icon-box-soft {
+  background: var(--nz-color-accent-soft, rgba(196, 30, 58, 0.1));
+  border-color: transparent;
+  color: var(--nz-icon-color-accent);
+}
+
+.nz-icon-box-outline {
+  background: transparent;
+  border-color: var(--nz-color-border-strong, #dbe2ec);
+  color: var(--nz-icon-color);
+}
+
+/* Hover — subtle lift / accent shift */
+.nz-icon-box:hover,
+a:hover .nz-icon-box,
+.nz-card:hover .nz-icon-box {
+  border-color: var(--nz-color-accent-border, rgba(196, 30, 58, 0.45));
+  transform: translateY(-2px);
+}
+
+.nz-icon-box-navy:hover,
+a:hover .nz-icon-box-navy,
+.nz-card:hover .nz-icon-box-navy {
+  background: var(--nz-color-accent, #c41e3a);
+  border-color: transparent;
+}
+
+.nz-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nz-icon-color);
+  transition: var(--nz-icon-transition);
+}
+
+.nz-icon-link:hover {
+  color: var(--nz-icon-color-accent);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-icon,
+  .nz-icon-box,
+  .nz-icon-link,
+  [data-nz-icon] {
+    transition: none;
+  }
+
+  .nz-icon-box:hover,
+  a:hover .nz-icon-box,
+  .nz-card:hover .nz-icon-box,
+  .nz-icon-link:hover {
+    transform: none;
+  }
+}

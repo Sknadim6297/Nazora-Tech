@@ -11,6 +11,9 @@ require_once __DIR__ . '/site_config.php';
 
 const LEGAL_LAST_UPDATED = '19 November 2026';
 
+/** Enable premium chrome + design system for legal pages. */
+$loadPagePremium = true;
+
 function legal_e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

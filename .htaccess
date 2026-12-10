@@ -12,10 +12,15 @@ RewriteRule ^ https://nazora.tech%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.nazora\.tech$ [NC]
 RewriteRule ^ https://nazora.tech%{REQUEST_URI} [R=301,L]
 
-# Private paths: database, backups, enquiry logs, PHP includes, Composer vendor. Uploaded images stay public.
+# Private paths: database, backups, enquiry logs, PHP includes, Composer vendor, Node toolchain. Uploaded images stay public.
 RewriteRule ^storage/(?!uploads/) - [F,L]
 RewriteRule ^storage/uploads/.*\.(php\d?|phtml|phar|cgi|pl|sh)$ - [F,L,NC]
-RewriteRule ^(submissions|includes|vendor)(/|$) - [F,L]
+RewriteRule ^(submissions|includes|vendor|node_modules|src|scripts)(/|$) - [F,L]
+
+# Local tooling (design token preview, audits): allow only loopback clients.
+RewriteCond %{REMOTE_ADDR} !^127\.0\.0\.1$
+RewriteCond %{REMOTE_ADDR} !^::1$
+RewriteRule ^tools(/|$) - [F,L]
 
 # --- Homepage duplicates: /index and /index.php → directory root (/ or /subfolder/) ---
 # Uses THE_REQUEST so internal rewrites to index.php are not redirected in a loop.
@@ -44,18 +49,21 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.php -f
 RewriteRule ^(.*)$ $1.php [L]
 
-# Return custom 404 page (real HTTP 404) for any non-existent path
+# Return custom 404 page (real HTTP 404) for any non-existent path.
+# Works in XAMPP subfolders and Hostinger document-root installs (relative 404.php).
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ 404.php [L]
 
+# Hostinger / domain-root: DocumentRoot-relative ErrorDocument for Apache/LiteSpeed internals.
+# Local subdirectory installs still rely on the RewriteRule above (404.php sets HTTP 404).
 ErrorDocument 404 /404.php
 
 # Disable directory browsing
 Options -Indexes
 
 # Never serve dotfiles, databases, backups, docs, config templates, or build files
-<FilesMatch "(^\.|\.(sqlite3?(?:-(?:wal|shm|journal))?|db|log|md|zip|bak|sql|ini|env|lock|dist)$|^Dockerfile$|^composer\.(json|lock)$|^config\.local(?:\.example)?\.php$|^nazora-config\.php$)">
+<FilesMatch "(^\.|\.(sqlite3?(?:-(?:wal|shm|journal))?|db|log|md|zip|bak|sql|ini|env|lock|dist)$|^Dockerfile$|^composer\.(json|lock)$|^package(-lock)?\.json$|^vite\.config\..+$|^config\.local(?:\.example)?\.php$|^nazora-config\.php$)">
   Require all denied
 </FilesMatch>
 

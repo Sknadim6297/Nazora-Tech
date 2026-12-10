@@ -33,6 +33,10 @@
     return this.length;
   };
   $(function () {
+    var nzPremiumPage = document.body
+      && (document.body.classList.contains('nazora-home') || document.body.classList.contains('nazora-page'));
+    var skipLegacyMotion = nzPremiumPage || !!window.NZ_SKIP_REVEAL;
+
     /*--------------------------------------------------------------
     optech PRELOADER JS INIT
     --------------------------------------------------------------*/
@@ -90,6 +94,7 @@
       var delayTime = $(this).data('ani-delay');
       $(this).css('animation-delay', delayTime);
     });
+    if (!skipLegacyMotion) {
     $('[data-ani]').each(function () {
       var animaionName = $(this).data('ani');
       $(this).addClass(animaionName);
@@ -100,7 +105,7 @@
       $(slick.$slides[currentSlide]).find('[data-ani]').addClass('slider-animated');
     });
     var hero_slider = $('.optech-hero-slider');
-    if (hero_slider.is_exist()) {
+    if (hero_slider.is_exist() && typeof hero_slider.slick === 'function') {
       hero_slider.slick({
         infinite: true,
         slidesToShow: 1,
@@ -114,12 +119,14 @@
         nextArrow: '<button class="slide-arrow optech-hero-prev"><i class="ri-arrow-right-s-line"></i></button>'
       }).slickAnimation();
     }
+    }
 
     /*--------------------------------------------------------------
-    optech FOUR COLUMN SLIDER INIT
+    optech FOUR COLUMN SLIDER INIT (+ legacy sliders / counters / AOS)
     --------------------------------------------------------------*/
+    if (!skipLegacyMotion) {
     var four_column_slider = $('.optech-4column-slider');
-    if (four_column_slider.is_exist()) {
+    if (four_column_slider.is_exist() && $.fn.slick) {
       four_column_slider.slick({
         infinite: true,
         slidesToShow: 4,
@@ -173,7 +180,7 @@
     optech THREE COLUMN SLIDER INIT
     --------------------------------------------------------------*/
     var three_column_slider = $('.optech-3column-slider');
-    if (three_column_slider.is_exist()) {
+    if (three_column_slider.is_exist() && $.fn.slick) {
       three_column_slider.slick({
         infinite: true,
         slidesToShow: 3,
@@ -208,7 +215,7 @@
     optech FOUR COLUMN SLIDER TWO INIT
     --------------------------------------------------------------*/
     var four_column_slider2 = $('.optech-4column-slider2');
-    if (four_column_slider2.is_exist()) {
+    if (four_column_slider2.is_exist() && $.fn.slick) {
       four_column_slider2.slick({
         infinite: true,
         slidesToShow: 4,
@@ -239,7 +246,7 @@
     optech TWO COLUMN SLIDER INIT
     --------------------------------------------------------------*/
     var two_column_slider = $('.optech-2column-slider');
-    if (two_column_slider.is_exist()) {
+    if (two_column_slider.is_exist() && $.fn.slick) {
       two_column_slider.slick({
         infinite: true,
         slidesToShow: 2,
@@ -260,7 +267,7 @@
     optech ONE COLUMN SLIDER INIT
     --------------------------------------------------------------*/
     var t_one_column_slider = $('.optech-1column-slider');
-    if (t_one_column_slider.is_exist()) {
+    if (t_one_column_slider.is_exist() && $.fn.slick) {
       t_one_column_slider.slick({
         infinite: true,
         slidesToShow: 1,
@@ -278,7 +285,7 @@
     optech THREE COLUMN SLIDER TWO INIT
     --------------------------------------------------------------*/
     var three_column_slider2 = $('.optech-3column-slider2');
-    if (three_column_slider2.is_exist()) {
+    if (three_column_slider2.is_exist() && $.fn.slick) {
       three_column_slider2.slick({
         infinite: true,
         slidesToShow: 3,
@@ -304,7 +311,7 @@
     optech BRAND SLIDER INIT
     --------------------------------------------------------------*/
     var optech_brand_slider = $('.optech-brand-slider');
-    if (optech_brand_slider.is_exist()) {
+    if (optech_brand_slider.is_exist() && $.fn.slick) {
       optech_brand_slider.slick({
         infinite: true,
         slidesToShow: 5,
@@ -398,11 +405,12 @@
     optech AOS ANIMATION JS INIT
     --------------------------------------------------------------*/
 
-    if (window.AOS) {
+    if (!skipLegacyMotion && window.AOS) {
       AOS.init({
         once: true
       });
     }
+    } /* end !skipLegacyMotion && $.fn.slick block (sliders + counters) */
   }); /*End document ready*/
 
   $(window).on("resize", function () {}); // end window resize

@@ -1,12 +1,20 @@
 <?php
 require_once __DIR__ . '/includes/site_config.php';
+require_once __DIR__ . '/includes/pricing_catalog.php';
+$loadPagePremium = true;
 $pageBreadcrumbs = [
   ['name' => 'Home', 'url' => site_url('')],
   ['name' => 'Pricing Plans', 'url' => site_url('pricing')],
 ];
+$categories = nz_pricing_categories();
+$webFrom = nz_pricing_from('website');
+$appFrom = nz_pricing_from('app');
+$softFrom = nz_pricing_from('software');
+$mktFrom = nz_pricing_from('marketing');
 include 'header.php';
 ?>
 
+<main class="nz-page nz-pricing-page" id="nz-top">
   <div class="optech-breadcrumb nz-breadcrumb">
     <div class="container">
       <h1 class="post__title">Website, App &amp; Software Pricing</h1>
@@ -19,293 +27,168 @@ include 'header.php';
     </div>
   </div>
 
-  <section class="nz-price-hero">
+  <section class="nz-p-hero">
     <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Nazora Tech</span>
-        <h2 class="nz-title">Clear starting prices for websites, apps, and software</h2>
-        <p class="nz-lead">Choose an affordable starting plan from our Kestopur, Kolkata studio, then we confirm the final quote after reviewing your scope. Websites begin at ₹1,999, apps at ₹7,999, and software at ₹4,999 across Kolkata, Salt Lake, New Town, and India.</p>
-      </div>
-      <div class="nz-price-starts">
-        <div>
-          <span>Websites</span>
-          <strong>₹1,999</strong>
-          <em>per month</em>
-        </div>
-        <div>
-          <span>Mobile apps</span>
-          <strong>₹7,999</strong>
-          <em>one-time</em>
-        </div>
-        <div>
-          <span>Software</span>
-          <strong>₹4,999</strong>
-          <em>onwards</em>
-        </div>
-        <div>
-          <span>Marketing</span>
-          <strong>₹4,999</strong>
-          <em>per month</em>
+      <div class="nz-pr-hero" data-nz-animate="fade-up">
+        <p class="nz-p-eyebrow">Nazora Tech pricing</p>
+        <h2 class="nz-p-title">Clear starting prices for websites, apps, software and growth</h2>
+        <p class="nz-p-lead">Choose a package from our Kestopur, Kolkata studio. We confirm the final quote after reviewing your scope — <?php echo htmlspecialchars(nz_pricing_summary_line(), ENT_QUOTES, 'UTF-8'); ?>.</p>
+        <div class="nz-pr-starts" data-nz-stagger=".nz-pr-start">
+          <div class="nz-pr-start"><span>Websites</span><strong><?php echo nz_pricing_format((int) $webFrom['price']); ?></strong><em>from</em></div>
+          <div class="nz-pr-start"><span>Mobile apps</span><strong><?php echo nz_pricing_format((int) $appFrom['price']); ?></strong><em>from</em></div>
+          <div class="nz-pr-start"><span>Software</span><strong><?php echo nz_pricing_format((int) $softFrom['price']); ?></strong><em>from</em></div>
+          <div class="nz-pr-start"><span>Marketing</span><strong><?php echo nz_pricing_format((int) $mktFrom['price']); ?></strong><em>from / month</em></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="nz-about-block">
+  <section class="nz-p-pad" id="nz-plans">
     <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Websites</span>
-        <h2 class="nz-title">Website plans from ₹1,999</h2>
-        <p class="nz-lead">A business site with a clear layout, a contact path, and room to grow. Monthly plans cover the site, hosting care, and support.</p>
+      <div class="nz-pr-tabs" role="tablist" aria-label="Pricing categories" data-nz-price-tabs>
+        <?php $i = 0; foreach ($categories as $key => $cat) : ?>
+          <button type="button" class="nz-pr-tab<?php echo $i === 0 ? ' is-active' : ''; ?>" role="tab" aria-selected="<?php echo $i === 0 ? 'true' : 'false'; ?>" aria-controls="nz-panel-<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>" data-nz-tab="<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>">
+            <i data-lucide="<?php echo htmlspecialchars($cat['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></i>
+            <span><?php echo htmlspecialchars($cat['label'], ENT_QUOTES, 'UTF-8'); ?></span>
+          </button>
+        <?php $i++; endforeach; ?>
       </div>
-      <div class="nz-price-grid">
-        <article class="nz-price-card">
-          <h3>Basic Web</h3>
-          <p>A compact site for a new business or a personal brand.</p>
-          <div class="nz-price-amount">₹1,999<span>/month</span></div>
-          <ul>
-            <li>Up to 5 pages</li>
-            <li>Mobile-friendly layout</li>
-            <li>Contact form and WhatsApp link</li>
-            <li>Basic on-page SEO setup</li>
-            <li>Email support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-        <article class="nz-price-card nz-price-card--featured">
-          <span class="nz-price-badge">Most chosen</span>
-          <h3>Business Web</h3>
-          <p>A fuller site for a company that needs more pages and search visibility.</p>
-          <div class="nz-price-amount">₹3,999<span>/month</span></div>
-          <ul>
-            <li>10–15 pages</li>
-            <li>Service and landing pages</li>
-            <li>SEO basics and blog setup</li>
-            <li>Speed and mobile checks</li>
-            <li>Priority support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-        <article class="nz-price-card">
-          <h3>Premium Web</h3>
-          <p>A custom website for a brand that wants a stronger design and longer care.</p>
-          <div class="nz-price-amount">₹6,999<span>/month</span></div>
-          <ul>
-            <li>Custom page structure</li>
-            <li>Advanced UI and SEO setup</li>
-            <li>Lead forms and tracking</li>
-            <li>Content guidance</li>
-            <li>12 months of support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-      </div>
-    </div>
-  </section>
 
-  <section class="nz-about-block nz-about-block--soft">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Apps</span>
-        <h2 class="nz-title">App plans from ₹7,999</h2>
-        <p class="nz-lead">One-time build cost for a first app release. The starter plan is a focused version. Larger plans add both platforms, an admin, and payments.</p>
-      </div>
-      <div class="nz-price-grid">
-        <article class="nz-price-card">
-          <h3>App Starter</h3>
-          <p>A simple information app to show services and collect enquiries.</p>
-          <div class="nz-price-amount">₹7,999<span>one-time</span></div>
-          <ul>
-            <li>Android starter app</li>
-            <li>Up to 5 screens</li>
-            <li>Basic UI</li>
-            <li>Call, WhatsApp, and enquiry flow</li>
-            <li>1 month of support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-        <article class="nz-price-card nz-price-card--featured">
-          <span class="nz-price-badge">Recommended</span>
-          <h3>App Standard</h3>
-          <p>A business app with accounts, notifications, and a simple admin.</p>
-          <div class="nz-price-amount">₹14,999<span>one-time</span></div>
-          <ul>
-            <li>Android and iOS</li>
-            <li>Up to 10 screens</li>
-            <li>Push notifications</li>
-            <li>Basic admin panel</li>
-            <li>3 months of support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-        <article class="nz-price-card">
-          <h3>App Pro</h3>
-          <p>A custom app with payments, integrations, and a fuller user flow.</p>
-          <div class="nz-price-amount">₹24,999<span>one-time</span></div>
-          <ul>
-            <li>Custom user journeys</li>
-            <li>Payment gateway</li>
-            <li>API integrations</li>
-            <li>Admin and reports</li>
-            <li>6 months of support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-      </div>
-    </div>
-  </section>
+      <?php $i = 0; foreach ($categories as $key => $cat) :
+        $packages = nz_pricing_by_category($key);
+      ?>
+      <div class="nz-pr-panel<?php echo $i === 0 ? ' is-active' : ''; ?>" id="nz-panel-<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>" role="tabpanel" data-nz-panel="<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>"<?php echo $i === 0 ? '' : ' hidden'; ?>>
+        <div class="nz-pr-panel-head" data-nz-animate="fade-up">
+          <h2 class="nz-p-title"><?php echo htmlspecialchars($cat['label'], ENT_QUOTES, 'UTF-8'); ?></h2>
+          <p class="nz-p-lead"><?php
+            if ($key === 'addons') {
+                echo 'Starting prices for add-on work. Final quotes follow the exact scope.';
+            } elseif ($key === 'marketing') {
+                echo 'Monthly and yearly plans for search, social and ads. Advertising media budgets are extra.';
+            } elseif ($key === 'software') {
+                echo 'Starting prices for custom tools. The final figure follows the modules you need.';
+            } elseif ($key === 'app') {
+                echo 'One-time build packages for Android and cross-platform apps.';
+            } else {
+                echo 'Fixed and starting packages for business websites and online stores.';
+            }
+          ?></p>
+        </div>
 
-  <section class="nz-about-block">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Software</span>
-        <h2 class="nz-title">Software plans from ₹4,999</h2>
-        <p class="nz-lead">Starting prices for billing, CRM, and custom tools. The final figure follows the modules you actually need.</p>
-      </div>
-      <div class="nz-price-grid">
-        <article class="nz-price-card">
-          <h3>Standard Software</h3>
-          <p>A first system for billing, stock, or a simple customer list.</p>
-          <div class="nz-price-amount">₹4,999<span>onwards</span></div>
-          <ul>
-            <li>Billing or inventory starter</li>
-            <li>Customer records</li>
-            <li>Basic reports</li>
-            <li>Staff login</li>
-            <li>3 months of support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get a quote</a>
-        </article>
-        <article class="nz-price-card nz-price-card--featured">
-          <span class="nz-price-badge">Best for teams</span>
-          <h3>Advanced Software</h3>
-          <p>Automation, dashboards, and the reports a growing team checks every week.</p>
-          <div class="nz-price-amount">₹9,999<span>onwards</span></div>
-          <ul>
-            <li>CRM and workflow tools</li>
-            <li>Process automation</li>
-            <li>Dashboards and exports</li>
-            <li>Role-based access</li>
-            <li>6 months of support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get a quote</a>
-        </article>
-        <article class="nz-price-card">
-          <h3>Enterprise Software</h3>
-          <p>A larger build with integrations and a structure that can take more users later.</p>
-          <div class="nz-price-amount">₹19,999<span>onwards</span></div>
-          <ul>
-            <li>Custom modules</li>
-            <li>System integrations</li>
-            <li>Scalable structure</li>
-            <li>Dedicated handover</li>
-            <li>12 months of support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get a quote</a>
-        </article>
-      </div>
-      <p class="nz-price-note">Final software and app prices follow the scope. We send a fixed quote after a short requirements call.</p>
-    </div>
-  </section>
-
-  <section class="nz-about-block nz-about-block--soft">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Marketing</span>
-        <h2 class="nz-title">Marketing plans from ₹4,999</h2>
-        <p class="nz-lead">Monthly support to improve search, content, and campaigns once the website is ready to receive visitors.</p>
-      </div>
-      <div class="nz-price-grid">
-        <article class="nz-price-card">
-          <h3>Starter Marketing</h3>
-          <p>A light monthly plan for a small business that needs a steady presence.</p>
-          <div class="nz-price-amount">₹4,999<span>/month</span></div>
-          <ul>
-            <li>Basic SEO improvements</li>
-            <li>8 social posts a month</li>
-            <li>1 article</li>
-            <li>Monthly report</li>
-            <li>Email support</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get a quote</a>
-        </article>
-        <article class="nz-price-card nz-price-card--featured">
-          <span class="nz-price-badge">Growth</span>
-          <h3>Growth Marketing</h3>
-          <p>Search plus paid campaigns for a business ready to bring in more leads.</p>
-          <div class="nz-price-amount">₹8,999<span>/month</span></div>
-          <ul>
-            <li>Advanced SEO</li>
-            <li>Google Ads management</li>
-            <li>Meta ads setup and care</li>
-            <li>Content for key pages</li>
-            <li>Monthly analytics review</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-        <article class="nz-price-card">
-          <h3>Pro Marketing</h3>
-          <p>A fuller monthly program across content, ads, and conversion improvements.</p>
-          <div class="nz-price-amount">₹14,999<span>/month</span></div>
-          <ul>
-            <li>Search, social, and ads</li>
-            <li>Premium content</li>
-            <li>Short-form video support</li>
-            <li>Landing page improvements</li>
-            <li>Priority reporting</li>
-          </ul>
-          <a class="nz-header-btn" href="contact">Get started</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-about-block">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Questions</span>
-        <h2 class="nz-title">Pricing questions we hear first</h2>
-        <p class="nz-lead">A short brief is enough to tell you which plan fits and what the fixed quote will cover.</p>
-      </div>
-      <div class="faq-accordion init-wrap nz-price-faq">
-        <div class="faq-item open">
-          <h3 class="init-header">Are these the final prices?</h3>
-          <div class="init-body">
-            <p>These are starting prices. Websites begin at ₹1,999 a month, apps at ₹7,999, and software at ₹4,999. After we understand the pages, screens, or modules you need, we send a fixed quote.</p>
+        <?php if ($key === 'addons') : ?>
+          <div class="nz-pr-addon-table" data-nz-animate="fade-up">
+            <div class="nz-pr-addon-head"><span>Service</span><span>Starting price</span><span></span></div>
+            <?php foreach ($packages as $pkg) :
+              $parts = nz_pricing_display_parts($pkg);
+            ?>
+              <div class="nz-pr-addon-row">
+                <div>
+                  <strong><?php echo htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                  <p><?php echo htmlspecialchars($pkg['blurb'], ENT_QUOTES, 'UTF-8'); ?></p>
+                </div>
+                <div class="nz-pr-addon-price"><?php echo htmlspecialchars($parts['amount'] . ' ' . $parts['meta'], ENT_QUOTES, 'UTF-8'); ?></div>
+                <div class="nz-pr-addon-actions">
+                  <a class="nz-btn nz-btn-primary nz-btn-sm" href="<?php echo htmlspecialchars(nz_pricing_contact_url($pkg['id']), ENT_QUOTES, 'UTF-8'); ?>">Request a Quote</a>
+                  <a class="nz-pr-wa" href="<?php echo htmlspecialchars(nz_pricing_whatsapp_url($pkg['id']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+              </div>
+            <?php endforeach; ?>
           </div>
-        </div>
-        <div class="faq-item">
-          <h3 class="init-header">What is included in a website plan?</h3>
-          <div class="init-body">
-            <p>Design, build, a mobile layout, a contact path, and basic setup so the site can go live. Higher plans add more pages, SEO setup, and a longer support window.</p>
+        <?php else : ?>
+          <div class="nz-pr-grid" data-nz-stagger=".nz-pr-card" data-nz-animate="scale">
+            <?php foreach ($packages as $pkg) :
+              $parts = nz_pricing_display_parts($pkg);
+              $featured = !empty($pkg['popular']);
+            ?>
+              <article class="nz-pr-card<?php echo $featured ? ' is-popular' : ''; ?>">
+                <?php if ($featured) : ?><span class="nz-pr-badge">Popular</span><?php endif; ?>
+                <h3><?php echo htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                <p class="nz-pr-blurb"><?php echo htmlspecialchars($pkg['blurb'], ENT_QUOTES, 'UTF-8'); ?></p>
+                <div class="nz-pr-amount">
+                  <strong><?php echo htmlspecialchars($parts['amount'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                  <span><?php echo htmlspecialchars($parts['meta'], ENT_QUOTES, 'UTF-8'); ?></span>
+                </div>
+                <ul class="nz-pr-features">
+                  <?php foreach ($pkg['features'] as $feat) : ?>
+                    <li><i data-lucide="check" aria-hidden="true"></i><span><?php echo htmlspecialchars($feat, ENT_QUOTES, 'UTF-8'); ?></span></li>
+                  <?php endforeach; ?>
+                </ul>
+                <div class="nz-pr-card-actions">
+                  <a class="nz-btn <?php echo $featured ? 'nz-btn-accent' : 'nz-btn-primary'; ?> has-arrow" href="<?php echo htmlspecialchars(nz_pricing_contact_url($pkg['id']), ENT_QUOTES, 'UTF-8'); ?>" data-nz-magnetic="0.22"><?php echo htmlspecialchars($pkg['cta'], ENT_QUOTES, 'UTF-8'); ?><span class="nz-btn__arrow" aria-hidden="true"></span></a>
+                  <a class="nz-pr-wa" href="<?php echo htmlspecialchars(nz_pricing_whatsapp_url($pkg['id']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">WhatsApp this package</a>
+                </div>
+              </article>
+            <?php endforeach; ?>
           </div>
-        </div>
-        <div class="faq-item">
-          <h3 class="init-header">Why do apps and software use a one-time price?</h3>
-          <div class="init-body">
-            <p>The first release is scoped and built once. Support after launch is included for the period on the plan. Extra features after that are quoted separately.</p>
+
+          <?php if ($key === 'website') : ?>
+          <div class="nz-pr-compare" data-nz-animate="fade-up">
+            <h3>Website package comparison</h3>
+            <div class="nz-pr-compare-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <?php foreach (nz_pricing_by_category('website') as $pkg) : if ($pkg['id'] === 'web-ecommerce') continue; ?>
+                      <th><?php echo htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8'); ?></th>
+                    <?php endforeach; ?>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th>Pages</th><td>Up to 5</td><td>Up to 10</td><td>Up to 15</td><td>Up to 20</td></tr>
+                  <tr><th>Admin / CMS</th><td>—</td><td>—</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><th>Minor updates</th><td>5</td><td>10</td><td>12</td><td>12</td></tr>
+                  <tr><th>Price</th>
+                    <?php foreach (nz_pricing_by_category('website') as $pkg) : if ($pkg['id'] === 'web-ecommerce') continue; $p = nz_pricing_display_parts($pkg); ?>
+                      <td><?php echo htmlspecialchars($p['amount'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <?php endforeach; ?>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-        <div class="faq-item">
-          <h3 class="init-header">How do we start?</h3>
-          <div class="init-body">
-            <p>Send a short note from the <a href="contact">contact page</a> with the service you want. We reply with the right plan, a timeline range, and the next step.</p>
-          </div>
-        </div>
+          <?php endif; ?>
+        <?php endif; ?>
       </div>
+      <?php $i++; endforeach; ?>
     </div>
   </section>
 
-  <section class="nz-about-cta">
+  <section class="nz-p-pad nz-p-soft">
+    <div class="container nz-pr-custom" data-nz-animate="fade-up">
+      <div>
+        <p class="nz-p-eyebrow">Custom quotation</p>
+        <h2 class="nz-p-title">Need a scope that does not match a listed package?</h2>
+        <p class="nz-p-lead">Share a short brief. We reply with a practical next step, timeline guidance, and a fixed quote based on your pages, screens or modules — not untrusted URL parameters.</p>
+        <div class="nz-p-actions">
+          <a class="nz-btn nz-btn-accent" href="contact">Book a free consultation</a>
+          <a class="nz-btn nz-btn-outline" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">Discuss on WhatsApp</a>
+        </div>
+      </div>
+      <ul class="nz-p-trust">
+        <li><i data-lucide="file-text" aria-hidden="true"></i><div><strong>Written scope first</strong><span>Features, timeline and price confirmed before build starts.</span></div></li>
+        <li><i data-lucide="shield-check" aria-hidden="true"></i><div><strong>Transparent packages</strong><span>Every approved feature and update limit listed above.</span></div></li>
+        <li><i data-lucide="phone" aria-hidden="true"></i><div><strong>Kolkata team</strong><span>Direct support from Kestopur for West Bengal and India.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="nz-p-pad">
     <div class="container">
-      <div class="nz-about-cta-card">
+      <div class="nz-p-cta" data-nz-animate="fade-up">
         <div>
-          <h2>Tell us which plan you want to start with</h2>
+          <h2>Tell us which package you want to start with</h2>
           <p>We will confirm the scope and send a clear quote before any build begins.</p>
         </div>
-        <a class="nz-header-btn" href="contact">Start a project</a>
+        <div class="nz-p-actions">
+          <a class="nz-btn nz-btn-accent" href="contact">Start a project</a>
+          <a class="nz-btn nz-btn-outline-light" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
+</main>
 
+<script src="assets/js/nz-pages-premium.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-pages-premium.js'); ?>" defer></script>
+<script src="assets/js/nz-pricing.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-pricing.js'); ?>" defer></script>
 <?php include 'footer.php'; ?>

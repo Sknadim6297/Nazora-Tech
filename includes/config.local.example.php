@@ -27,4 +27,7 @@ return [
 
     // Optional overrides
     'GA4_MEASUREMENT_ID' => '',  // e.g. G-XXXXXXXXXX once created
+    // Google Search Console HTML-tag token only (paste from GSC → Ownership verification → HTML tag).
+    // Leave blank until you have a real token. DNS verification needs no code change.
+    'GOOGLE_SITE_VERIFICATION' => '',
 ];

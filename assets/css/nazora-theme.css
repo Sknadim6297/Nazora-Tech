@@ -27,18 +27,26 @@
   }
 }
 
-/* Typography: DM Sans everywhere (body, headings, buttons, forms) */
-:root {
-  --nz-font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+/* Typography: Lexend everywhere (body, headings, buttons, forms) */
+:root,
+html,
+body.nazora-theme {
+  --nz-font-display: "Lexend", sans-serif;
+  --nz-font-body: "Lexend", sans-serif;
+  --nz-font: "Lexend", sans-serif;
+}
+
+html,
+body.nazora-theme {
+  font-family: "Lexend", sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body.nazora-theme {
   background: var(--nz-white);
   color: var(--nz-ink);
-  font-family: var(--nz-font);
-  font-optical-sizing: auto;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 body.nazora-theme h1,
@@ -47,12 +55,24 @@ body.nazora-theme h3,
 body.nazora-theme h4,
 body.nazora-theme h5,
 body.nazora-theme h6,
+body.nazora-theme .title,
+body.nazora-theme .subtitle,
 body.nazora-theme .optech-default-btn,
 body.nazora-theme button,
 body.nazora-theme .btn,
 body.nazora-theme input,
 body.nazora-theme select,
-body.nazora-theme textarea {
+body.nazora-theme textarea,
+body.nazora-theme .form-control,
+body.nazora-theme .nav-link,
+body.nazora-theme .navbar,
+body.nazora-theme a,
+body.nazora-theme p,
+body.nazora-theme li,
+body.nazora-theme span,
+body.nazora-theme label,
+body.nazora-theme td,
+body.nazora-theme th {
   font-family: var(--nz-font);
 }
 
@@ -283,7 +303,7 @@ body.nazora-theme .post__title {
 
 .nz-site-header .site-menu-main .nav-link-item {
   color: var(--nz-navy) !important;
-  font-weight: 600;
+  font-weight: 500;
   padding: 10px 14px !important;
 }
 
@@ -488,7 +508,7 @@ body.nazora-theme .post__title {
 
   .nz-site-header .site-menu-main > li > a.nav-link-item {
     color: var(--nz-navy) !important;
-    font-weight: 700 !important;
+    font-weight: 500 !important;
     font-size: 16px !important;
     letter-spacing: -0.01em;
     height: 54px !important;
@@ -1102,16 +1122,22 @@ body.nazora-theme .post__title {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 8px 18px rgba(11, 21, 38, 0.08);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
   display: grid;
   place-items: center;
-  color: var(--nz-navy) !important;
+  color: #fff !important;
   font-size: 18px;
 }
 
+.nz-social a i {
+  color: inherit !important;
+  font-family: remixicon !important;
+}
+
 .nz-social a:hover {
-  color: var(--nz-red) !important;
+  background: var(--nz-red);
+  color: #fff !important;
 }
 
 .nz-footer-bottom {

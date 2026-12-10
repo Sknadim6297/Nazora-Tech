@@ -1,0 +1,313 @@
+/**
+ * Nazora Tech — Button System (Phase 1.4)
+ *
+ * Primary, secondary, outline, text, icon buttons.
+ * Reuses brand / typography / layout tokens when those sheets are loaded.
+ * NOT linked on public pages yet.
+ */
+
+:root {
+  --nz-btn-height-sm: 2.25rem;
+  --nz-btn-height-md: 2.75rem;
+  --nz-btn-height-lg: 3.25rem;
+  --nz-btn-pad-x-sm: var(--nz-space-4, 1rem);
+  --nz-btn-pad-x-md: var(--nz-space-5, 1.25rem);
+  --nz-btn-pad-x-lg: var(--nz-space-6, 1.5rem);
+  --nz-btn-radius: var(--nz-radius-sm, 10px);
+  --nz-btn-gap: var(--nz-space-2, 0.5rem);
+  --nz-btn-font: var(--nz-font-body, var(--nz-font, system-ui, sans-serif));
+  --nz-btn-weight: var(--nz-font-weight-semibold, 600);
+  --nz-btn-size: var(--nz-font-size-button, 0.9375rem);
+  --nz-btn-leading: 1.2;
+  --nz-btn-transition:
+    background-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--nz-duration-fast, 150ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--nz-duration-base, 250ms) var(--nz-ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+.nz-btn {
+  --nz-btn-bg: var(--nz-color-primary, #0b1526);
+  --nz-btn-bg-hover: var(--nz-color-hover-primary, #163056);
+  --nz-btn-bg-active: var(--nz-color-active-primary, #07101c);
+  --nz-btn-border: var(--nz-btn-bg);
+  --nz-btn-border-hover: var(--nz-btn-bg-hover);
+  --nz-btn-fg: var(--nz-color-text-inverse, #fff);
+  --nz-btn-fg-hover: var(--nz-btn-fg);
+  --nz-btn-shadow-hover: var(--nz-shadow-sm, 0 8px 18px rgba(11, 21, 38, 0.06));
+
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nz-btn-gap);
+  min-height: var(--nz-btn-height-md);
+  padding: 0 var(--nz-btn-pad-x-md);
+  border: 1.5px solid var(--nz-btn-border);
+  border-radius: var(--nz-btn-radius);
+  background: var(--nz-btn-bg);
+  color: var(--nz-btn-fg);
+  font-family: var(--nz-btn-font);
+  font-size: var(--nz-btn-size);
+  font-weight: var(--nz-btn-weight);
+  line-height: var(--nz-btn-leading);
+  letter-spacing: var(--nz-tracking-normal, 0);
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  transition: var(--nz-btn-transition);
+}
+
+.nz-btn:hover {
+  background: var(--nz-btn-bg-hover);
+  border-color: var(--nz-btn-border-hover);
+  color: var(--nz-btn-fg-hover);
+  box-shadow: var(--nz-btn-shadow-hover);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.nz-btn:active {
+  background: var(--nz-btn-bg-active);
+  border-color: var(--nz-btn-bg-active);
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.nz-btn:focus {
+  outline: none;
+}
+
+.nz-btn:focus-visible {
+  box-shadow: var(--nz-shadow-focus, 0 0 0 3px rgba(196, 30, 58, 0.35));
+}
+
+.nz-btn:disabled,
+.nz-btn.is-disabled,
+.nz-btn[aria-disabled="true"] {
+  background: var(--nz-color-surface-panel, #eef2f8);
+  border-color: var(--nz-color-border-strong, #dbe2ec);
+  color: var(--nz-color-text-subtle, #7a8494);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Variants
+   -------------------------------------------------------------------------- */
+
+.nz-btn-primary {
+  --nz-btn-bg: var(--nz-color-primary, #0b1526);
+  --nz-btn-bg-hover: var(--nz-color-hover-primary, #163056);
+  --nz-btn-bg-active: var(--nz-color-active-primary, #07101c);
+  --nz-btn-border: var(--nz-btn-bg);
+  --nz-btn-border-hover: var(--nz-btn-bg-hover);
+  --nz-btn-fg: var(--nz-color-text-inverse, #fff);
+}
+
+/* Secondary maps to --nz-color-secondary (mid navy), not accent crimson */
+.nz-btn-secondary {
+  --nz-btn-bg: var(--nz-color-secondary, #163056);
+  --nz-btn-bg-hover: var(--nz-color-primary, #0b1526);
+  --nz-btn-bg-active: var(--nz-color-primary-deep, #07101c);
+  --nz-btn-border: var(--nz-btn-bg);
+  --nz-btn-border-hover: var(--nz-btn-bg-hover);
+  --nz-btn-fg: var(--nz-color-text-inverse, #fff);
+}
+
+.nz-btn-accent {
+  --nz-btn-bg: var(--nz-color-accent, #c41e3a);
+  --nz-btn-bg-hover: var(--nz-color-hover-accent, #9b1530);
+  --nz-btn-bg-active: var(--nz-color-active-accent, #7f1126);
+  --nz-btn-border: var(--nz-btn-bg);
+  --nz-btn-border-hover: var(--nz-btn-bg-hover);
+  --nz-btn-fg: var(--nz-color-text-on-accent, #fff);
+  --nz-btn-shadow-hover: 0 10px 22px rgba(196, 30, 58, 0.22);
+}
+
+.nz-btn-outline {
+  --nz-btn-bg: transparent;
+  --nz-btn-bg-hover: var(--nz-color-hover-soft, rgba(11, 21, 38, 0.04));
+  --nz-btn-bg-active: var(--nz-color-surface-soft, #f5f7fb);
+  --nz-btn-border: var(--nz-color-primary, #0b1526);
+  --nz-btn-border-hover: var(--nz-color-accent, #c41e3a);
+  --nz-btn-fg: var(--nz-color-primary, #0b1526);
+  --nz-btn-fg-hover: var(--nz-color-accent, #c41e3a);
+  --nz-btn-shadow-hover: none;
+}
+
+.nz-btn-outline-light {
+  --nz-btn-bg: transparent;
+  --nz-btn-bg-hover: rgba(255, 255, 255, 0.1);
+  --nz-btn-bg-active: rgba(255, 255, 255, 0.16);
+  --nz-btn-border: rgba(255, 255, 255, 0.72);
+  --nz-btn-border-hover: #fff;
+  --nz-btn-fg: #fff;
+  --nz-btn-fg-hover: #fff;
+  --nz-btn-shadow-hover: none;
+}
+
+.nz-btn-text {
+  --nz-btn-bg: transparent;
+  --nz-btn-bg-hover: var(--nz-color-hover-soft, rgba(11, 21, 38, 0.04));
+  --nz-btn-bg-active: var(--nz-color-surface-soft, #f5f7fb);
+  --nz-btn-border: transparent;
+  --nz-btn-border-hover: transparent;
+  --nz-btn-fg: var(--nz-color-primary, #0b1526);
+  --nz-btn-fg-hover: var(--nz-color-accent, #c41e3a);
+  --nz-btn-shadow-hover: none;
+  min-height: auto;
+  padding: var(--nz-space-2, 0.5rem) var(--nz-space-3, 0.75rem);
+}
+
+.nz-btn-icon {
+  width: var(--nz-btn-height-md);
+  min-width: var(--nz-btn-height-md);
+  padding: 0;
+  border-radius: var(--nz-radius-sm, 10px);
+}
+
+.nz-btn-icon.nz-btn-sm {
+  width: var(--nz-btn-height-sm);
+  min-width: var(--nz-btn-height-sm);
+}
+
+.nz-btn-icon.nz-btn-lg {
+  width: var(--nz-btn-height-lg);
+  min-width: var(--nz-btn-height-lg);
+}
+
+.nz-btn-icon i,
+.nz-btn-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Sizes
+   -------------------------------------------------------------------------- */
+
+.nz-btn-sm {
+  min-height: var(--nz-btn-height-sm);
+  padding-inline: var(--nz-btn-pad-x-sm);
+  font-size: var(--nz-font-size-helper, 0.8125rem);
+}
+
+.nz-btn-lg {
+  min-height: var(--nz-btn-height-lg);
+  padding-inline: var(--nz-btn-pad-x-lg);
+  font-size: var(--nz-font-size-body, 1rem);
+}
+
+.nz-btn-block {
+  display: flex;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Arrow / icon motion
+   -------------------------------------------------------------------------- */
+
+.nz-btn-arrow,
+.nz-btn .nz-btn__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--nz-duration-base, 250ms) var(--nz-ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.nz-btn-arrow::after,
+.nz-btn.has-arrow .nz-btn__arrow::after {
+  content: "→";
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.nz-btn:hover .nz-btn-arrow,
+.nz-btn:hover .nz-btn__arrow,
+.nz-btn:focus-visible .nz-btn-arrow,
+.nz-btn:focus-visible .nz-btn__arrow {
+  transform: translateX(4px);
+}
+
+.nz-btn:hover .nz-btn__icon-trail,
+.nz-btn:focus-visible .nz-btn__icon-trail {
+  transform: translateX(3px);
+}
+
+.nz-btn__icon-trail {
+  display: inline-flex;
+  transition: transform var(--nz-duration-base, 250ms) var(--nz-ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.nz-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nz-space-3, 0.75rem);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .nz-btn {
+    min-height: 2.625rem;
+  }
+
+  .nz-btn-lg {
+    min-height: 3rem;
+    width: 100%;
+  }
+
+  .nz-btn-group {
+    width: 100%;
+  }
+
+  .nz-btn-group > .nz-btn {
+    flex: 1 1 auto;
+  }
+
+  .nz-btn-group > .nz-btn-icon {
+    flex: 0 0 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-btn,
+  .nz-btn-arrow,
+  .nz-btn .nz-btn__arrow,
+  .nz-btn__icon-trail {
+    transition: none;
+  }
+
+  .nz-btn:hover,
+  .nz-btn:active,
+  .nz-btn:hover .nz-btn-arrow,
+  .nz-btn:hover .nz-btn__arrow,
+  .nz-btn:focus-visible .nz-btn-arrow,
+  .nz-btn:focus-visible .nz-btn__arrow,
+  .nz-btn:hover .nz-btn__icon-trail,
+  .nz-btn:focus-visible .nz-btn__icon-trail {
+    transform: none;
+  }
+}

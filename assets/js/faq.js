@@ -14,11 +14,17 @@ Accordion.prototype.dropdown = function(e) {
   $this = $(this),
       $next = $this.next();
 
-  $next.slideToggle();
+  $next.slideToggle(220, function () {
+    if (window.NazoraPremium && window.NazoraPremium.api && typeof window.NazoraPremium.api.refreshScroll === 'function') {
+      try { window.NazoraPremium.api.refreshScroll(); } catch (err) {}
+    } else if (window.__nzMotion && typeof window.__nzMotion.scheduleRefresh === 'function') {
+      window.__nzMotion.scheduleRefresh(60);
+    }
+  });
   $this.parent().toggleClass('open');
 
   if (!e.data.multiple) {
-      $el.find('.init-body').not($next).slideUp().parent().removeClass('open');
+      $el.find('.init-body').not($next).slideUp(220).parent().removeClass('open');
   };
 }
 var accordion = new Accordion($('.init-wrap'), false);

@@ -1,432 +1,374 @@
 <?php
 $loadNazoraHome = true;
-$pagePreloadImage = 'assets/images/hero/hero-bg2.webp';
+$loadHomePremium = true;
 include 'header.php';
 ?>
 
-  <section class="nz-hero" id="nz-top">
-    <div class="nz-hero-media" aria-hidden="true"></div>
-    <div class="container">
-      <div class="nz-hero-inner">
-        <p class="nz-hero-brand">Nazora Tech</p>
-        <h1>Nazora Tech — Website, App &amp; Software Development Company in Kolkata</h1>
-        <p class="nz-hero-lead">Nazora Tech is a Kolkata-based studio for custom websites, mobile apps, software platforms, and AI automation — built for businesses across West Bengal and India with clear scope and practical delivery.</p>
-        <div class="nz-hero-actions">
-          <a class="optech-default-btn optech-white-btn" data-text="Discover More" href="service"><span class="btn-wraper">Discover More</span></a>
-          <a class="optech-default-btn nz-btn-red" data-text="Free Consultation" href="contact"><span class="btn-wraper">Free Consultation</span></a>
-          <a class="nz-hero-wa" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">
-            <i class="ri-whatsapp-fill" aria-hidden="true"></i>
-            <span>WhatsApp</span>
-          </a>
+<main class="nz-home-premium" id="nz-top">
+
+  <section class="nz-hp-hero">
+    <div class="nz-hp-hero-bg" data-nz-parallax="0.12" aria-hidden="true"></div>
+    <div class="container nz-hp-hero-grid">
+      <div class="nz-hp-hero-copy">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Nazora Tech · Kolkata software studio</p>
+        <h1 class="nz-hp-hero-title" data-nz-split>Turn your business idea into a website, app, or software that brings enquiries</h1>
+        <p class="nz-hp-lead" data-nz-animate="fade-up" data-nz-delay="0.08"><?php echo htmlspecialchars(nz_pricing_summary_line(), ENT_QUOTES, 'UTF-8'); ?> — with written scope, milestone reviews, and support from our Kestopur, Kolkata team.</p>
+        <ul class="nz-hp-hero-benefits" data-nz-stagger="li" data-nz-animate="fade-up">
+          <li><i data-lucide="globe" aria-hidden="true"></i> Websites that convert visitors into calls and quotes</li>
+          <li><i data-lucide="smartphone" aria-hidden="true"></i> Mobile apps with clear user flows and admin control</li>
+          <li><i data-lucide="database" aria-hidden="true"></i> Business software that replaces scattered sheets</li>
+          <li><i data-lucide="shield" aria-hidden="true"></i> Secure builds with practical after-launch support</li>
+        </ul>
+        <div class="nz-hp-actions" data-nz-animate="fade-up" data-nz-delay="0.16">
+          <a class="nz-btn nz-btn-accent has-arrow" href="contact" data-nz-magnetic="0.28">Get a Free Quote<span class="nz-btn__arrow" aria-hidden="true"></span></a>
+          <a class="nz-btn nz-btn-outline" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">Discuss Your Project</a>
         </div>
+        <p class="nz-hp-hero-note" data-nz-animate="fade-up" data-nz-delay="0.22">Transparent starting plans on <a href="pricing">pricing</a> · Or <a href="service">explore services</a></p>
       </div>
-    </div>
-    <a class="nz-hero-scroll" href="#nz-start" aria-label="Scroll to next section">
-      <span></span>
-    </a>
-  </section>
+      <div class="nz-hp-hero-visual" data-nz-animate="scale" data-nz-start="top 95%" aria-hidden="true">
+        <div class="nz-hp-stage">
+          <svg class="nz-hp-stage-links" viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="nz-hp-draw" data-nz-draw d="M150 120C210 120 230 190 240 210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <path class="nz-hp-draw" data-nz-draw d="M330 130C280 130 255 185 240 210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <path class="nz-hp-draw" data-nz-draw d="M240 210V280" stroke="currentColor" stroke-width="1.5"/>
+            <path class="nz-hp-draw" data-nz-draw d="M240 280C180 300 150 320 130 340" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <path class="nz-hp-draw" data-nz-draw d="M240 280C300 300 330 320 350 340" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+          </svg>
 
-  <section class="nz-trust" id="nz-start">
-    <div class="container">
-      <div class="nz-trust-card">
-        <h2>A practical path from a short brief to a live product</h2>
-        <div class="nz-start-grid">
-          <a class="nz-start-step" href="contact">
-            <em>01</em>
-            <strong>Share the goal</strong>
-            <p>Send a note or a WhatsApp message. We only ask what we need for the first version.</p>
-            <span>Start a brief <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
-          </a>
-          <a class="nz-start-step" href="pricing">
-            <em>02</em>
-            <strong>See a starting plan</strong>
-            <p>Websites from ₹1,999, apps from ₹7,999, and software from ₹4,999. The quote follows the scope.</p>
-            <span>View pricing <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
-          </a>
-          <a class="nz-start-step" href="portfolio">
-            <em>03</em>
-            <strong>Review real work</strong>
-            <p>Open case studies for websites, apps, software, and brand marks before you decide.</p>
-            <span>Open portfolio <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
-          </a>
-          <a class="nz-start-step" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">
-            <em>04</em>
-            <strong>Talk to the team</strong>
-            <p>Ask a question on WhatsApp and get a clear next step from the Kolkata studio.</p>
-            <span>Chat on WhatsApp <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-section nz-tools">
-    <div class="container">
-      <div class="nz-head-center">
-        <h2 class="nz-title">Fuel Your Digital Future with Nazora Tech's Tools</h2>
-        <p class="nz-lead">Strategy, design, and engineering in one team — so your product ships faster and performs longer.</p>
-      </div>
-      <div class="nz-tool-grid">
-        <article class="nz-tool-card">
-          <img src="assets/images/v2/illustration1.svg" alt="Website development in Kolkata" width="160" height="160" loading="lazy" decoding="async">
-          <h3>Website Development</h3>
-          <p>A website development company in Kolkata building fast, SEO-ready sites and affordable websites from Kestopur.</p>
-          <a class="nz-learn" href="service_details">Learn More</a>
-        </article>
-        <article class="nz-tool-card">
-          <img src="assets/images/v2/illustration2.svg" alt="Mobile app development in Kolkata" width="160" height="160" loading="lazy" decoding="async">
-          <h3>App Development</h3>
-          <p>Mobile app development in Kolkata for Android and iOS apps with clean UX, secure APIs, and scalable backends.</p>
-          <a class="nz-learn" href="app_development_details">Learn More</a>
-        </article>
-        <article class="nz-tool-card">
-          <img src="assets/images/v2/illustration3.svg" alt="Custom software solutions in Kolkata" width="160" height="160" loading="lazy" decoding="async">
-          <h3>Software Solutions</h3>
-          <p>Custom software development in Kolkata for CRM, billing, and workflow dashboards across Salt Lake and New Town.</p>
-          <a class="nz-learn" href="software_development_details">Learn More</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-section nz-industry">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Industry</span>
-        <h2 class="nz-title">Digital products built for how your industry works</h2>
-        <p class="nz-lead">From retail floors to professional firms — we tailor digital products to the way each industry sells, serves, and scales.</p>
-      </div>
-      <div class="nz-industry-grid">
-        <a class="nz-industry-item" href="service">
-          <div class="nz-icon-circle"><i class="ri-shopping-cart-2-line"></i></div>
-          <h3>Retail</h3>
-          <p>Storefronts, inventory flows, and customer journeys that keep checkout and operations aligned.</p>
-          <span class="nz-outline-btn">Learn More</span>
-        </a>
-        <a class="nz-industry-item" href="service">
-          <div class="nz-icon-circle"><i class="ri-briefcase-4-line"></i></div>
-          <h3>Professional Services</h3>
-          <p>Client portals, booking systems, and reporting tools that reduce admin and raise trust.</p>
-          <span class="nz-outline-btn">Learn More</span>
-        </a>
-        <a class="nz-industry-item" href="service">
-          <div class="nz-icon-circle"><i class="ri-restaurant-2-line"></i></div>
-          <h3>Food &amp; Beverage</h3>
-          <p>Ordering, menus, delivery coordination, and brand sites built for busy service teams.</p>
-          <span class="nz-outline-btn">Learn More</span>
-        </a>
-        <a class="nz-industry-item" href="service">
-          <div class="nz-icon-circle"><i class="ri-graduation-cap-line"></i></div>
-          <h3>Education</h3>
-          <p>Learning platforms, student portals, and content systems that keep cohorts engaged.</p>
-          <span class="nz-outline-btn">Learn More</span>
-        </a>
-        <a class="nz-industry-item" href="service">
-          <div class="nz-icon-circle"><i class="ri-flashlight-line"></i></div>
-          <h3>Energy &amp; Utilities</h3>
-          <p>Dashboards, field workflows, and customer portals for complex operational data.</p>
-          <span class="nz-outline-btn">Learn More</span>
-        </a>
-        <a class="nz-industry-item" href="service">
-          <div class="nz-icon-circle"><i class="ri-line-chart-line"></i></div>
-          <h3>Financial Services</h3>
-          <p>Secure reporting, client onboarding, and insight tools with compliance-minded design.</p>
-          <span class="nz-outline-btn">Learn More</span>
-        </a>
-      </div>
-
-      <div class="nz-industry-cta">
-        <a class="optech-default-btn nz-btn-red" data-text="Get Started" href="contact"><span class="btn-wraper">Get Started →</span></a>
-        <a class="optech-default-btn nz-btn-outline" data-text="Free Consultations" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener"><span class="btn-wraper">Free Consultations</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-section nz-why">
-    <div class="container">
-      <div class="nz-why-grid">
-        <div class="nz-why-copy">
-          <span class="nz-kicker">Why Choose Us</span>
-          <h2 class="nz-title">Your Digital Compass: Nazora Tech Guides the Way</h2>
-          <p>We combine strategy, design, development, and support so projects stay focused, faster, and easier to manage from kickoff to launch.</p>
-          <ul class="nz-check-list">
-            <li>
-              <span class="tick"><i class="ri-check-line"></i></span>
-              <div>
-                <strong>Comprehensive Features</strong>
-                <span>Web, app, software, SEO, and AI automation under one roof.</span>
-              </div>
-            </li>
-            <li>
-              <span class="tick"><i class="ri-check-line"></i></span>
-              <div>
-                <strong>User-Friendly Interface</strong>
-                <span>Clean UX that customers and internal teams actually enjoy using.</span>
-              </div>
-            </li>
-            <li>
-              <span class="tick"><i class="ri-check-line"></i></span>
-              <div>
-                <strong>Data-Driven Insights</strong>
-                <span>Dashboards and reporting that turn activity into decisions.</span>
-              </div>
-            </li>
-            <li>
-              <span class="tick"><i class="ri-check-line"></i></span>
-              <div>
-                <strong>Dedicated Post-Launch Support</strong>
-                <span>Practical support and updates from our Kestopur, Kolkata team after your product goes live.</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="nz-dash nz-dash--premium">
-          <div class="nz-dash-frame">
-            <aside class="nz-dash-side" aria-hidden="true">
-              <img class="logo-mini" src="assets/images/logo/nazora-logo.png" alt="" width="434" height="198" loading="lazy" decoding="async">
-              <ul class="nz-dash-nav" data-nz-dash-nav>
-                <li class="active" data-label="Website"><i class="ri-window-line"></i><span>Website</span></li>
-                <li data-label="App"><i class="ri-smartphone-line"></i><span>App</span></li>
-                <li data-label="Software"><i class="ri-code-s-slash-line"></i><span>Software</span></li>
-                <li data-label="SEO"><i class="ri-search-eye-line"></i><span>SEO</span></li>
-                <li data-label="AI"><i class="ri-robot-2-line"></i><span>AI</span></li>
-                <li data-label="Support"><i class="ri-customer-service-2-line"></i><span>Support</span></li>
-              </ul>
-            </aside>
-            <div class="nz-dash-main">
-              <div class="hello">
-                <strong>Project Snapshot</strong>
-                <span class="nz-dash-live"><i class="ri-checkbox-blank-circle-fill" aria-hidden="true"></i> Live client site</span>
-              </div>
-              <a class="nz-dash-shot" href="portfolio_details?slug=rc-logistics">
-                <span class="nz-dash-browser" aria-hidden="true"><i></i><i></i><i></i><em>rclogistics.org.in</em></span>
-                <picture>
-                  <source srcset="assets/images/projects/rg-logistic.webp" type="image/webp">
-                  <img src="assets/images/projects/rg-logistic.png" alt="RC Logistics website homepage designed and built by Nazora Tech" width="1200" height="579" loading="lazy" decoding="async">
-                </picture>
-                <span class="nz-dash-caption">RC Logistics &middot; Website case study</span>
-              </a>
-              <div class="nz-dash-cards">
-                <div class="nz-mini-card">
-                  <div class="label">Starting plans</div>
-                  <ul class="nz-dash-prices">
-                    <li><span><i class="ri-global-line" aria-hidden="true"></i> Website</span><strong>₹1,999/mo</strong></li>
-                    <li><span><i class="ri-smartphone-line" aria-hidden="true"></i> App</span><strong>₹7,999</strong></li>
-                    <li><span><i class="ri-cpu-line" aria-hidden="true"></i> Software</span><strong>₹4,999</strong></li>
-                  </ul>
-                </div>
-                <div class="nz-mini-card">
-                  <div class="label">How delivery works</div>
-                  <ol class="nz-dash-steps">
-                    <li>Brief</li>
-                    <li>Scope</li>
-                    <li>Build</li>
-                    <li>Review</li>
-                    <li>Launch</li>
-                  </ol>
-                </div>
-              </div>
+          <div class="nz-hp-card nz-hp-card--browser">
+            <div class="nz-hp-card-chrome"><i></i><i></i><i></i><span>nazoratech.in</span></div>
+            <div class="nz-hp-card-body">
+              <span class="nz-hp-skel nz-hp-skel--accent"></span>
+              <span class="nz-hp-skel"></span>
+              <span class="nz-hp-skel nz-hp-skel--short"></span>
+              <div class="nz-hp-card-grid"><span></span><span></span><span></span></div>
             </div>
+            <em>Website</em>
           </div>
-          <div class="nz-phone nz-phone--premium" aria-hidden="true">
-            <picture>
-              <source srcset="assets/images/home/mockup-app-phone.webp" type="image/webp">
-              <img src="assets/images/home/mockup-app-phone.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-            </picture>
-            <p class="nz-phone-note">Conceptual app preview</p>
+
+          <div class="nz-hp-card nz-hp-card--phone">
+            <div class="nz-hp-phone-notch"></div>
+            <div class="nz-hp-card-body">
+              <span class="nz-hp-skel nz-hp-skel--accent"></span>
+              <span class="nz-hp-skel"></span>
+              <span class="nz-hp-skel nz-hp-skel--short"></span>
+              <span class="nz-hp-pill"></span>
+            </div>
+            <em>Mobile App</em>
+          </div>
+
+          <div class="nz-hp-card nz-hp-card--hub">
+            <i data-lucide="cpu" aria-hidden="true"></i>
+            <strong>Software</strong>
+          </div>
+
+          <div class="nz-hp-card nz-hp-card--cloud">
+            <i data-lucide="cloud" aria-hidden="true"></i>
+            <div><strong>Cloud</strong><span>Reliable hosting &amp; sync</span></div>
+          </div>
+
+          <div class="nz-hp-card nz-hp-card--secure">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <div><strong>Security</strong><span>Protected access &amp; data</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="nz-section nz-addons">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Extra Addons</span>
-        <h2 class="nz-title">Enhance Your Experience with Powerful Addons</h2>
+  <section class="nz-hp-intro nz-section-pad" id="nz-start">
+    <div class="container nz-hp-intro-grid">
+      <div class="nz-hp-intro-media" data-nz-mask data-nz-zoom>
+        <picture>
+          <source srcset="assets/images/home/scale-startup.webp" type="image/webp">
+          <img src="assets/images/home/scale-startup.jpg" alt="Nazora Tech team collaboration" width="1152" height="864" loading="lazy" decoding="async">
+        </picture>
       </div>
-      <div class="nz-addon-grid nz-addon-grid--premium">
-        <article class="nz-addon-card">
-          <div class="nz-addon-media">
-            <picture>
-              <source srcset="assets/images/home/addon-team.webp" type="image/webp">
-              <img src="assets/images/home/addon-team.jpg" alt="Conceptual illustration of team access roles and collaborator controls" width="1152" height="864" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div class="nz-addon-copy">
-            <h3>Team Access</h3>
-            <p>Add collaborators, roles, and client logins so every stakeholder stays aligned without extra tools.</p>
-            <a class="nz-addon-link" href="service">Learn More →</a>
-          </div>
-        </article>
-        <article class="nz-addon-card">
-          <div class="nz-addon-media">
-            <picture>
-              <source srcset="assets/images/home/addon-integrations.webp" type="image/webp">
-              <img src="assets/images/home/addon-integrations.jpg" alt="Conceptual 3D illustration of CRM, API, payments and analytics integrations" width="1152" height="864" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div class="nz-addon-copy">
-            <h3>Post Integrations</h3>
-            <p>Connect CRM, WhatsApp, payment gateways, and analytics so your stack works as one system.</p>
-            <a class="nz-addon-link" href="service">Learn More →</a>
-          </div>
-        </article>
-        <article class="nz-addon-card">
-          <div class="nz-addon-media">
-            <picture>
-              <source srcset="assets/images/home/addon-profit.webp" type="image/webp">
-              <img src="assets/images/home/addon-profit.jpg" alt="Conceptual 3D illustration of profitability and analytics dashboards" width="1152" height="864" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div class="nz-addon-copy">
-            <h3>Profitability Report</h3>
-            <p>Live dashboards that surface revenue, costs, and growth signals your leadership can act on.</p>
-            <a class="nz-addon-link" href="service">Learn More →</a>
-          </div>
-        </article>
-        <article class="nz-addon-card">
-          <div class="nz-addon-media">
-            <picture>
-              <source srcset="assets/images/home/addon-orders.webp" type="image/webp">
-              <img src="assets/images/home/addon-orders.jpg" alt="Conceptual 3D illustration of order, inventory and fulfilment management" width="1152" height="864" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div class="nz-addon-copy">
-            <h3>Manage Orders</h3>
-            <p>Order, inventory, and fulfilment flows designed for retail and service businesses that move fast.</p>
-            <a class="nz-addon-link" href="service">Learn More →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-scale">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker is-light">Business Scale</span>
-        <h2 class="nz-title">Tailored Digital Solutions for Every Stage of Business Growth</h2>
-        <p class="nz-lead">Whether you are launching, expanding, or running multi-branch operations — Nazora Tech scales with you.</p>
-      </div>
-      <div class="nz-scale-grid nz-scale-grid--premium">
-        <article class="nz-scale-card">
-          <div class="nz-scale-media">
-            <picture><source srcset="assets/images/home/scale-startup.webp" type="image/webp"><img src="assets/images/home/scale-startup.jpg" alt="Startup team collaborating on a digital product" width="1152" height="864" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="body">
-            <h3>Startup</h3>
-            <p>Launch-ready websites and MVPs with clear pricing and fast iteration.</p>
-            <a href="pricing">Learn More →</a>
-          </div>
-        </article>
-        <article class="nz-scale-card">
-          <div class="nz-scale-media">
-            <picture><source srcset="assets/images/home/scale-smb.webp" type="image/webp"><img src="assets/images/home/scale-smb.jpg" alt="Small business owner using digital software tools" width="1152" height="864" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="body">
-            <h3>Small &amp; Micro Business</h3>
-            <p>Practical tools for sales, branding, and day-to-day digital presence.</p>
-            <a href="pricing">Learn More →</a>
-          </div>
-        </article>
-        <article class="nz-scale-card">
-          <div class="nz-scale-media">
-            <picture><source srcset="assets/images/home/scale-enterprise.webp" type="image/webp"><img src="assets/images/home/scale-enterprise.jpg" alt="Enterprise team planning software integrations" width="1152" height="864" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="body">
-            <h3>Medium Enterprise</h3>
-            <p>Custom software, integrations, and reporting for growing teams.</p>
-            <a href="contact">Learn More →</a>
-          </div>
-        </article>
-        <article class="nz-scale-card">
-          <div class="nz-scale-media">
-            <picture><source srcset="assets/images/home/scale-multibranch.webp" type="image/webp"><img src="assets/images/home/scale-multibranch.jpg" alt="Manager reviewing multi-location operations on a dashboard" width="1152" height="864" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="body">
-            <h3>Multi-Branch</h3>
-            <p>Centralized systems that keep locations, data, and teams in sync.</p>
-            <a href="contact">Learn More →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-section nz-pillars-section">
-    <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">Why Choose Nazora Tech</span>
-        <h2 class="nz-title">Built with clarity, local accountability, and honest delivery</h2>
-        <p class="nz-lead">From affordable websites in Kestopur to custom software services in Salt Lake, Kolkata, and across India — here is how we work with your business.</p>
-      </div>
-      <div class="nz-pillars-grid">
-        <article class="nz-pillar-card">
-          <div class="nz-pillar-icon"><i class="ri-file-list-3-line"></i></div>
-          <h3>Written Scope &amp; Clear Starting Plans</h3>
-          <p>Pages, features, timelines, and starting prices — websites from ₹1,999/month, apps from ₹7,999, and software from ₹4,999 — are confirmed before build starts.</p>
-        </article>
-        <article class="nz-pillar-card">
-          <div class="nz-pillar-icon"><i class="ri-map-pin-2-line"></i></div>
-          <h3>Direct Kolkata &amp; Kestopur Team</h3>
-          <p>Work directly with developers and marketers in Kestopur serving Salt Lake, New Town, Kolkata, West Bengal, and remote teams across India.</p>
-        </article>
-        <article class="nz-pillar-card">
-          <div class="nz-pillar-icon"><i class="ri-smartphone-line"></i></div>
-          <h3>Mobile-First &amp; SEO-Ready Builds</h3>
-          <p>Clean HTML structure, fast loading pages, and responsive phone-friendly layouts engineered to turn local visitors into real enquiries.</p>
-        </article>
-        <article class="nz-pillar-card">
-          <div class="nz-pillar-icon"><i class="ri-robot-2-line"></i></div>
-          <h3>Software &amp; AI Automation Services</h3>
-          <p>Custom CRM, billing dashboards, and AI automation services in Kolkata to handle lead follow-ups, enquiry routing, and repetitive daily workflows.</p>
-        </article>
-        <article class="nz-pillar-card">
-          <div class="nz-pillar-icon"><i class="ri-chat-check-line"></i></div>
-          <h3>Milestone Reviews in Plain Language</h3>
-          <p>You review working screens at each step instead of waiting until launch day to see how the website, app, or software feels.</p>
-        </article>
-        <article class="nz-pillar-card">
-          <div class="nz-pillar-icon"><i class="ri-shield-check-line"></i></div>
-          <h3>Practical After-Launch Support</h3>
-          <p>Testing before go-live plus direct phone, WhatsApp, and email support for fixes, content changes, and future upgrades.</p>
-        </article>
-      </div>
-      <div class="nz-pillars-foot">
-        <a class="nz-header-btn" href="portfolio">Explore Portfolio</a>
-        <a class="nz-outline-btn" href="pricing">View Starting Plans</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-download nz-download--premium">
-    <div class="container">
-      <div class="nz-download-banner">
-        <div class="nz-download-copy">
-          <span class="nz-kicker is-light">Start Your Project</span>
-          <h2>Navigating Growth, Elevating Businesses: <em>Nazora Tech's Path to Success</em></h2>
-          <a class="nz-solid-btn" href="contact">Get a Free Quote →</a>
-        </div>
-        <div class="nz-download-visual" aria-hidden="true">
-          <picture>
-            <source srcset="assets/images/home/cta-phones.webp" type="image/webp">
-            <img src="assets/images/home/cta-phones.jpg" alt="" width="1152" height="864" loading="lazy" decoding="async">
-          </picture>
-          <p class="nz-download-note">Conceptual product previews</p>
+      <div class="nz-hp-intro-copy">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-right">Company</p>
+        <h2 class="nz-hp-title" data-nz-animate="rise">A practical path from a short brief to a live product</h2>
+        <p class="nz-hp-text" data-nz-animate="fade-up">We combine strategy, design, development, and support so projects stay focused — from Kestopur, Kolkata to teams across India.</p>
+        <div class="nz-hp-intro-stats" data-nz-stagger=".nz-hp-stat">
+          <?php
+            $nzWebFrom = nz_pricing_from('website');
+            $nzAppFrom = nz_pricing_from('app');
+            $nzSoftFrom = nz_pricing_from('software');
+          ?>
+          <div class="nz-hp-stat"><strong><?php echo nz_pricing_format((int) $nzWebFrom['price']); ?></strong><span>Website packages from</span></div>
+          <div class="nz-hp-stat"><strong><?php echo nz_pricing_format((int) $nzAppFrom['price']); ?></strong><span>App packages from</span></div>
+          <div class="nz-hp-stat"><strong><?php echo nz_pricing_format((int) $nzSoftFrom['price']); ?></strong><span>Software from</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="nz-section nz-consult">
+  <section class="nz-hp-journey nz-section-pad" data-nz-timeline>
     <div class="container">
-      <div class="nz-consult-card">
-        <form action="send_email.php" method="POST" class="nz-form" data-form-id="home_consult">
-          <div class="nz-hp" aria-hidden="true"><label>Website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="row-fields">
+      <div class="nz-hp-head is-center">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade">Product journey</p>
+        <h2 class="nz-hp-title" data-nz-animate="rise">Four steps to a clear launch</h2>
+        <p class="nz-hp-lead" data-nz-animate="fade-up">A connected path from first brief to live product — transparent, paced, and reviewable at every milestone.</p>
+      </div>
+      <ol class="nz-hp-timeline" data-nz-progress>
+        <li class="nz-hp-timeline-rail" aria-hidden="true">
+          <span class="nz-hp-timeline-rail-track"></span>
+          <span class="nz-hp-timeline-rail-fill" data-nz-progress-bar></span>
+        </li>
+        <li class="nz-hp-timeline-step" data-nz-timeline-step>
+          <span class="nz-hp-timeline-node" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><path d="M13 20.5h14M20 13.5v14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+          </span>
+          <div class="nz-hp-timeline-copy">
+            <em>01</em>
+            <h3>Share the goal</h3>
+            <p>Send a note or WhatsApp message. We only ask what we need for the first version.</p>
+            <a href="contact">Start a brief →</a>
+          </div>
+        </li>
+        <li class="nz-hp-timeline-step" data-nz-timeline-step>
+          <span class="nz-hp-timeline-node" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><path d="M14 26V14h8.5a4 4 0 0 1 0 8H17M17 22l7 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="nz-hp-timeline-copy">
+            <em>02</em>
+            <h3>See a starting plan</h3>
+            <p><?php echo htmlspecialchars(nz_pricing_summary_line(), ENT_QUOTES, 'UTF-8'); ?>. The quote follows the scope.</p>
+            <a href="pricing">View pricing →</a>
+          </div>
+        </li>
+        <li class="nz-hp-timeline-step" data-nz-timeline-step>
+          <span class="nz-hp-timeline-node" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="14" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.75"/><path d="M12 18h16" stroke="currentColor" stroke-width="1.75"/></svg>
+          </span>
+          <div class="nz-hp-timeline-copy">
+            <em>03</em>
+            <h3>Review real work</h3>
+            <p>Open case studies for websites, apps, software, and brand marks before you decide.</p>
+            <a href="portfolio">Open portfolio →</a>
+          </div>
+        </li>
+        <li class="nz-hp-timeline-step" data-nz-timeline-step>
+          <span class="nz-hp-timeline-node" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/><path d="M14 24c1.8-3.2 4-4.8 6-4.8s4.2 1.6 6 4.8M17.2 17.2a2.8 2.8 0 1 0 5.6 0 2.8 2.8 0 0 0-5.6 0Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+          </span>
+          <div class="nz-hp-timeline-copy">
+            <em>04</em>
+            <h3>Talk to the team</h3>
+            <p>Ask a question on WhatsApp and get a clear next step from the Kolkata studio.</p>
+            <a href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="nz-hp-services nz-section-pad">
+    <div class="container">
+      <div class="nz-hp-head is-center">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade">Core services</p>
+        <h2 class="nz-hp-title" data-nz-animate="rise">Fuel your digital future with Nazora Tech</h2>
+        <p class="nz-hp-lead" data-nz-animate="fade-up">Strategy, design, and engineering in one team — so your product ships faster and performs longer.</p>
+      </div>
+      <div class="nz-hp-service-grid" data-nz-stagger=".nz-hp-service" data-nz-animate="scale">
+        <article class="nz-hp-service nz-card" data-nz-tilt="4">
+          <div class="nz-icon-box nz-icon-box-soft"><i class="ri-window-line" aria-hidden="true"></i></div>
+          <h3 class="nz-card-title">Website Development</h3>
+          <p class="nz-card-text">Fast, SEO-ready business sites and affordable websites from Kestopur, Kolkata.</p>
+          <a class="nz-card-link" href="service_details">Learn more</a>
+        </article>
+        <article class="nz-hp-service nz-card" data-nz-tilt="4">
+          <div class="nz-icon-box nz-icon-box-soft"><i class="ri-smartphone-line" aria-hidden="true"></i></div>
+          <h3 class="nz-card-title">App Development</h3>
+          <p class="nz-card-text">Android and iOS apps with clean UX, secure APIs, and scalable backends.</p>
+          <a class="nz-card-link" href="app_development_details">Learn more</a>
+        </article>
+        <article class="nz-hp-service nz-card" data-nz-tilt="4">
+          <div class="nz-icon-box nz-icon-box-soft"><i class="ri-database-2-line" aria-hidden="true"></i></div>
+          <h3 class="nz-card-title">Software Solutions</h3>
+          <p class="nz-card-text">CRM, billing, and workflow dashboards for Salt Lake, New Town, and beyond.</p>
+          <a class="nz-card-link" href="software_development_details">Learn more</a>
+        </article>
+        <article class="nz-hp-service nz-card" data-nz-tilt="4">
+          <div class="nz-icon-box nz-icon-box-soft"><i class="ri-megaphone-line" aria-hidden="true"></i></div>
+          <h3 class="nz-card-title">Digital Marketing</h3>
+          <p class="nz-card-text">SEO, ads, and growth campaigns aligned with the products we build.</p>
+          <a class="nz-card-link" href="digital_marketing_details">Learn more</a>
+        </article>
+        <article class="nz-hp-service nz-card" data-nz-tilt="4">
+          <div class="nz-icon-box nz-icon-box-soft"><i class="ri-robot-2-line" aria-hidden="true"></i></div>
+          <h3 class="nz-card-title">AI Automation</h3>
+          <p class="nz-card-text">Practical enquiry sorting, notifications, and workflow support that save time.</p>
+          <a class="nz-card-link" href="contact">Learn more</a>
+        </article>
+        <article class="nz-hp-service nz-card" data-nz-tilt="4">
+          <div class="nz-icon-box nz-icon-box-soft"><i class="ri-tools-line" aria-hidden="true"></i></div>
+          <h3 class="nz-card-title">Support &amp; Care</h3>
+          <p class="nz-card-text">Post-launch fixes, updates, and guidance from our Kolkata team.</p>
+          <a class="nz-card-link" href="contact">Learn more</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="nz-hp-why nz-section-pad">
+    <div class="container nz-hp-why-grid">
+      <div>
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Why choose us</p>
+        <h2 class="nz-hp-title" data-nz-animate="fade-up">Your digital compass for focused delivery</h2>
+        <ul class="nz-hp-checks" data-nz-stagger="li">
+          <li><i class="ri-check-line" aria-hidden="true"></i><div><strong>Comprehensive features</strong><span>Web, app, software, SEO, and AI under one roof.</span></div></li>
+          <li><i class="ri-check-line" aria-hidden="true"></i><div><strong>User-friendly interfaces</strong><span>UX customers and internal teams actually enjoy.</span></div></li>
+          <li><i class="ri-check-line" aria-hidden="true"></i><div><strong>Data-driven insights</strong><span>Dashboards that turn activity into decisions.</span></div></li>
+          <li><i class="ri-check-line" aria-hidden="true"></i><div><strong>Post-launch support</strong><span>Practical updates from our Kestopur team.</span></div></li>
+        </ul>
+      </div>
+      <div class="nz-hp-why-panel" data-nz-animate="fade-left" data-nz-zoom>
+        <picture>
+          <source srcset="assets/images/home/mockup-app-phone.webp" type="image/webp">
+          <img src="assets/images/home/mockup-app-phone.jpg" alt="Conceptual mobile app preview by Nazora Tech" width="720" height="1280" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="nz-hp-tech nz-section-pad-sm">
+    <div class="container">
+      <div class="nz-hp-head is-center">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Technologies</p>
+        <h2 class="nz-hp-title" data-nz-animate="fade-up">Stacks we ship with</h2>
+      </div>
+      <div class="nz-hp-tech-marquee" aria-label="Technology list">
+        <div class="nz-hp-tech-track">
+          <?php
+          $techs = ['PHP', 'JavaScript', 'React', 'Node', 'Flutter', 'MySQL', 'WordPress', 'REST APIs', 'SEO', 'Cloud', 'WhatsApp API', 'Analytics'];
+          foreach (array_merge($techs, $techs) as $t) {
+              echo '<span class="nz-hp-tech-pill">' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . '</span>';
+          }
+          ?>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nz-hp-excellence nz-section-pad">
+    <div class="container">
+      <div class="nz-hp-excellence-intro">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Engineering excellence</p>
+        <h2 class="nz-hp-title" data-nz-animate="fade-up">Built for reliability after launch — not just at launch</h2>
+        <p class="nz-hp-lead" data-nz-animate="fade-up">Technology depth, secure foundations, room to scale, and ongoing support from our Kolkata team.</p>
+      </div>
+      <div class="nz-hp-excellence-list" data-nz-stagger=".nz-hp-ex-row">
+        <article class="nz-hp-ex-row" data-nz-animate="fade-up">
+          <span class="nz-hp-ex-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 34V14l14-6 14 6v20l-14 6-14-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M24 16v22M10 14l14 8 14-8" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>Technology expertise</h3>
+            <p>Modern stacks for websites, apps, and software — chosen for maintainability, performance, and the way your team will actually use the product.</p>
+          </div>
+        </article>
+        <article class="nz-hp-ex-row" data-nz-animate="fade-up">
+          <span class="nz-hp-ex-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 8l14 6v10c0 9.2-6.2 15.6-14 18-7.8-2.4-14-8.8-14-18V14l14-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M18.5 24.5l4 4 7-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>Security by design</h3>
+            <p>Access control, secure APIs, careful data handling, and practical hardening so customer information and business workflows stay protected.</p>
+          </div>
+        </article>
+        <article class="nz-hp-ex-row" data-nz-animate="fade-up">
+          <span class="nz-hp-ex-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 34h28M14 34V18h8v16M26 34V12h8v22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>Scalable architecture</h3>
+            <p>Systems structured to grow with branches, users, and integrations — without rewriting the foundation every time demand increases.</p>
+          </div>
+        </article>
+        <article class="nz-hp-ex-row" data-nz-animate="fade-up">
+          <span class="nz-hp-ex-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="1.75"/><path d="M24 16v9l5 3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>Ongoing support</h3>
+            <p>Post-launch fixes, content updates, and practical guidance via phone, WhatsApp, and email — so delivery continues after go-live.</p>
+          </div>
+        </article>
+      </div>
+      <div class="nz-hp-actions" data-nz-animate="fade-up">
+        <a class="nz-btn nz-btn-primary" href="service">Explore services</a>
+        <a class="nz-btn nz-btn-outline" href="pricing">View starting plans</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="nz-hp-industry nz-section-pad">
+    <div class="container">
+      <div class="nz-hp-head is-center">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Industry</p>
+        <h2 class="nz-hp-title" data-nz-animate="fade-up">Digital products built for how your industry works</h2>
+      </div>
+      <div class="nz-hp-industry-grid" data-nz-stagger=".nz-hp-industry-item">
+        <?php
+        $industries = [
+          ['ri-shopping-cart-2-line', 'Retail', 'Storefronts, inventory flows, and customer journeys that keep checkout and operations aligned.'],
+          ['ri-briefcase-4-line', 'Professional Services', 'Client portals, booking systems, and reporting tools that reduce admin and raise trust.'],
+          ['ri-restaurant-2-line', 'Food & Beverage', 'Ordering, menus, delivery coordination, and brand sites for busy service teams.'],
+          ['ri-graduation-cap-line', 'Education', 'Learning platforms, student portals, and content systems that keep cohorts engaged.'],
+          ['ri-flashlight-line', 'Energy & Utilities', 'Dashboards, field workflows, and customer portals for complex operational data.'],
+          ['ri-line-chart-line', 'Financial Services', 'Secure reporting, client onboarding, and insight tools with compliance-minded design.'],
+        ];
+        foreach ($industries as [$icon, $title, $copy]) :
+        ?>
+        <a class="nz-hp-industry-item" href="service">
+          <div class="nz-icon-box"><i class="<?php echo $icon; ?>" aria-hidden="true"></i></div>
+          <h3><?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?></h3>
+          <p><?php echo htmlspecialchars($copy, ENT_QUOTES, 'UTF-8'); ?></p>
+          <span>Learn more →</span>
+        </a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <section class="nz-hp-scale nz-section-pad">
+    <div class="container">
+      <div class="nz-hp-head is-center">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Business scale</p>
+        <h2 class="nz-hp-title" data-nz-animate="fade-up">Tailored solutions for every growth stage</h2>
+      </div>
+      <div class="nz-hp-scale-grid" data-nz-stagger=".nz-hp-scale-card">
+        <article class="nz-hp-scale-card"><h3>Startup</h3><p>Launch-ready websites and MVPs with clear pricing and fast iteration.</p><a href="pricing">Learn more →</a></article>
+        <article class="nz-hp-scale-card"><h3>Small &amp; Micro Business</h3><p>Practical tools for sales, branding, and day-to-day digital presence.</p><a href="pricing">Learn more →</a></article>
+        <article class="nz-hp-scale-card"><h3>Medium Enterprise</h3><p>Custom software, integrations, and reporting for growing teams.</p><a href="contact">Learn more →</a></article>
+        <article class="nz-hp-scale-card"><h3>Multi-Branch</h3><p>Centralized systems that keep locations, data, and teams in sync.</p><a href="contact">Learn more →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="nz-hp-quotes nz-section-pad-sm">
+    <div class="container">
+      <div class="nz-hp-head is-center">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Client work</p>
+        <h2 class="nz-hp-title" data-nz-animate="fade-up">Built for clarity and accountability</h2>
+      </div>
+      <div class="swiper nz-hp-swiper" data-nz-swiper='{"loop":true,"autoplay":{"delay":4500},"pagination":{"el":".nz-hp-swiper-dots"}}'>
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><blockquote class="nz-hp-quote"><p>Written scope, clear starting plans, and milestone reviews in plain language — before build starts.</p><cite>Delivery principles · Nazora Tech</cite></blockquote></div>
+          <div class="swiper-slide"><blockquote class="nz-hp-quote"><p>Direct Kolkata &amp; Kestopur team for websites, apps, software, and AI automation across India.</p><cite>Local accountability · Nazora Tech</cite></blockquote></div>
+          <div class="swiper-slide"><blockquote class="nz-hp-quote"><p>Mobile-first, SEO-ready builds engineered to turn local visitors into real enquiries.</p><cite>Product craft · Nazora Tech</cite></blockquote></div>
+        </div>
+        <div class="nz-hp-swiper-dots swiper-pagination" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nz-hp-consult nz-section-pad">
+    <div class="container">
+      <div class="nz-hp-consult-card">
+        <form action="send_email.php" method="POST" class="nz-hp-form" data-form-id="home_consult">
+          <div class="nz-form-hp" aria-hidden="true"><label>Website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="nz-hp-form-row">
             <input type="text" name="name" placeholder="Your name" required>
             <input type="tel" name="phone" placeholder="Phone number" required>
           </div>
@@ -440,70 +382,55 @@ include 'header.php';
             <option value="AI Automation">AI Automation</option>
           </select>
           <textarea name="message" placeholder="Write your message" required></textarea>
-          <button type="submit">Send Message</button>
+          <button type="submit" class="nz-btn nz-btn-accent nz-btn-block">Send Message</button>
         </form>
-        <div>
-          <span class="nz-kicker">Free Consultation</span>
-          <h2>Tell us what you want to build</h2>
-          <p>Share a short brief and we will respond with a clear next step, timeline guidance, and practical recommendations.</p>
-          <ul class="nz-check-list">
-            <li>
-              <span class="tick"><i class="ri-check-line"></i></span>
-              <div><strong>Full-stack delivery</strong><span>Websites, mobile apps, custom software, SEO, and AI automation services in Kolkata.</span></div>
-            </li>
-            <li>
-              <span class="tick"><i class="ri-check-line"></i></span>
-              <div><strong>Kolkata-based team</strong><span>Serving Kestopur, Salt Lake, New Town, Kolkata, West Bengal, and remote teams across India.</span></div>
-            </li>
+        <div class="nz-hp-consult-copy" data-nz-animate="fade-left">
+          <p class="nz-hp-eyebrow">Free consultation</p>
+          <h2 class="nz-hp-title">Tell us what you want to build</h2>
+          <p class="nz-hp-text">Share a short brief and we will respond with a clear next step, timeline guidance, and practical recommendations.</p>
+          <ul class="nz-hp-checks">
+            <li><i class="ri-check-line" aria-hidden="true"></i><div><strong>Full-stack delivery</strong><span>Websites, apps, software, SEO, and AI automation in Kolkata.</span></div></li>
+            <li><i class="ri-check-line" aria-hidden="true"></i><div><strong>Kolkata-based team</strong><span>Serving Kestopur, Salt Lake, New Town, and remote teams across India.</span></div></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="nz-section" style="background:var(--nz-soft)">
+  <section class="nz-hp-faq nz-section-pad" id="faq">
     <div class="container">
-      <div class="nz-head-center">
-        <span class="nz-kicker">FAQ</span>
-        <h2 class="nz-title">Frequently Asked Questions</h2>
-        <p class="nz-lead">Quick answers for businesses comparing options or requesting a quote.</p>
+      <div class="nz-hp-head is-center">
+        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">FAQ</p>
+        <h2 class="nz-hp-title" data-nz-animate="fade-up">Frequently Asked Questions</h2>
       </div>
-      <div class="faq-accordion init-wrap">
-        <div class="faq-item open" id="faq">
+      <div class="faq-accordion init-wrap nz-hp-faq-list" data-nz-animate="fade-up">
+        <div class="faq-item open">
           <h3 class="init-header">Who is Nazora Tech?</h3>
-          <div class="init-body">
-            <p>Nazora Tech is an independent website, app and software development company based in Kestopur, Kolkata, West Bengal. We help businesses across India with websites, mobile apps, custom software, digital marketing, and AI automation.</p>
-          </div>
+          <div class="init-body"><p>Nazora Tech is an independent website, app and software development company based in Kestopur, Kolkata, West Bengal. We help businesses across India with websites, mobile apps, custom software, digital marketing, and AI automation.</p></div>
         </div>
         <div class="faq-item">
           <h3 class="init-header">Do you build custom websites and business apps?</h3>
-          <div class="init-body">
-            <p>Yes. We build custom websites, mobile apps, and internal software systems that match your goals and budget.</p>
-          </div>
+          <div class="init-body"><p>Yes. We build custom websites, mobile apps, and internal software systems that match your goals and budget.</p></div>
         </div>
         <div class="faq-item">
           <h3 class="init-header">Can I request AI automation for lead handling or workflow support?</h3>
-          <div class="init-body">
-            <p>Yes. We can design simple automation flows, chat support workflows, and process improvements to save time.</p>
-          </div>
+          <div class="init-body"><p>Yes. We can design simple automation flows, chat support workflows, and process improvements to save time.</p></div>
         </div>
         <div class="faq-item">
           <h3 class="init-header">How quickly can you start a project?</h3>
-          <div class="init-body">
-            <p>After the consultation, we typically move quickly into planning and share the best next steps without delay.</p>
-          </div>
+          <div class="init-body"><p>After the consultation, we typically move quickly into planning and share the best next steps without delay.</p></div>
         </div>
         <div class="faq-item">
           <h3 class="init-header">Do you provide support after launch?</h3>
-          <div class="init-body">
-            <p>Yes. We offer support, maintenance, and practical guidance so the solution continues to perform after delivery.</p>
-          </div>
+          <div class="init-body"><p>Yes. We offer support, maintenance, and practical guidance so the solution continues to perform after delivery.</p></div>
         </div>
       </div>
     </div>
   </section>
 
+</main>
+
   <script src="assets/js/contact-form.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/contact-form.js'); ?>" defer></script>
-  <script src="assets/js/nz-home.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-home.js'); ?>" defer></script>
+  <script src="assets/js/nz-home-premium.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-home-premium.js'); ?>" defer></script>
 
 <?php include 'footer.php'; ?>

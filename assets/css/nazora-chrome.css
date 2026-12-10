@@ -1,0 +1,665 @@
+/**
+ * Nazora chrome — premium header / nav / footer (Phase 4).
+ * Scoped to header/footer so inner-page content keeps legacy look.
+ */
+
+.nz-site-header,
+.nz-footer,
+.nz-footer-cta,
+.nz-back-top {
+  --nz-chrome-display: var(--nz-font-display, "Lexend", sans-serif);
+  --nz-chrome-body: var(--nz-font-body, "Lexend", sans-serif);
+  --nz-chrome-navy: var(--nz-color-primary, #0b1526);
+  --nz-chrome-deep: var(--nz-color-primary-deep, #07101c);
+  --nz-chrome-accent: var(--nz-color-accent, #c41e3a);
+  --nz-chrome-ink: var(--nz-color-text-primary, #121826);
+  --nz-chrome-muted: var(--nz-color-text-muted, #5f6b7a);
+  --nz-chrome-line: var(--nz-color-border, #e6ebf2);
+  --nz-chrome-soft: var(--nz-color-surface-soft, #f5f7fb);
+  font-family: var(--nz-chrome-body);
+}
+
+/* —— Header —— */
+:root {
+  --nz-header-h: 88px;
+  --nz-float-stack: 7.5rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--nz-header-h) + 12px);
+}
+
+body.nazora-theme.nazora-home,
+body.nazora-theme.nazora-page {
+  padding-top: var(--nz-header-h);
+}
+
+body.nazora-theme.nazora-page .optech-breadcrumb {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+}
+
+body.nazora-theme .nz-site-header.site-header {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  width: 100%;
+  background: #fff !important;
+  border-bottom: 1px solid rgba(11, 21, 38, 0.06);
+  box-shadow: 0 1px 0 rgba(11, 21, 38, 0.03);
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+body.nazora-theme .nz-site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-bottom-color: rgba(11, 21, 38, 0.08);
+  box-shadow: 0 10px 28px rgba(11, 21, 38, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+body.nazora-theme .nz-header-top {
+  display: none !important;
+}
+
+body.nazora-theme .nz-header-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0.55rem 0;
+  list-style: none;
+}
+
+body.nazora-theme .nz-header-info li,
+body.nazora-theme .nz-header-info a {
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+body.nazora-theme .nz-header-info a:hover {
+  color: #fff !important;
+}
+
+body.nazora-theme .nz-header-bottom,
+body.nazora-theme .nz-header-bar {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+body.nazora-theme .nz-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 72px;
+  height: 72px;
+  padding: 0;
+}
+
+body.nazora-theme .nz-site-header .brand-logo {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+body.nazora-theme .nz-site-header .brand-logo a {
+  display: inline-flex;
+  align-items: center;
+}
+
+body.nazora-theme .nz-site-header .brand-logo img {
+  width: auto;
+  height: 44px;
+  max-width: 140px;
+  display: block;
+  object-fit: contain;
+}
+
+body.nazora-theme .nz-site-header .menu-block-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+body.nazora-theme .nz-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+body.nazora-theme .nz-site-header .site-menu-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.nazora-theme .nz-site-header .nav-link-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.55rem 0.95rem;
+  color: var(--nz-chrome-navy) !important;
+  font-family: var(--nz-chrome-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+body.nazora-theme .nz-site-header .nav-link-item::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.35rem;
+  height: 2px;
+  background: var(--nz-chrome-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.nazora-theme .nz-site-header .nav-link-item:hover,
+body.nazora-theme .nz-site-header .nav-link-item.is-active,
+body.nazora-theme .nz-site-header .nav-item.is-active > .nav-link-item {
+  color: var(--nz-chrome-accent) !important;
+}
+
+body.nazora-theme .nz-site-header .nav-link-item:hover::after,
+body.nazora-theme .nz-site-header .nav-link-item.is-active::after,
+body.nazora-theme .nz-site-header .nav-item.is-active > .nav-link-item::after {
+  transform: scaleX(1);
+}
+
+body.nazora-theme .nz-site-header .sub-menu {
+  min-width: 220px;
+  padding: 0.55rem;
+  border: 1px solid var(--nz-chrome-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(11, 21, 38, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+body.nazora-theme .nz-site-header .nav-item-has-children:hover > .sub-menu,
+body.nazora-theme .nz-site-header .nav-item-has-children:focus-within > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+body.nazora-theme .nz-site-header .sub-menu a {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  color: var(--nz-chrome-ink) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+body.nazora-theme .nz-site-header .sub-menu a:hover,
+body.nazora-theme .nz-site-header .sub-menu a.is-active {
+  background: var(--nz-chrome-soft);
+  color: var(--nz-chrome-accent) !important;
+}
+
+body.nazora-theme .nz-header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65rem;
+  padding: 0 1.15rem;
+  border-radius: 10px;
+  background: var(--nz-chrome-navy) !important;
+  border: 1.5px solid var(--nz-chrome-navy) !important;
+  color: #fff !important;
+  font-family: "Lexend", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+body.nazora-theme .nz-header-btn:hover {
+  background: var(--nz-chrome-accent) !important;
+  border-color: var(--nz-chrome-accent) !important;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+body.nazora-theme .nz-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border: 1px solid var(--nz-chrome-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--nz-chrome-navy);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+body.nazora-theme .nz-menu-btn:hover,
+body.nazora-theme .nz-menu-btn[aria-expanded="true"] {
+  border-color: var(--nz-chrome-accent);
+  color: var(--nz-chrome-accent);
+}
+
+body.nazora-theme .nz-menu-btn .nz-burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 18px;
+}
+
+body.nazora-theme .nz-menu-btn .nz-burger span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.28s ease, opacity 0.2s ease;
+}
+
+body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-burger span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-burger span:nth-child(2) {
+  opacity: 0;
+}
+
+body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-burger span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile drawer polish */
+@media (max-width: 991px) {
+  body.nazora-theme .nz-site-header .menu-block.active {
+    background: #fff;
+    box-shadow: -12px 0 40px rgba(11, 21, 38, 0.14);
+  }
+
+  body.nazora-theme .nz-site-header .menu-block .nav-link-item::after {
+    display: none;
+  }
+
+  body.nazora-theme .nz-site-header .site-menu-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  body.nazora-theme .nz-site-header .nav-link-item {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--nz-chrome-line);
+  }
+
+  body.nazora-theme .nz-mobile-menu-foot {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--nz-chrome-line);
+  }
+
+  body.nazora-theme .nz-mobile-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border-radius: 10px;
+    background: var(--nz-chrome-navy);
+    color: #fff !important;
+    font-weight: 650;
+    text-decoration: none !important;
+  }
+}
+
+body.nz-nav-lock {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* —— Footer CTA —— */
+.nz-footer-cta {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 3.75rem) 0;
+  background: var(--nz-chrome-deep);
+  color: #fff;
+}
+
+.nz-footer-cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.nz-footer-cta-copy {
+  max-width: 38rem;
+}
+
+.nz-footer-cta-kicker {
+  margin: 0 0 0.45rem;
+  color: #ff8fa0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nz-footer-cta-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--nz-chrome-display);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.nz-footer-cta-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.nz-footer-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.nz-footer-cta-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border-radius: 10px;
+  font-weight: 650;
+  font-size: 0.925rem;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.nz-footer-cta-actions .is-primary {
+  background: var(--nz-chrome-accent);
+  color: #fff !important;
+}
+
+.nz-footer-cta-actions .is-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff !important;
+}
+
+.nz-footer-cta-actions a:hover {
+  transform: translateY(-1px);
+}
+
+/* —— Footer —— */
+body.nazora-theme .nz-footer.optech-footer-section {
+  background: var(--nz-chrome-navy) !important;
+  color: rgba(255, 255, 255, 0.78);
+  padding: clamp(2.75rem, 6vw, 4.5rem) 0 1.5rem !important;
+}
+
+body.nazora-theme .nz-footer-top {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(14rem, 1.15fr);
+  gap: 1.5rem 1.25rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.nazora-theme .nz-footer-heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--nz-chrome-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+body.nazora-theme .nz-footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.nazora-theme .nz-footer-col li + li {
+  margin-top: 0.45rem;
+}
+
+body.nazora-theme .nz-footer-col a,
+body.nazora-theme .nz-footer-col span {
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+body.nazora-theme .nz-footer-col a:hover {
+  color: #fff !important;
+  padding-left: 3px;
+}
+
+body.nazora-theme .nz-footer-news p {
+  margin: 0 0 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.65;
+}
+
+body.nazora-theme .nz-news-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 10px;
+  background: var(--nz-chrome-accent);
+  color: #fff !important;
+  font-weight: 650;
+  font-size: 0.875rem;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+body.nazora-theme .nz-news-cta:hover {
+  background: #9b1530;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+body.nazora-theme .nz-social {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+body.nazora-theme .nz-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font-size: 1.05rem;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+body.nazora-theme .nz-social a i {
+  color: inherit !important;
+  font-family: remixicon !important;
+}
+
+body.nazora-theme .nz-social a:hover {
+  background: var(--nz-chrome-accent) !important;
+  border-color: var(--nz-chrome-accent);
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+body.nazora-theme .nz-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding-top: 1.35rem;
+}
+
+body.nazora-theme .nz-footer-bottom .brand img {
+  height: 44px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+body.nazora-theme .nz-footer-bottom p,
+body.nazora-theme .nz-footer-bottom .legal,
+body.nazora-theme .nz-footer-bottom .legal a {
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-size: 0.8125rem;
+}
+
+body.nazora-theme .nz-footer-bottom .legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  align-items: center;
+}
+
+body.nazora-theme .nz-footer-bottom .legal a:hover {
+  color: #fff !important;
+}
+
+/* Prefer chrome back-to-top over legacy progress circle */
+body.nazora-theme .paginacontainer {
+  display: none !important;
+}
+
+/* Floating contact + back-to-top stack (right rail) */
+body.nazora-theme .floating-contact-actions {
+  position: fixed !important;
+  left: auto !important;
+  right: max(1rem, env(safe-area-inset-right, 0px)) !important;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 940;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+body.nazora-theme .floating-contact-btn {
+  margin: 0 !important;
+}
+
+.nz-back-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: var(--nz-float-stack, 7.5rem);
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nz-chrome-navy);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(11, 21, 38, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease;
+}
+
+.nz-back-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nz-back-top:hover {
+  background: var(--nz-chrome-accent);
+}
+
+@media (max-width: 991px) {
+  body.nazora-theme .nz-footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.nazora-theme .nz-navbar {
+    min-height: 64px;
+    height: 64px;
+  }
+
+  body.nazora-theme .nz-site-header .brand-logo img {
+    height: 38px;
+  }
+
+  body.nazora-theme .nz-site-header .menu-block-wrapper {
+    flex: 0 0 auto;
+  }
+
+  :root {
+    --nz-float-stack: 8.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body.nazora-theme .nz-footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .nz-footer-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nz-back-top {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  :root {
+    --nz-float-stack: 8.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-site-header,
+  .nz-header-btn,
+  .nz-site-header .sub-menu,
+  .nz-site-header .nav-link-item::after,
+  .nz-back-top,
+  .nz-news-cta,
+  .nz-social a {
+    transition: none !important;
+  }
+}

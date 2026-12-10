@@ -93,7 +93,7 @@ function handleFormSubmit(form) {
         return;
     }
     
-    // Prepare form data
+    // Prepare form data (include optional package/budget when present)
     const formData = new FormData();
     formData.append('name', name);
     formData.append('email', email);
@@ -102,15 +102,27 @@ function handleFormSubmit(form) {
         formData.append('service', service);
     }
     formData.append('message', message);
+    const packageInput = form.querySelector('[name="package_id"]');
+    const budgetInput = form.querySelector('[name="budget"]');
+    if (packageInput && packageInput.value) {
+        formData.append('package_id', packageInput.value);
+    }
+    if (budgetInput && budgetInput.value) {
+        formData.append('budget', budgetInput.value);
+    }
     const honeypot = form.querySelector('[name="company_website"]');
     formData.append('company_website', honeypot ? honeypot.value : '');
     formData.append('form_id', form.getAttribute('data-form-id') || 'website');
+
+    const alertBox = form.closest('.nz-ct-form-card')
+        ? form.closest('.nz-ct-form-card').querySelector('[data-nz-form-alert]')
+        : null;
     
     // Show loading state
     const originalText = submitBtn.innerHTML;
     form.dataset.sending = '1';
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span class="btn-wraper">Sending...</span>';
+    submitBtn.innerHTML = submitBtn.classList.contains('nz-btn') ? 'Sending…' : '<span class="btn-wraper">Sending...</span>';
     
     // Send form via AJAX
     fetch('send_email.php', {
@@ -122,6 +134,11 @@ function handleFormSubmit(form) {
         if (data.success) {
             // "stored" means saved for the team but not emailed; the server message says so
             showNotification(data.message, 'success', data.delivery === 'stored' ? 9000 : 5000);
+            if (alertBox) {
+                alertBox.hidden = false;
+                alertBox.className = 'nz-ct-alert is-success';
+                alertBox.textContent = data.message;
+            }
             // Analytics hook: category only, never the visitor's details
             document.dispatchEvent(new CustomEvent('nz:lead', {
                 detail: {
@@ -132,18 +149,25 @@ function handleFormSubmit(form) {
             // Clear form
             form.reset();
             // Remove error highlights
-            form.querySelectorAll('input, textarea').forEach(field => removeError(field));
+            form.querySelectorAll('input, textarea, select').forEach(field => removeError(field));
         } else {
-            if (data.errors) {
-                showNotification(data.errors.join('\n'), 'error');
-            } else {
-                showNotification(data.message, 'error');
+            const errText = data.errors ? data.errors.join('\n') : (data.message || 'Unable to send right now.');
+            showNotification(errText, 'error');
+            if (alertBox) {
+                alertBox.hidden = false;
+                alertBox.className = 'nz-ct-alert is-error';
+                alertBox.textContent = errText;
             }
         }
     })
     .catch(error => {
         console.error('Error:', error);
         showNotification('An error occurred. Please try again later.', 'error');
+        if (alertBox) {
+            alertBox.hidden = false;
+            alertBox.className = 'nz-ct-alert is-error';
+            alertBox.textContent = 'An error occurred. Please try again later or contact us on WhatsApp.';
+        }
     })
     .finally(() => {
         // Restore button

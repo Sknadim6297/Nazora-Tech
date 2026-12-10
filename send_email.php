@@ -121,6 +121,34 @@ $phone = clean_line($_POST['phone'] ?? '', 30);
 $service = clean_line($_POST['service'] ?? '', 100);
 $message = clean_text($_POST['message'] ?? '');
 $source = clean_line($_POST['form_id'] ?? '', 40);
+$budget = clean_line($_POST['budget'] ?? '', 80);
+$packageId = clean_line($_POST['package_id'] ?? '', 60);
+$packageName = '';
+if ($packageId !== '') {
+    if (!function_exists('nz_pricing_get')) {
+        require_once __DIR__ . '/includes/pricing_catalog.php';
+    }
+    $pkg = nz_pricing_get($packageId);
+    if (is_array($pkg)) {
+        $packageName = (string) ($pkg['name'] ?? '');
+        $parts = function_exists('nz_pricing_display_parts') ? nz_pricing_display_parts($pkg) : null;
+        if ($parts) {
+            $packageName .= ' · ' . trim($parts['amount'] . ' ' . $parts['meta']);
+        }
+    } else {
+        $packageId = '';
+    }
+}
+if ($packageName !== '' || $budget !== '') {
+    $extras = [];
+    if ($packageName !== '') {
+        $extras[] = 'Package: ' . $packageName;
+    }
+    if ($budget !== '') {
+        $extras[] = 'Budget: ' . $budget;
+    }
+    $message = implode("\n", $extras) . "\n\n" . $message;
+}
 
 $errors = [];
 

@@ -1,10 +1,26 @@
-  <!-- Footer  -->
+  <!-- Footer CTA + Footer -->
+
+  <section class="nz-footer-cta" aria-label="Project enquiry call to action">
+    <div class="container">
+      <div class="nz-footer-cta-inner">
+        <div class="nz-footer-cta-copy">
+          <p class="nz-footer-cta-kicker">Start a project</p>
+          <h2 class="nz-footer-cta-title">Ready to build something practical and lasting?</h2>
+          <p class="nz-footer-cta-text">Share a short brief with our Kolkata team — clear scope, honest timelines, and a next step you can act on.</p>
+        </div>
+        <div class="nz-footer-cta-actions">
+          <a class="is-primary" href="contact">Get a Free Quote</a>
+          <a class="is-ghost" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer class="optech-footer-section nz-footer">
     <div class="container">
       <div class="nz-footer-top">
         <div class="nz-footer-col">
-          <p class="nz-footer-heading">Product</p>
+          <p class="nz-footer-heading">Services</p>
           <ul>
             <li><a href="service_details">Website Development</a></li>
             <li><a href="app_development_details">App Development</a></li>
@@ -20,16 +36,7 @@
             <li><a href="portfolio">Portfolio</a></li>
             <li><a href="portfolio_details?slug=rc-logistics">Case Studies</a></li>
             <li><a href="service">Service Catalog</a></li>
-          </ul>
-        </div>
-        <div class="nz-footer-col">
-          <p class="nz-footer-heading">Support</p>
-          <ul>
-            <li><a href="contact">Request a Quote</a></li>
-            <li><a href="<?php echo site_phone_tel(); ?>">Call Support</a></li>
-            <li><a href="./#faq">FAQ</a></li>
-            <li><a href="contact">Contact Us</a></li>
-            <li><a href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="faq">FAQ</a></li>
           </ul>
         </div>
         <div class="nz-footer-col">
@@ -38,10 +45,21 @@
             <li><a href="about_us">About Us</a></li>
             <li><a href="team">Our Team</a></li>
             <li><a href="careers">Careers</a></li>
+            <li><a href="contact">Contact Us</a></li>
             <li><a href="terms_and_conditions">Legal Notices</a></li>
           </ul>
         </div>
+        <div class="nz-footer-col">
+          <p class="nz-footer-heading">Contact</p>
+          <ul>
+            <li><a href="<?php echo site_phone_tel(); ?>"><?php echo htmlspecialchars(site_phone_display(), ENT_QUOTES, 'UTF-8'); ?></a></li>
+            <li><a href="mailto:<?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?></a></li>
+            <li><a href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><span>Kestopur, Kolkata, India</span></li>
+          </ul>
+        </div>
         <div class="nz-footer-news">
+          <p class="nz-footer-heading">Let's talk</p>
           <p>Have a project in mind? Send a short brief and get a clear next step from our Kolkata team.</p>
           <a class="nz-news-cta" href="contact"><i class="ri-mail-send-line" aria-hidden="true"></i> Get a Free Quote</a>
           <div class="nz-social">
@@ -74,6 +92,10 @@
     </div>
   </footer>
 
+  <button type="button" class="nz-back-top" aria-label="Back to top">
+    <i class="ri-arrow-up-line" aria-hidden="true"></i>
+  </button>
+
   <div class="floating-contact-actions" aria-label="Quick contact actions">
     <a class="floating-contact-btn floating-whatsapp-btn" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">
       <i class="ri-whatsapp-line"></i>
@@ -103,7 +125,19 @@
   <script src="assets/js/faq.js"></script>
   <script src="assets/js/top-to-bottom.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/top-to-bottom.js'); ?>"></script>
   <script src="assets/js/app.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/app.js'); ?>"></script>
+  <?php if (empty($loadHomePremium) && empty($loadPagePremium)) : ?>
   <script src="assets/js/nz-reveal.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-reveal.js'); ?>"></script>
+  <?php endif; ?>
+  <script src="assets/js/nz-chrome.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-chrome.js'); ?>" defer></script>
+  <?php
+    if (!isset($nzPremium)) {
+      require_once __DIR__ . '/includes/vite_assets.php';
+      $nzPremium = vite_entry('src/premium/main.js');
+    }
+    if (!empty($nzPremium['js'])) :
+  ?>
+  <script type="module" src="<?php echo htmlspecialchars($nzPremium['js'], ENT_QUOTES, 'UTF-8'); ?>"></script>
+  <?php endif; ?>
   <script>
     (function ($) {
       function hidePreloader() {

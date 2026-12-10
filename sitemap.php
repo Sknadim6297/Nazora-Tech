@@ -43,6 +43,7 @@ $candidates = [
     ['slug' => 'about_us', 'priority' => '0.8', 'changefreq' => 'monthly', 'file' => 'about_us.php'],
     ['slug' => 'team', 'priority' => '0.7', 'changefreq' => 'monthly', 'file' => 'team.php'],
     ['slug' => 'careers', 'priority' => '0.6', 'changefreq' => 'weekly', 'file' => 'careers.php'],
+    ['slug' => 'faq', 'priority' => '0.6', 'changefreq' => 'monthly', 'file' => 'faq.php'],
     ['slug' => 'contact', 'priority' => '0.9', 'changefreq' => 'monthly', 'file' => 'contact.php'],
     ['slug' => 'app_development_details', 'priority' => '0.8', 'changefreq' => 'monthly', 'file' => 'app_development_details.php'],
     ['slug' => 'software_development_details', 'priority' => '0.8', 'changefreq' => 'monthly', 'file' => 'software_development_details.php'],

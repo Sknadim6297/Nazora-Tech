@@ -1,0 +1,21 @@
+/**
+ * Nazora Tech — Design System entry (Phase 1.7)
+ *
+ * Unified load order:
+ *   1) tokens → 2) typography → 3) layout → 4) buttons → 5) components
+ *
+ * Typography is linked globally from header.php (do not @import here — avoids stale font caches).
+ */
+
+@import url("nazora-tokens.css");
+@import url("nazora-layout.css");
+@import url("nazora-buttons.css");
+@import url("nazora-components.css");
+@import url("nazora-icons.css");
+@import url("nazora-motion.css");
+
+:root {
+  --nz-font: var(--nz-font-body);
+  --nz-radius: var(--nz-radius-lg);
+  --nz-shadow: var(--nz-shadow-lg);
+}

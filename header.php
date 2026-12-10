@@ -20,7 +20,7 @@ $seoMap = [
   ],
   'pricing.php' => [
     'title' => 'Web, App & Software Pricing Kolkata | ' . $company,
-    'description' => 'Starting prices in Kolkata: websites from ₹1,999/month, mobile apps from ₹7,999, custom software and digital marketing from ₹4,999.',
+    'description' => nz_pricing_summary_line() . ' — transparent packages from ' . $company . ' in Kolkata.',
     'keywords' => 'website development price Kolkata, app development cost Kolkata, software development pricing, Nazora Tech pricing'
   ],
   'portfolio.php' => [
@@ -45,22 +45,22 @@ $seoMap = [
   ],
   'service_details.php' => [
     'title' => 'Website Development Company in Kolkata | ' . $company,
-    'description' => 'Custom business websites, landing pages, and SEO-ready web design in Kolkata starting at ₹1,999/month. Fast, mobile-friendly builds by ' . $company . '.',
+    'description' => 'Custom business websites and web design in Kolkata ' . nz_pricing_from_text('website') . '. Fast, mobile-friendly builds by ' . $company . '.',
     'keywords' => 'website development company Kolkata, web design Kestopur, Salt Lake website developer, New Town web design'
   ],
   'app_development_details.php' => [
     'title' => 'Mobile App Development Company Kolkata | ' . $company,
-    'description' => 'Android and iOS mobile app development in Kolkata starting from ₹7,999. Clean UI, secure APIs, and scalable backends built by ' . $company . '.',
+    'description' => 'Android and iOS mobile app development in Kolkata ' . nz_pricing_from_text('app') . '. Clean UI, secure APIs, and scalable backends by ' . $company . '.',
     'keywords' => 'mobile app development Kolkata, Android app developer Kolkata, Flutter app development West Bengal'
   ],
   'software_development_details.php' => [
     'title' => 'Custom Software Development Kolkata | ' . $company,
-    'description' => 'Custom CRM, ERP, billing software, and business dashboards in Kolkata starting from ₹4,999. Tailored workflows and support by ' . $company . '.',
+    'description' => 'Custom CRM, ERP and business software in Kolkata ' . nz_pricing_from_text('software') . '. Tailored workflows by ' . $company . '.',
     'keywords' => 'software development company Kolkata, custom CRM Kolkata, billing software Kolkata, ERP development West Bengal'
   ],
   'digital_marketing_details.php' => [
     'title' => 'Digital Marketing & SEO Kolkata | ' . $company,
-    'description' => 'SEO, Google Ads, Meta campaigns, and local digital marketing services in Kolkata starting at ₹4,999/month from ' . $company . '.',
+    'description' => 'SEO, Google Ads, Meta campaigns and digital marketing in Kolkata ' . nz_pricing_from_text('marketing') . ' from ' . $company . '.',
     'keywords' => 'digital marketing Kolkata, local SEO services Kolkata, Google Ads Kolkata, social media marketing'
   ],
   'terms_and_conditions.php' => [
@@ -278,6 +278,13 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
   <meta name="description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
   <meta name="keywords" content="<?php echo htmlspecialchars($pageKeywords, ENT_QUOTES, 'UTF-8'); ?>">
   <meta name="robots" content="<?php echo htmlspecialchars($pageRobots, ENT_QUOTES, 'UTF-8'); ?>">
+  <?php
+    // Optional Google Search Console HTML-tag verification (set GOOGLE_SITE_VERIFICATION in env / nazora-config.php).
+    $nzGscVerification = trim((string) site_env('GOOGLE_SITE_VERIFICATION'));
+    if ($nzGscVerification !== '') :
+  ?>
+  <meta name="google-site-verification" content="<?php echo htmlspecialchars($nzGscVerification, ENT_QUOTES, 'UTF-8'); ?>">
+  <?php endif; ?>
   <?php if (!empty($pageCanonical)) : ?>
   <link rel="canonical" href="<?php echo htmlspecialchars($pageCanonical, ENT_QUOTES, 'UTF-8'); ?>">
   <meta property="og:url" content="<?php echo htmlspecialchars($pageCanonical, ENT_QUOTES, 'UTF-8'); ?>">
@@ -306,40 +313,39 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
   <link rel="shortcut icon" href="assets/images/logo/nazora-logo.png" type="image/png">
   <link rel="icon" href="assets/images/logo/nazora-logo.png" type="image/png">
 
-  <link rel="preload" href="assets/fonts/dm-sans-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lexend-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <?php if (!empty($pagePreloadImage)) : ?>
-  <link rel="preload" as="image" href="<?php echo htmlspecialchars($pagePreloadImage, ENT_QUOTES, 'UTF-8'); ?>" fetchpriority="high">
+  <link rel="preload" as="image" href="<?php echo htmlspecialchars($pagePreloadImage, ENT_QUOTES, 'UTF-8'); ?>"<?php echo !empty($pagePreloadImage) ? ' fetchpriority="high"' : ''; ?>>
   <?php endif; ?>
-  <style>
-    /* DM Sans (variable: weight 100-1000, optical size 9-40; self-hosted, SIL OFL licence): one family for the whole site */
-    @font-face {
-      font-family: 'DM Sans';
-      font-style: normal;
-      font-weight: 100 1000;
-      font-display: swap;
-      src: url('assets/fonts/dm-sans-latin-ext-opsz.woff2') format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    @font-face {
-      font-family: 'DM Sans';
-      font-style: normal;
-      font-weight: 100 1000;
-      font-display: swap;
-      src: url('assets/fonts/dm-sans-latin-opsz.woff2') format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-  </style>
 
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/remixicon/remixicon.css">
 
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/app.min.css">
+  <?php if (empty($loadHomePremium)) : ?>
   <link rel="stylesheet" href="assets/css/nazora-home.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-home.css'); ?>">
+  <?php endif; ?>
+  <link rel="stylesheet" href="assets/css/nazora-typography.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-typography.css'); ?>">
   <link rel="stylesheet" href="assets/css/nazora-theme.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-theme.css'); ?>">
+  <link rel="stylesheet" href="assets/css/nazora-tokens.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-tokens.css'); ?>">
+  <link rel="stylesheet" href="assets/css/nazora-chrome.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-chrome.css'); ?>">
+  <?php if (!empty($loadHomePremium) || !empty($loadPagePremium)) : ?>
+  <link rel="stylesheet" href="assets/css/nazora-design-system.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-design-system.css'); ?>">
+  <?php endif; ?>
+  <?php if (!empty($loadHomePremium)) : ?>
+  <link rel="stylesheet" href="assets/css/nazora-home-premium.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-home-premium.css'); ?>">
+  <?php endif; ?>
+  <?php if (!empty($loadPagePremium)) : ?>
+  <link rel="stylesheet" href="assets/css/nazora-pages-premium.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-pages-premium.css'); ?>">
+  <?php endif; ?>
   <?php if (!empty($loadBlogAssets)) : ?>
   <link rel="stylesheet" href="assets/css/blog.css">
   <?php endif; ?>
+  <?php
+    require_once __DIR__ . '/includes/vite_assets.php';
+    $nzPremium = vite_entry('src/premium/main.js');
+  ?>
 
   <?php if (!empty($schemaNodes)) : ?>
   <script type="application/ld+json">
@@ -359,7 +365,7 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
   <?php endif; ?>
 </head>
 
-<body class="nazora-theme<?php echo ($currentPage === 'index.php' || !empty($loadNazoraHome)) ? ' nazora-home' : ''; ?>">
+<body class="nazora-theme<?php echo ($currentPage === 'index.php' || !empty($loadNazoraHome)) ? ' nazora-home' : ''; ?><?php echo !empty($loadPagePremium) ? ' nazora-page' : ''; ?>">
 
   <div class="optech-preloader-wrap nz-preloader" id="nz-preloader" aria-hidden="true">
     <div class="nz-preloader-inner">
@@ -442,35 +448,35 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
                   </a>
                   <button type="button" class="mobile-menu-close" aria-label="Close menu">&times;</button>
                 </div>
+                <?php
+                  $nzPagesOpen = in_array($currentPage, ['about_us.php', 'team.php', 'careers.php', 'pricing.php', 'service.php', 'service_details.php', 'app_development_details.php', 'software_development_details.php', 'digital_marketing_details.php'], true);
+                ?>
                 <ul class="site-menu-main">
-                  <li class="nav-item">
-                    <a href="./" class="nav-link-item">Home</a>
+                  <li class="nav-item<?php echo $currentPage === 'index.php' ? ' is-active' : ''; ?>">
+                    <a href="./" class="nav-link-item<?php echo $currentPage === 'index.php' ? ' is-active' : ''; ?>"<?php echo $currentPage === 'index.php' ? ' aria-current="page"' : ''; ?>>Home</a>
                   </li>
-                  <li class="nav-item nav-item-has-children">
-                    <a href="#" class="nav-link-item drop-trigger">Pages <i class="ri-arrow-down-s-fill"></i></a>
+                  <li class="nav-item nav-item-has-children<?php echo $nzPagesOpen ? ' is-active' : ''; ?>">
+                    <a href="#" class="nav-link-item drop-trigger<?php echo $nzPagesOpen ? ' is-active' : ''; ?>" aria-haspopup="true" aria-expanded="false">Pages <i class="ri-arrow-down-s-fill" aria-hidden="true"></i></a>
                     <ul class="sub-menu" id="submenu-2">
                       <li class="sub-menu--item">
-                        <a href="about_us"><span class="menu-item-text">About Us</span></a>
+                        <a href="about_us" class="<?php echo $currentPage === 'about_us.php' ? 'is-active' : ''; ?>"><span class="menu-item-text">About Us</span></a>
                       </li>
                       <li class="sub-menu--item">
-                        <a href="team"><span class="menu-item-text">Our Team</span></a>
+                        <a href="team" class="<?php echo $currentPage === 'team.php' ? 'is-active' : ''; ?>"><span class="menu-item-text">Our Team</span></a>
                       </li>
                       <li class="sub-menu--item">
-                        <a href="careers"><span class="menu-item-text">Careers</span></a>
+                        <a href="careers" class="<?php echo $currentPage === 'careers.php' ? 'is-active' : ''; ?>"><span class="menu-item-text">Careers</span></a>
                       </li>
                       <li class="sub-menu--item">
-                        <a href="pricing"><span class="menu-item-text">Pricing</span></a>
+                        <a href="pricing" class="<?php echo $currentPage === 'pricing.php' ? 'is-active' : ''; ?>"><span class="menu-item-text">Pricing</span></a>
                       </li>
                       <li class="sub-menu--item">
-                        <a href="service"><span class="menu-item-text">Service</span></a>
+                        <a href="service" class="<?php echo in_array($currentPage, ['service.php', 'service_details.php', 'app_development_details.php', 'software_development_details.php', 'digital_marketing_details.php'], true) ? 'is-active' : ''; ?>"><span class="menu-item-text">Service</span></a>
                       </li>
                     </ul>
                   </li>
-                  <li class="nav-item">
-                    <a href="portfolio" class="nav-link-item">Portfolio</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link-item" href="contact">Contact</a>
+                  <li class="nav-item<?php echo $currentPage === 'contact.php' ? ' is-active' : ''; ?>">
+                    <a class="nav-link-item<?php echo $currentPage === 'contact.php' ? ' is-active' : ''; ?>" href="contact"<?php echo $currentPage === 'contact.php' ? ' aria-current="page"' : ''; ?>>Contact</a>
                   </li>
                 </ul>
                 <div class="nz-mobile-menu-foot">
@@ -494,15 +500,8 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
             </div>
             <div class="nz-header-actions">
               <a class="nz-header-btn d-none d-lg-inline-flex" href="contact">Get a Quote</a>
-              <button type="button" class="optech-header-barger nz-menu-btn d-none d-md-inline-flex" aria-label="Open menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 50 50" aria-hidden="true">
-                  <path fill="currentColor" d="M 0 7.5 L 0 12.5 L 50 12.5 L 50 7.5 Z M 0 22.5 L 0 27.5 L 50 27.5 L 50 22.5 Z M 0 37.5 L 0 42.5 L 50 42.5 L 50 37.5 Z"></path>
-                </svg>
-              </button>
-              <button type="button" class="mobile-menu-trigger nz-menu-btn d-inline-flex d-md-none" aria-label="Open navigation">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 50 50" aria-hidden="true">
-                  <path fill="currentColor" d="M 0 7.5 L 0 12.5 L 50 12.5 L 50 7.5 Z M 0 22.5 L 0 27.5 L 50 27.5 L 50 22.5 Z M 0 37.5 L 0 42.5 L 50 42.5 L 50 37.5 Z"></path>
-                </svg>
+              <button type="button" class="mobile-menu-trigger nz-menu-btn d-lg-none" aria-label="Open navigation" aria-expanded="false" aria-controls="append-menu-header">
+                <span class="nz-burger" aria-hidden="true"><span></span><span></span><span></span></span>
               </button>
             </div>
           </nav>
@@ -543,7 +542,7 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
           <div class="optech-contact-info">
             <i class="ri-map-pin-2-fill"></i>
             <p class="nz-side-heading">Address</p>
-            <p>Kestopur, Kolkata<br>India</p>
+            <p>Kestopur, Kolkata, India</p>
           </div>
           <div class="optech-contact-info">
             <i class="ri-mail-fill"></i>

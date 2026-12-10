@@ -1,0 +1,186 @@
+/**
+ * Nazora Tech — Design Tokens (Phase 1.1)
+ *
+ * Central brand system derived from the existing logo and live CSS
+ * (navy #0b1526 + crimson #c41e3a). White-first corporate direction.
+ *
+ * NOT linked globally yet. Load only from the local design preview
+ * (or a future phase that intentionally activates the system).
+ */
+
+:root {
+  /* --------------------------------------------------------------------------
+     Brand colors (from logo + existing nazora-theme / nazora-home)
+     -------------------------------------------------------------------------- */
+  --nz-color-primary: #0b1526;
+  --nz-color-primary-deep: #07101c;
+  --nz-color-primary-mid: #163056;
+  --nz-color-secondary: #163056;
+  --nz-color-accent: #c41e3a;
+  --nz-color-accent-hover: #9b1530;
+  --nz-color-accent-soft: rgba(196, 30, 58, 0.1);
+  --nz-color-accent-border: rgba(196, 30, 58, 0.45);
+
+  /* --------------------------------------------------------------------------
+     Text
+     -------------------------------------------------------------------------- */
+  --nz-color-text-primary: #121826;
+  --nz-color-text-secondary: #3a4556;
+  --nz-color-text-muted: #5f6b7a;
+  --nz-color-text-subtle: #7a8494;
+  --nz-color-text-inverse: #ffffff;
+  --nz-color-text-inverse-muted: rgba(255, 255, 255, 0.78);
+  --nz-color-text-on-accent: #ffffff;
+  --nz-color-link: #0b1526;
+  --nz-color-link-hover: #c41e3a;
+
+  /* --------------------------------------------------------------------------
+     Surfaces / backgrounds
+     -------------------------------------------------------------------------- */
+  --nz-color-surface-white: #ffffff;
+  --nz-color-surface-soft: #f5f7fb;
+  --nz-color-surface-alt: #f4f6fa;
+  --nz-color-surface-panel: #eef2f8;
+  --nz-color-surface-mist: #f7f9fc;
+  --nz-color-surface-card: #ffffff;
+  --nz-color-surface-dark: #0b1526;
+  --nz-color-surface-dark-deep: #07101c;
+  --nz-color-surface-dark-mid: #163056;
+  --nz-color-surface-dark-elevated: #152238;
+
+  /* --------------------------------------------------------------------------
+     Borders
+     -------------------------------------------------------------------------- */
+  --nz-color-border: #e6ebf2;
+  --nz-color-border-strong: #dbe2ec;
+  --nz-color-border-muted: #e4e9f0;
+  --nz-color-border-dark: rgba(255, 255, 255, 0.12);
+  --nz-color-border-focus: #c41e3a;
+
+  /* --------------------------------------------------------------------------
+     Interactive states
+     -------------------------------------------------------------------------- */
+  --nz-color-hover-primary: #163056;
+  --nz-color-hover-accent: #9b1530;
+  --nz-color-hover-soft: rgba(11, 21, 38, 0.04);
+  --nz-color-active-primary: #07101c;
+  --nz-color-active-accent: #7f1126;
+  --nz-color-focus-ring: rgba(196, 30, 58, 0.35);
+  --nz-color-focus-ring-strong: #c41e3a;
+  --nz-color-selection-bg: rgba(196, 30, 58, 0.16);
+  --nz-color-selection-text: #0b1526;
+
+  /* --------------------------------------------------------------------------
+     Semantic
+     -------------------------------------------------------------------------- */
+  --nz-color-success: #0f7a45;
+  --nz-color-success-bg: #e8f7ef;
+  --nz-color-success-border: #b7e4c7;
+  --nz-color-warning: #8a5a00;
+  --nz-color-warning-bg: #fff8e8;
+  --nz-color-warning-border: #f0d59a;
+  --nz-color-error: #b42318;
+  --nz-color-error-bg: #fef3f2;
+  --nz-color-error-border: #f5c2c0;
+  --nz-color-info: #175cd3;
+  --nz-color-info-bg: #eff6ff;
+  --nz-color-info-border: #b2ccff;
+
+  /* --------------------------------------------------------------------------
+     Gradients (restrained, brand-compatible)
+     -------------------------------------------------------------------------- */
+  --nz-gradient-hero-dark: linear-gradient(120deg, #07101c 0%, #0b1526 45%, #163056 100%);
+  --nz-gradient-cta: linear-gradient(135deg, #0b1526 0%, #152238 55%, #c41e3a 140%);
+  --nz-gradient-surface-soft: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+  --nz-gradient-panel: linear-gradient(145deg, #e8eef8, #f5f8fc);
+  --nz-gradient-header-wash: linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%);
+
+  /* --------------------------------------------------------------------------
+     Shadows (navy-tinted, restrained)
+     -------------------------------------------------------------------------- */
+  --nz-shadow-xs: 0 1px 2px rgba(11, 21, 38, 0.04);
+  --nz-shadow-sm: 0 8px 18px rgba(11, 21, 38, 0.06);
+  --nz-shadow-md: 0 12px 28px rgba(11, 21, 38, 0.08);
+  --nz-shadow-lg: 0 18px 40px rgba(11, 21, 38, 0.12);
+  --nz-shadow-xl: 0 28px 60px rgba(11, 21, 38, 0.14);
+  --nz-shadow-focus: 0 0 0 3px var(--nz-color-focus-ring);
+  --nz-shadow-dark: 0 16px 40px rgba(0, 0, 0, 0.28);
+
+  /* --------------------------------------------------------------------------
+     Radius (editorial, not pill-heavy)
+     -------------------------------------------------------------------------- */
+  --nz-radius-none: 0;
+  --nz-radius-xs: 4px;
+  --nz-radius-sm: 10px;
+  --nz-radius-md: 12px;
+  --nz-radius-lg: 16px;
+  --nz-radius-xl: 20px;
+  --nz-radius-pill: 999px;
+
+  /* --------------------------------------------------------------------------
+     Z-index layers
+     -------------------------------------------------------------------------- */
+  --nz-z-base: 1;
+  --nz-z-dropdown: 100;
+  --nz-z-sticky: 200;
+  --nz-z-header: 1000;
+  --nz-z-overlay: 1100;
+  --nz-z-modal: 1200;
+  --nz-z-toast: 1300;
+  --nz-z-preloader: 99999;
+
+  /* --------------------------------------------------------------------------
+     Motion
+     -------------------------------------------------------------------------- */
+  --nz-duration-fast: 150ms;
+  --nz-duration-base: 250ms;
+  --nz-duration-slow: 400ms;
+  --nz-duration-deliberate: 600ms;
+  --nz-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --nz-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --nz-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --nz-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --nz-ease-linear: linear;
+  --nz-transition-color: color var(--nz-duration-fast) var(--nz-ease-standard);
+  --nz-transition-base: all var(--nz-duration-base) var(--nz-ease-standard);
+  --nz-transition-transform: transform var(--nz-duration-base) var(--nz-ease-emphasized);
+  --nz-transition-opacity: opacity var(--nz-duration-base) var(--nz-ease-standard);
+
+  /* --------------------------------------------------------------------------
+     Compatibility aliases (existing short names used across the site)
+     Kept here so future activation can swap sources without renaming call sites.
+     -------------------------------------------------------------------------- */
+  --nz-navy: var(--nz-color-primary);
+  --nz-navy-deep: var(--nz-color-primary-deep);
+  --nz-red: var(--nz-color-accent);
+  --nz-red-dark: var(--nz-color-accent-hover);
+  --nz-ink: var(--nz-color-text-primary);
+  --nz-muted: var(--nz-color-text-muted);
+  --nz-line: var(--nz-color-border);
+  --nz-soft: var(--nz-color-surface-soft);
+  --nz-panel: var(--nz-color-surface-panel);
+  --nz-white: var(--nz-color-surface-white);
+  /* Legacy short names used by existing CSS (non-colliding aliases only) */
+  --nz-radius: var(--nz-radius-lg);
+  --nz-shadow: var(--nz-shadow-lg);
+  --color-primary: var(--nz-color-primary);
+  --accent-color: var(--nz-color-accent);
+  --accent-bg: var(--nz-color-accent);
+  --heading-color: var(--nz-color-primary);
+  --dark-bg: var(--nz-color-surface-dark);
+  --dark-bg2: var(--nz-color-surface-dark);
+  --dark-bg3: var(--nz-color-surface-dark-mid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nz-duration-fast: 0.01ms;
+    --nz-duration-base: 0.01ms;
+    --nz-duration-slow: 0.01ms;
+    --nz-duration-deliberate: 0.01ms;
+    --nz-transition-color: none;
+    --nz-transition-base: none;
+    --nz-transition-transform: none;
+    --nz-transition-opacity: none;
+  }
+}

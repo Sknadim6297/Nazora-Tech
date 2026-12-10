@@ -1,0 +1,218 @@
+/**
+ * Nazora Tech — Typography System
+ *
+ * Single family: Lexend variable (wght 100–900).
+ * Local WOFF2 only (latin + latin-ext). SIL OFL — assets/fonts/licenses/lexend-OFL.txt
+ */
+
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/lexend-latin-ext-wght.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/lexend-latin-wght.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --nz-font-display: "Lexend", sans-serif;
+  --nz-font-body: "Lexend", sans-serif;
+  --nz-font-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
+  --nz-font: "Lexend", sans-serif;
+
+  --nz-font-weight-regular: 400;
+  --nz-font-weight-medium: 500;
+  --nz-font-weight-semibold: 600;
+  --nz-font-weight-bold: 700;
+  --nz-font-weight-extrabold: 800;
+
+  --nz-leading-none: 1;
+  --nz-leading-tight: 1.12;
+  --nz-leading-snug: 1.28;
+  --nz-leading-normal: 1.55;
+  --nz-leading-relaxed: 1.7;
+
+  --nz-tracking-tighter: -0.03em;
+  --nz-tracking-tight: -0.02em;
+  --nz-tracking-display: -0.02em;
+  --nz-tracking-heading: -0.015em;
+  --nz-tracking-normal: 0;
+  --nz-tracking-wide: 0.04em;
+  --nz-tracking-eyebrow: 0.12em;
+
+  --nz-font-size-hero: clamp(2.05rem, 4.6vw, 3.35rem);
+  --nz-font-size-display: clamp(1.85rem, 3.8vw, 2.85rem);
+  --nz-font-size-h1: clamp(1.85rem, 3.6vw, 2.75rem);
+  --nz-font-size-h2: clamp(1.65rem, 3.2vw, 2.35rem);
+  --nz-font-size-h3: clamp(1.35rem, 2.5vw, 1.75rem);
+  --nz-font-size-h4: clamp(1.15rem, 2vw, 1.35rem);
+  --nz-font-size-h5: clamp(1.05rem, 1.6vw, 1.2rem);
+  --nz-font-size-h6: 1rem;
+  --nz-font-size-body-lg: clamp(1.05rem, 1.2vw, 1.125rem);
+  --nz-font-size-body: 1rem;
+  --nz-font-size-body-sm: 0.925rem;
+  --nz-font-size-caption: 0.8125rem;
+  --nz-font-size-eyebrow: 0.75rem;
+  --nz-font-size-nav: 0.9375rem;
+  --nz-font-size-button: 0.9375rem;
+  --nz-font-size-label: 0.875rem;
+  --nz-font-size-helper: 0.8125rem;
+  --nz-font-size-stat: clamp(2rem, 4vw, 3rem);
+  --nz-font-size-price: clamp(1.75rem, 3vw, 2.5rem);
+  --nz-font-size-card-title: clamp(1.1rem, 1.8vw, 1.35rem);
+
+  --nz-measure-narrow: 36ch;
+  --nz-measure: 62ch;
+  --nz-measure-wide: 72ch;
+  --nz-measure-prose: min(100%, 40rem);
+
+  --nz-split-line-gap: 0.06em;
+  --nz-split-char-gap: 0;
+}
+
+.nz-typo {
+  font-family: var(--nz-font-body);
+  font-weight: var(--nz-font-weight-regular);
+  font-size: var(--nz-font-size-body);
+  line-height: var(--nz-leading-relaxed);
+  color: var(--nz-color-text-primary, #121826);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nz-typo-hero,
+.nz-typo-display,
+.nz-typo-h1,
+.nz-typo-h2,
+.nz-typo-h3,
+.nz-typo-h4,
+.nz-typo-h5,
+.nz-typo-h6,
+.nz-typo-card-title,
+.nz-typo-stat,
+.nz-typo-price {
+  font-family: var(--nz-font-display);
+  color: var(--nz-color-primary, #0b1526);
+  text-wrap: balance;
+}
+
+.nz-typo-hero {
+  font-size: var(--nz-font-size-hero);
+  font-weight: var(--nz-font-weight-extrabold);
+  line-height: var(--nz-leading-tight);
+  letter-spacing: var(--nz-tracking-tight);
+}
+
+.nz-typo-display {
+  font-size: var(--nz-font-size-display);
+  font-weight: var(--nz-font-weight-extrabold);
+  line-height: var(--nz-leading-tight);
+  letter-spacing: var(--nz-tracking-display);
+}
+
+.nz-typo-h1 {
+  font-size: var(--nz-font-size-h1);
+  font-weight: var(--nz-font-weight-bold);
+  line-height: var(--nz-leading-tight);
+  letter-spacing: var(--nz-tracking-tight);
+}
+
+.nz-typo-h2 {
+  font-size: var(--nz-font-size-h2);
+  font-weight: var(--nz-font-weight-bold);
+  line-height: var(--nz-leading-snug);
+  letter-spacing: var(--nz-tracking-heading);
+}
+
+.nz-typo-h3 {
+  font-size: var(--nz-font-size-h3);
+  font-weight: var(--nz-font-weight-semibold);
+  line-height: var(--nz-leading-snug);
+  letter-spacing: var(--nz-tracking-heading);
+}
+
+.nz-typo-h4 {
+  font-size: var(--nz-font-size-h4);
+  font-weight: var(--nz-font-weight-semibold);
+  line-height: var(--nz-leading-snug);
+  letter-spacing: var(--nz-tracking-heading);
+}
+
+.nz-typo-h5 {
+  font-size: var(--nz-font-size-h5);
+  font-weight: var(--nz-font-weight-semibold);
+  line-height: var(--nz-leading-snug);
+}
+
+.nz-typo-h6 {
+  font-size: var(--nz-font-size-h6);
+  font-weight: var(--nz-font-weight-semibold);
+  line-height: var(--nz-leading-snug);
+}
+
+.nz-typo-card-title {
+  font-size: var(--nz-font-size-card-title);
+  font-weight: var(--nz-font-weight-bold);
+  line-height: var(--nz-leading-snug);
+}
+
+.nz-typo-stat {
+  font-size: var(--nz-font-size-stat);
+  font-weight: var(--nz-font-weight-bold);
+  line-height: var(--nz-leading-none);
+}
+
+.nz-typo-price {
+  font-size: var(--nz-font-size-price);
+  font-weight: var(--nz-font-weight-bold);
+  line-height: var(--nz-leading-none);
+  letter-spacing: var(--nz-tracking-tight);
+}
+
+.nz-typo-body,
+.nz-typo-lead,
+.nz-typo-caption,
+.nz-typo-helper {
+  font-family: var(--nz-font-body);
+  font-weight: var(--nz-font-weight-regular);
+}
+
+.nz-typo-lead {
+  font-size: var(--nz-font-size-body-lg);
+  line-height: var(--nz-leading-relaxed);
+}
+
+.nz-typo-caption,
+.nz-typo-helper {
+  font-size: var(--nz-font-size-caption);
+  line-height: var(--nz-leading-normal);
+}
+
+.nz-typo-eyebrow {
+  font-family: var(--nz-font-body);
+  font-size: var(--nz-font-size-eyebrow);
+  font-weight: var(--nz-font-weight-semibold);
+  letter-spacing: var(--nz-tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.nz-typo-nav {
+  font-family: var(--nz-font-body);
+  font-size: var(--nz-font-size-nav);
+  font-weight: var(--nz-font-weight-medium);
+}
+
+.nz-typo-button {
+  font-family: var(--nz-font-body);
+  font-size: var(--nz-font-size-button);
+  font-weight: var(--nz-font-weight-semibold);
+}

@@ -19,9 +19,11 @@ $legalSections = [
   'contact-us' => 'Contact Us',
   'updates' => 'Changes to This Policy',
 ];
+$loadPagePremium = true;
 include 'header.php';
 ?>
 
+<main class="nz-page nz-legal-page" id="nz-top">
 <div class="optech-breadcrumb nz-breadcrumb">
   <div class="container">
     <h1 class="post__title">Privacy Policy</h1>
@@ -36,7 +38,7 @@ include 'header.php';
 
 <div class="section optech-section-padding">
   <div class="container">
-    <article class="optech-default-content nz-legal">
+    <article class="optech-default-content nz-legal" data-nz-animate="fade-up">
       <p class="nz-legal-updated">Last updated: <?php echo legal_e(LEGAL_LAST_UPDATED); ?></p>
       <p class="nz-legal-lead">This Privacy Policy explains what information <?php echo legal_e(site_company_name()); ?> collects through this website, how it is used and stored, and the choices you have.</p>
 
@@ -104,4 +106,6 @@ include 'header.php';
   </div>
 </div>
 
+<script src="assets/js/nz-pages-premium.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-pages-premium.js'); ?>" defer></script>
+</main>
 <?php include 'footer.php'; ?>

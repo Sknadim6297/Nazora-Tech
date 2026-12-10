@@ -22,9 +22,11 @@ $legalSections = [
   'changes' => 'Changes to These Terms',
   'contact-us' => 'Contact Us',
 ];
+$loadPagePremium = true;
 include 'header.php';
 ?>
 
+<main class="nz-page nz-legal-page" id="nz-top">
 <div class="optech-breadcrumb nz-breadcrumb">
   <div class="container">
     <h1 class="post__title">Terms &amp; Conditions</h1>
@@ -39,7 +41,7 @@ include 'header.php';
 
 <div class="section optech-section-padding">
   <div class="container">
-    <article class="optech-default-content nz-legal">
+    <article class="optech-default-content nz-legal" data-nz-animate="fade-up">
       <p class="nz-legal-updated">Last updated: <?php echo legal_e(LEGAL_LAST_UPDATED); ?></p>
       <p class="nz-legal-lead">These Terms &amp; Conditions apply to your use of this website and to enquiries about services from <?php echo legal_e(site_company_name()); ?>. Please read them before using the website or engaging us for a project.</p>
 
@@ -110,4 +112,6 @@ include 'header.php';
   </div>
 </div>
 
+<script src="assets/js/nz-pages-premium.js?v=<?php echo (int) @filemtime(__DIR__ . '/assets/js/nz-pages-premium.js'); ?>" defer></script>
+</main>
 <?php include 'footer.php'; ?>

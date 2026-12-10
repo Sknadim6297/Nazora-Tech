@@ -1,0 +1,473 @@
+/**
+ * Nazora Tech — Component System (Phase 1.5)
+ *
+ * Service / feature / pricing / stat cards, badges, icon boxes, section heads.
+ * Reuses brand, typography, layout, and button tokens when those sheets load.
+ * NOT linked on public pages yet.
+ */
+
+:root {
+  --nz-card-pad: clamp(1.25rem, 2.5vw, 1.75rem);
+  --nz-card-radius: var(--nz-radius-md, 12px);
+  --nz-card-border: var(--nz-color-border, #e6ebf2);
+  --nz-card-border-hover: var(--nz-color-accent-border, rgba(196, 30, 58, 0.45));
+  --nz-card-bg: var(--nz-color-surface-card, #fff);
+  --nz-card-shadow: none;
+  --nz-card-shadow-hover: var(--nz-shadow-sm, 0 8px 18px rgba(11, 21, 38, 0.06));
+  --nz-card-transition:
+    border-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--nz-duration-base, 250ms) var(--nz-ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)),
+    background-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* --------------------------------------------------------------------------
+   Section heading
+   -------------------------------------------------------------------------- */
+
+.nz-comp-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nz-space-3, 0.75rem);
+  margin-bottom: var(--nz-section-gap, clamp(2.25rem, 5vw, 3.5rem));
+  max-width: var(--nz-measure, 62ch);
+}
+
+.nz-comp-section-head.is-center {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.nz-comp-eyebrow {
+  margin: 0;
+  font-family: var(--nz-font-body, system-ui, sans-serif);
+  font-size: var(--nz-font-size-eyebrow, 0.75rem);
+  font-weight: var(--nz-font-weight-bold, 700);
+  letter-spacing: var(--nz-tracking-eyebrow, 0.14em);
+  line-height: var(--nz-leading-normal, 1.5);
+  text-transform: uppercase;
+  color: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-comp-title {
+  margin: 0;
+  font-family: var(--nz-font-display, system-ui, sans-serif);
+  font-size: var(--nz-font-size-h2, clamp(1.65rem, 3.2vw, 2.35rem));
+  font-weight: var(--nz-font-weight-bold, 700);
+  line-height: var(--nz-leading-snug, 1.25);
+  letter-spacing: var(--nz-tracking-heading, -0.02em);
+  color: var(--nz-color-primary, #0b1526);
+  text-wrap: balance;
+}
+
+.nz-comp-lead {
+  margin: 0;
+  max-width: var(--nz-measure, 62ch);
+  font-family: var(--nz-font-body, system-ui, sans-serif);
+  font-size: var(--nz-font-size-body-lg, 1.05rem);
+  line-height: var(--nz-leading-relaxed, 1.7);
+  color: var(--nz-color-text-muted, #5f6b7a);
+}
+
+/* --------------------------------------------------------------------------
+   Shared card surface
+   -------------------------------------------------------------------------- */
+
+.nz-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nz-space-3, 0.75rem);
+  height: 100%;
+  padding: var(--nz-card-pad);
+  border: 1px solid var(--nz-card-border);
+  border-radius: var(--nz-card-radius);
+  background: var(--nz-card-bg);
+  box-shadow: var(--nz-card-shadow);
+  color: var(--nz-color-text-primary, #121826);
+  transition: var(--nz-card-transition);
+}
+
+.nz-card:hover,
+.nz-card:focus-within {
+  border-color: var(--nz-card-border-hover);
+  box-shadow: var(--nz-card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.nz-card-title {
+  margin: 0;
+  font-family: var(--nz-font-display, system-ui, sans-serif);
+  font-size: var(--nz-font-size-card-title, clamp(1.1rem, 1.8vw, 1.35rem));
+  font-weight: var(--nz-font-weight-bold, 700);
+  line-height: var(--nz-leading-snug, 1.25);
+  letter-spacing: var(--nz-tracking-heading, -0.02em);
+  color: var(--nz-color-primary, #0b1526);
+}
+
+.nz-card-text {
+  margin: 0;
+  flex: 1 1 auto;
+  font-family: var(--nz-font-body, system-ui, sans-serif);
+  font-size: var(--nz-font-size-body-sm, 0.925rem);
+  line-height: var(--nz-leading-relaxed, 1.7);
+  color: var(--nz-color-text-muted, #5f6b7a);
+}
+
+.nz-card-meta {
+  margin: 0;
+  font-size: var(--nz-font-size-caption, 0.8125rem);
+  font-weight: var(--nz-font-weight-semibold, 600);
+  color: var(--nz-color-text-subtle, #7a8494);
+}
+
+.nz-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nz-space-2, 0.5rem);
+  margin-top: auto;
+  font-family: var(--nz-font-body, system-ui, sans-serif);
+  font-size: var(--nz-font-size-label, 0.875rem);
+  font-weight: var(--nz-font-weight-semibold, 600);
+  color: var(--nz-color-primary, #0b1526);
+  text-decoration: none;
+  transition: color var(--nz-duration-fast, 150ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.nz-card-link::after {
+  content: "→";
+  transition: transform var(--nz-duration-base, 250ms) var(--nz-ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.nz-card:hover .nz-card-link,
+.nz-card-link:hover {
+  color: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-card:hover .nz-card-link::after,
+.nz-card-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Service card
+   -------------------------------------------------------------------------- */
+
+.nz-card-service {
+  gap: var(--nz-space-4, 1rem);
+}
+
+.nz-card-service .nz-icon-box {
+  margin-bottom: var(--nz-space-1, 0.25rem);
+}
+
+/* --------------------------------------------------------------------------
+   Feature card
+   -------------------------------------------------------------------------- */
+
+.nz-card-feature {
+  background: var(--nz-color-surface-soft, #f5f7fb);
+  border-color: transparent;
+}
+
+.nz-card-feature:hover,
+.nz-card-feature:focus-within {
+  background: var(--nz-color-surface-white, #fff);
+  border-color: var(--nz-card-border-hover);
+}
+
+.nz-card-feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nz-space-4, 1rem);
+}
+
+/* --------------------------------------------------------------------------
+   Pricing card
+   -------------------------------------------------------------------------- */
+
+.nz-card-pricing {
+  gap: var(--nz-space-5, 1.25rem);
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.nz-card-pricing.is-featured {
+  border-color: var(--nz-color-primary, #0b1526);
+  box-shadow: var(--nz-shadow-xs, 0 1px 2px rgba(11, 21, 38, 0.04));
+}
+
+.nz-card-pricing.is-featured:hover,
+.nz-card-pricing.is-featured:focus-within {
+  border-color: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nz-space-2, 0.5rem);
+  margin: 0;
+  font-family: var(--nz-font-display, system-ui, sans-serif);
+  font-size: var(--nz-font-size-price, clamp(1.75rem, 3vw, 2.5rem));
+  font-weight: var(--nz-font-weight-extrabold, 800);
+  line-height: var(--nz-leading-tight, 1.1);
+  letter-spacing: var(--nz-tracking-display, -0.025em);
+  color: var(--nz-color-primary, #0b1526);
+}
+
+.nz-price-period {
+  font-family: var(--nz-font-body, system-ui, sans-serif);
+  font-size: var(--nz-font-size-body-sm, 0.925rem);
+  font-weight: var(--nz-font-weight-medium, 500);
+  color: var(--nz-color-text-muted, #5f6b7a);
+  letter-spacing: 0;
+}
+
+.nz-price-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nz-space-3, 0.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nz-price-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: var(--nz-font-size-body-sm, 0.925rem);
+  line-height: var(--nz-leading-normal, 1.5);
+  color: var(--nz-color-text-secondary, #3a4556);
+}
+
+.nz-price-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-card-pricing .nz-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Stat card
+   -------------------------------------------------------------------------- */
+
+.nz-card-stat {
+  gap: var(--nz-space-2, 0.5rem);
+  padding: clamp(1.25rem, 2.5vw, 1.5rem);
+  background: var(--nz-color-surface-white, #fff);
+}
+
+.nz-stat-value {
+  margin: 0;
+  font-family: var(--nz-font-display, system-ui, sans-serif);
+  font-size: var(--nz-font-size-stat, clamp(2rem, 4vw, 3rem));
+  font-weight: var(--nz-font-weight-extrabold, 800);
+  line-height: var(--nz-leading-none, 1);
+  letter-spacing: var(--nz-tracking-tighter, -0.04em);
+  color: var(--nz-color-primary, #0b1526);
+}
+
+.nz-stat-label {
+  margin: 0;
+  font-family: var(--nz-font-body, system-ui, sans-serif);
+  font-size: var(--nz-font-size-body-sm, 0.925rem);
+  font-weight: var(--nz-font-weight-medium, 500);
+  line-height: var(--nz-leading-normal, 1.5);
+  color: var(--nz-color-text-muted, #5f6b7a);
+}
+
+.nz-card-stat.is-dark {
+  background: var(--nz-color-surface-dark, #0b1526);
+  border-color: transparent;
+  color: var(--nz-color-text-inverse, #fff);
+}
+
+.nz-card-stat.is-dark .nz-stat-value {
+  color: var(--nz-color-text-inverse, #fff);
+}
+
+.nz-card-stat.is-dark .nz-stat-label {
+  color: var(--nz-color-text-inverse-muted, rgba(255, 255, 255, 0.78));
+}
+
+.nz-card-stat.is-dark:hover,
+.nz-card-stat.is-dark:focus-within {
+  border-color: rgba(196, 30, 58, 0.5);
+  box-shadow: var(--nz-shadow-md, 0 12px 28px rgba(11, 21, 38, 0.08));
+}
+
+/* --------------------------------------------------------------------------
+   Badges
+   -------------------------------------------------------------------------- */
+
+.nz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nz-space-1, 0.25rem);
+  min-height: 1.5rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--nz-color-border, #e6ebf2);
+  border-radius: var(--nz-radius-sm, 10px);
+  background: var(--nz-color-surface-soft, #f5f7fb);
+  color: var(--nz-color-text-secondary, #3a4556);
+  font-family: var(--nz-font-body, system-ui, sans-serif);
+  font-size: var(--nz-font-size-caption, 0.8125rem);
+  font-weight: var(--nz-font-weight-semibold, 600);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nz-badge-accent {
+  border-color: var(--nz-color-accent-border, rgba(196, 30, 58, 0.45));
+  background: var(--nz-color-accent-soft, rgba(196, 30, 58, 0.1));
+  color: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-badge-navy {
+  border-color: transparent;
+  background: var(--nz-color-primary, #0b1526);
+  color: var(--nz-color-text-inverse, #fff);
+}
+
+.nz-badge-soft {
+  border-color: transparent;
+  background: var(--nz-color-surface-panel, #eef2f8);
+  color: var(--nz-color-primary, #0b1526);
+}
+
+.nz-badge-outline {
+  background: transparent;
+  border-color: var(--nz-color-primary, #0b1526);
+  color: var(--nz-color-primary, #0b1526);
+}
+
+/* --------------------------------------------------------------------------
+   Icon container
+   -------------------------------------------------------------------------- */
+
+.nz-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--nz-color-border, #e6ebf2);
+  border-radius: var(--nz-radius-sm, 10px);
+  background: var(--nz-color-surface-white, #fff);
+  color: var(--nz-color-accent, #c41e3a);
+  transition:
+    border-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--nz-duration-base, 250ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--nz-duration-fast, 150ms) var(--nz-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--nz-duration-base, 250ms) var(--nz-ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.nz-icon-box i,
+.nz-icon-box svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.nz-icon-box-lg {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--nz-radius-md, 12px);
+}
+
+.nz-icon-box-lg i,
+.nz-icon-box-lg svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.nz-icon-box-navy {
+  background: var(--nz-color-primary, #0b1526);
+  border-color: transparent;
+  color: var(--nz-color-text-inverse, #fff);
+}
+
+.nz-icon-box-soft {
+  background: var(--nz-color-accent-soft, rgba(196, 30, 58, 0.1));
+  border-color: transparent;
+  color: var(--nz-color-accent, #c41e3a);
+}
+
+.nz-card:hover .nz-icon-box {
+  border-color: var(--nz-color-accent-border, rgba(196, 30, 58, 0.45));
+  transform: translateY(-1px);
+}
+
+.nz-card:hover .nz-icon-box-navy {
+  background: var(--nz-color-accent, #c41e3a);
+}
+
+/* --------------------------------------------------------------------------
+   Card grids (responsive)
+   -------------------------------------------------------------------------- */
+
+.nz-card-grid {
+  display: grid;
+  gap: var(--nz-gutter, clamp(1rem, 2.5vw, 1.5rem));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+}
+
+.nz-card-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nz-card-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 991px) {
+  .nz-card-grid-3,
+  .nz-card-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .nz-card-grid-3,
+  .nz-card-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nz-card-feature-row {
+    flex-direction: column;
+  }
+
+  .nz-card:hover,
+  .nz-card:focus-within {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-card,
+  .nz-card-link::after,
+  .nz-icon-box {
+    transition: none;
+  }
+
+  .nz-card:hover,
+  .nz-card:focus-within,
+  .nz-card:hover .nz-card-link::after,
+  .nz-card-link:hover::after,
+  .nz-card:hover .nz-icon-box {
+    transform: none;
+  }
+}
