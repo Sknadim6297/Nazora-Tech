@@ -1,21 +1,3 @@
-  <!-- Footer CTA + Footer -->
-
-  <section class="nz-footer-cta" aria-label="Project enquiry call to action">
-    <div class="container">
-      <div class="nz-footer-cta-inner">
-        <div class="nz-footer-cta-copy">
-          <p class="nz-footer-cta-kicker">Start a project</p>
-          <h2 class="nz-footer-cta-title">Ready to build something practical and lasting?</h2>
-          <p class="nz-footer-cta-text">Share a short brief with our Kolkata team — clear scope, honest timelines, and a next step you can act on.</p>
-        </div>
-        <div class="nz-footer-cta-actions">
-          <a class="is-primary" href="contact">Get a Free Quote</a>
-          <a class="is-ghost" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">WhatsApp Us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer class="optech-footer-section nz-footer">
     <div class="container">
       <div class="nz-footer-top">
@@ -93,7 +75,7 @@
   </footer>
 
   <button type="button" class="nz-back-top" aria-label="Back to top">
-    <i class="ri-arrow-up-line" aria-hidden="true"></i>
+    <svg class="nz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
   <div class="floating-contact-actions" aria-label="Quick contact actions">

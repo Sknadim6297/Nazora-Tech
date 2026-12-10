@@ -399,10 +399,7 @@ body.nazora-theme .post__title {
   color: #fff !important;
 }
 
-/* Kill old 3-line CSS hamburger */
-.nz-site-header .nz-menu-btn span,
-.nz-site-header .nz-menu-btn span:before,
-.nz-site-header .nz-menu-btn span:after,
+/* Kill legacy Optech hamburger pseudos only — keep Lucide SVG icons */
 .nz-site-header .optech-header-barger span,
 .nz-site-header .optech-header-barger span:before,
 .nz-site-header .optech-header-barger span:after,
@@ -411,6 +408,24 @@ body.nazora-theme .post__title {
   display: none !important;
   content: none !important;
   background: transparent !important;
+}
+
+.nz-site-header .nz-menu-btn .nz-menu-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.nz-site-header .nz-menu-btn .nz-menu-icon--close {
+  display: none;
+}
+
+.nz-site-header .nz-menu-btn[aria-expanded="true"] .nz-menu-icon--open {
+  display: none;
+}
+
+.nz-site-header .nz-menu-btn[aria-expanded="true"] .nz-menu-icon--close {
+  display: block;
 }
 
 .nz-header-cta {

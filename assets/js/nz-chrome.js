@@ -1,5 +1,5 @@
 /**
- * Nazora chrome — sticky header, drawer a11y, back-to-top (Phase 4).
+ * Nazora chrome — sticky header, drawer a11y, back-to-top (Phase 4 / 11.3).
  * Works with legacy menu.js; does not enable Lenis/page motion by default.
  */
 (function () {
@@ -8,11 +8,12 @@
   var header = document.querySelector('.nz-site-header');
   var menu = document.querySelector('.menu-block');
   var overlay = document.querySelector('.menu-overlay');
-  var triggers = document.querySelectorAll('.nz-menu-btn, .mobile-menu-trigger, .optech-header-barger');
+  var triggers = document.querySelectorAll('.nz-menu-btn, .mobile-menu-trigger');
   var closeBtn = document.querySelector('.mobile-menu-close');
   var backTop = document.querySelector('.nz-back-top');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lastFocus = null;
+  var lockY = 0;
 
   function menuOpen() {
     return !!(menu && menu.classList.contains('active'));
@@ -22,15 +23,30 @@
     triggers.forEach(function (btn) {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    document.body.classList.toggle('nz-nav-lock', open);
+
+    if (open) {
+      if (!document.body.classList.contains('nz-nav-lock')) {
+        lockY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.top = '-' + lockY + 'px';
+        document.body.classList.add('nz-nav-lock');
+      }
+    } else if (document.body.classList.contains('nz-nav-lock')) {
+      document.body.classList.remove('nz-nav-lock');
+      document.body.style.top = '';
+      window.scrollTo(0, lockY);
+    }
+
     if (menu) menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (overlay) overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
   }
 
   function focusables(root) {
     return root
       ? Array.prototype.slice.call(
           root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-        )
+        ).filter(function (el) {
+          return !el.hasAttribute('disabled') && el.offsetParent !== null;
+        })
       : [];
   }
 
@@ -51,12 +67,12 @@
 
   function syncHeaderOffset() {
     if (!header) return;
-    var h = Math.ceil(header.getBoundingClientRect().height) || 72;
+    var h = Math.ceil(header.getBoundingClientRect().height) || 64;
     document.documentElement.style.setProperty('--nz-header-h', h + 'px');
     var floats = document.querySelector('.floating-contact-actions');
     if (floats && backTop) {
-      var stack = Math.ceil(floats.getBoundingClientRect().height + 24);
-      document.documentElement.style.setProperty('--nz-float-stack', Math.max(stack, 96) + 'px');
+      var stack = Math.ceil(floats.getBoundingClientRect().height + 20);
+      document.documentElement.style.setProperty('--nz-float-stack', Math.max(stack, 88) + 'px');
     }
   }
 
@@ -79,9 +95,8 @@
     }
   }
 
-  var obs;
   if (menu && typeof MutationObserver !== 'undefined') {
-    obs = new MutationObserver(syncMenuState);
+    var obs = new MutationObserver(syncMenuState);
     obs.observe(menu, { attributes: true, attributeFilter: ['class'] });
   }
 
@@ -89,8 +104,10 @@
     if (e.key === 'Escape' && menuOpen()) {
       if (overlay) overlay.click();
       else if (closeBtn) closeBtn.click();
-      else if (menu) menu.classList.remove('active');
-      if (overlay) overlay.classList.remove('active');
+      else if (menu) {
+        menu.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+      }
       setExpanded(false);
     }
     trapFocus(e);
@@ -113,7 +130,7 @@
     });
   }
 
-  /* Premium bundle stays available on window; chrome does not auto-start page motion/Lenis. */
   if (menu && !menu.hasAttribute('aria-hidden')) menu.setAttribute('aria-hidden', 'true');
+  if (overlay) overlay.setAttribute('aria-hidden', 'true');
   setExpanded(false);
 })();

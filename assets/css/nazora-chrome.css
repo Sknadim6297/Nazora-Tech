@@ -255,31 +255,22 @@ body.nazora-theme .nz-menu-btn[aria-expanded="true"] {
   color: var(--nz-chrome-accent);
 }
 
-body.nazora-theme .nz-menu-btn .nz-burger {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  width: 18px;
-}
-
-body.nazora-theme .nz-menu-btn .nz-burger span {
+body.nazora-theme .nz-menu-btn .nz-menu-icon {
   display: block;
-  height: 2px;
-  background: currentColor;
-  border-radius: 2px;
-  transition: transform 0.28s ease, opacity 0.2s ease;
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
-body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-burger span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+body.nazora-theme .nz-menu-btn .nz-menu-icon--close {
+  display: none;
 }
 
-body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-burger span:nth-child(2) {
-  opacity: 0;
+body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-menu-icon--open {
+  display: none;
 }
 
-body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-burger span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-menu-icon--close {
+  display: block;
 }
 
 /* Mobile drawer polish */
@@ -328,6 +319,7 @@ body.nazora-theme .nz-menu-btn[aria-expanded="true"] .nz-burger span:nth-child(3
 body.nz-nav-lock {
   overflow: hidden;
   touch-action: none;
+  overscroll-behavior: none;
 }
 
 /* —— Footer CTA —— */

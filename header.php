@@ -270,7 +270,7 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <?php if (!empty($pageBaseHref)) : ?>
   <base href="<?php echo htmlspecialchars($pageBaseHref, ENT_QUOTES, 'UTF-8'); ?>">
   <?php endif; ?>
@@ -343,6 +343,7 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
   <?php endif; ?>
   <!-- Typography last: Lexend hierarchy wins over legacy page overrides -->
   <link rel="stylesheet" href="assets/css/nazora-typography.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-typography.css'); ?>">
+  <link rel="stylesheet" href="assets/css/nazora-mobile.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-mobile.css'); ?>">
   <?php
     require_once __DIR__ . '/includes/vite_assets.php';
     $nzPremium = vite_entry('src/premium/main.js');
@@ -397,42 +398,13 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
   </script>
   <!-- End preloader -->
 
-  <!-- progress circle -->
-  <div class="paginacontainer">
-    <div class="progress-wrap">
-      <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
-      </svg>
-      <div class="top-arrow">
-        <i class="ri-arrow-up-s-line"></i>
-      </div>
-    </div>
-  </div>
-
   <header class="site-header optech-header-section site-header--menu-right nz-site-header" id="sticky-menu">
-    <div class="optech-header-top dark-bg nz-header-top">
-      <div class="container">
-        <div class="optech-header-info-wrap nz-header-info">
-          <div class="optech-header-info">
-            <ul>
-              <li><i class="ri-map-pin-2-fill"></i>Kestopur, Kolkata, India</li>
-            </ul>
-          </div>
-          <div class="optech-header-info">
-            <ul>
-              <li><a href="<?php echo site_phone_tel(); ?>"><i class="ri-phone-fill"></i><?php echo site_phone_display(); ?></a></li>
-              <li><a href="mailto:<?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?>"><i class="ri-mail-fill"></i><?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?></a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="optech-header-bottom p-0 nz-header-bottom">
       <div class="container">
         <div class="header-bottom-border border-color-light nz-header-bar">
           <nav class="navbar site-navbar nz-navbar" aria-label="Primary navigation">
             <div class="brand-logo">
-              <a href="./">
+              <a href="./" aria-label="<?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?> home">
                 <img src="assets/images/logo/nazora-logo.png" alt="<?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?> logo" width="140" height="64" decoding="async">
               </a>
             </div>
@@ -440,24 +412,34 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
               <div class="menu-overlay"></div>
               <nav class="menu-block" id="append-menu-header" aria-label="Main menu">
                 <div class="mobile-menu-head">
-                  <div class="go-back" role="button" tabindex="0" aria-label="Go back">
-                    <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
-                  </div>
-                  <div class="current-menu-title"></div>
+                  <button type="button" class="go-back" aria-label="Go back">
+                    <svg class="nz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <div class="current-menu-title" aria-live="polite"></div>
                   <a class="mobile-menu-logo" href="./" aria-label="<?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?> home">
                     <img src="assets/images/logo/nazora-logo.png" alt="<?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?> logo" width="140" height="64" decoding="async">
                   </a>
-                  <button type="button" class="mobile-menu-close" aria-label="Close menu">&times;</button>
+                  <button type="button" class="mobile-menu-close" aria-label="Close menu">
+                    <svg class="nz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
                 </div>
                 <?php
                   $nzPagesOpen = in_array($currentPage, ['about_us.php', 'team.php', 'careers.php', 'pricing.php', 'service.php', 'service_details.php', 'app_development_details.php', 'software_development_details.php', 'digital_marketing_details.php'], true);
+                  $nzServiceOpen = in_array($currentPage, ['service.php', 'service_details.php', 'app_development_details.php', 'software_development_details.php', 'digital_marketing_details.php'], true);
                 ?>
                 <ul class="site-menu-main">
                   <li class="nav-item<?php echo $currentPage === 'index.php' ? ' is-active' : ''; ?>">
-                    <a href="./" class="nav-link-item<?php echo $currentPage === 'index.php' ? ' is-active' : ''; ?>"<?php echo $currentPage === 'index.php' ? ' aria-current="page"' : ''; ?>>Home</a>
+                    <a href="./" class="nav-link-item<?php echo $currentPage === 'index.php' ? ' is-active' : ''; ?>"<?php echo $currentPage === 'index.php' ? ' aria-current="page"' : ''; ?>>
+                      <svg class="nz-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                      <span>Home</span>
+                    </a>
                   </li>
                   <li class="nav-item nav-item-has-children<?php echo $nzPagesOpen ? ' is-active' : ''; ?>">
-                    <a href="#" class="nav-link-item drop-trigger<?php echo $nzPagesOpen ? ' is-active' : ''; ?>" aria-haspopup="true" aria-expanded="false">Pages <i class="ri-arrow-down-s-fill" aria-hidden="true"></i></a>
+                    <a href="#" class="nav-link-item drop-trigger<?php echo $nzPagesOpen ? ' is-active' : ''; ?>" aria-haspopup="true" aria-expanded="false">
+                      <svg class="nz-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                      <span>Pages</span>
+                      <svg class="nz-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
                     <ul class="sub-menu" id="submenu-2">
                       <li class="sub-menu--item">
                         <a href="about_us" class="<?php echo $currentPage === 'about_us.php' ? 'is-active' : ''; ?>"><span class="menu-item-text">About Us</span></a>
@@ -472,12 +454,15 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
                         <a href="pricing" class="<?php echo $currentPage === 'pricing.php' ? 'is-active' : ''; ?>"><span class="menu-item-text">Pricing</span></a>
                       </li>
                       <li class="sub-menu--item">
-                        <a href="service" class="<?php echo in_array($currentPage, ['service.php', 'service_details.php', 'app_development_details.php', 'software_development_details.php', 'digital_marketing_details.php'], true) ? 'is-active' : ''; ?>"><span class="menu-item-text">Service</span></a>
+                        <a href="service" class="<?php echo $nzServiceOpen ? 'is-active' : ''; ?>"><span class="menu-item-text">Services</span></a>
                       </li>
                     </ul>
                   </li>
                   <li class="nav-item<?php echo $currentPage === 'contact.php' ? ' is-active' : ''; ?>">
-                    <a class="nav-link-item<?php echo $currentPage === 'contact.php' ? ' is-active' : ''; ?>" href="contact"<?php echo $currentPage === 'contact.php' ? ' aria-current="page"' : ''; ?>>Contact</a>
+                    <a class="nav-link-item<?php echo $currentPage === 'contact.php' ? ' is-active' : ''; ?>" href="contact"<?php echo $currentPage === 'contact.php' ? ' aria-current="page"' : ''; ?>>
+                      <svg class="nz-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                      <span>Contact</span>
+                    </a>
                   </li>
                 </ul>
                 <div class="nz-mobile-menu-foot">
@@ -488,12 +473,12 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
                       <span>WhatsApp</span>
                     </a>
                     <a class="nz-mobile-action nz-mobile-call" href="<?php echo site_phone_tel(); ?>">
-                      <i class="ri-phone-fill" aria-hidden="true"></i>
+                      <svg class="nz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                       <span>Call</span>
                     </a>
                   </div>
                   <p class="nz-mobile-loc">
-                    <i class="ri-map-pin-2-fill" aria-hidden="true"></i>
+                    <svg class="nz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                     Kestopur, Kolkata
                   </p>
                 </div>
@@ -502,64 +487,12 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
             <div class="nz-header-actions">
               <a class="nz-header-btn d-none d-lg-inline-flex" href="contact">Get a Quote</a>
               <button type="button" class="mobile-menu-trigger nz-menu-btn d-lg-none" aria-label="Open navigation" aria-expanded="false" aria-controls="append-menu-header">
-                <span class="nz-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+                <svg class="nz-menu-icon nz-menu-icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+                <svg class="nz-menu-icon nz-menu-icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
               </button>
             </div>
           </nav>
         </div>
-
       </div>
     </div>
-
   </header>
-
-  <div class="optech-sidemenu-wraper nz-sidemenu">
-    <div class="optech-sidemenu-column">
-      <div class="optech-sidemenu-body">
-        <div class="optech-sidemenu-logo">
-          <a href="./"><img src="assets/images/logo/nazora-logo.png" alt="<?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?> logo" width="140" height="64" loading="lazy" decoding="async"></a>
-        </div>
-        <p><?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?> helps businesses build websites, mobile apps, and software products with practical support, clear delivery, and a modern digital approach.</p>
-        <div class="optech-social-icon-box style-two nz-side-social">
-          <ul>
-            <li>
-              <a href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener" aria-label="WhatsApp">
-                <i class="ri-whatsapp-fill"></i>
-              </a>
-            </li>
-            <li>
-              <a href="<?php echo site_phone_tel(); ?>" aria-label="Call Nazora Tech">
-                <i class="ri-phone-fill"></i>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:<?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?>" aria-label="Email Nazora Tech">
-                <i class="ri-mail-fill"></i>
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="optech-contact-info-wrap nz-side-contact">
-          <div class="optech-contact-info">
-            <i class="ri-map-pin-2-fill"></i>
-            <p class="nz-side-heading">Address</p>
-            <p>Kestopur, Kolkata, India</p>
-          </div>
-          <div class="optech-contact-info">
-            <i class="ri-mail-fill"></i>
-            <p class="nz-side-heading">Contact</p>
-            <a href="mailto:<?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?></a>
-            <a href="<?php echo site_phone_tel(); ?>"><?php echo site_phone_display(); ?></a>
-          </div>
-        </div>
-      </div>
-      <span class="optech-sidemenu-close" aria-label="Close menu">
-        <i class="ri-close-line"></i>
-      </span>
-    </div>
-    <div class="offcanvas-overlay"></div>
-  </div>
-
-  <div class="offcanves-menu"></div>
-
-  <!-- End sidebar -->

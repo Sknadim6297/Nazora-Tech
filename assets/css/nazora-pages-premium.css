@@ -779,6 +779,10 @@ body.nazora-page .nz-pf-actions {
   }
   body.nazora-page .nz-pr-addon-actions { justify-content: flex-start; }
 }
+@media (max-width: 767px) {
+  body.nazora-page .nz-pr-starts,
+  body.nazora-page .nz-pr-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
   body.nazora-page .nz-pr-starts,
   body.nazora-page .nz-pr-grid { grid-template-columns: 1fr; }
@@ -1005,6 +1009,7 @@ body.nazora-page .nz-ct-input textarea {
   background: transparent;
   padding: 0.9rem 0;
   font: inherit;
+  font-size: 1rem;
   color: var(--nz-ink, #121826);
   outline: none;
 }
