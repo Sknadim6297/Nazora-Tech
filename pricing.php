@@ -15,23 +15,11 @@ include 'header.php';
 ?>
 
 <main class="nz-page nz-pricing-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Website, App &amp; Software Pricing</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">Pricing Plans</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-hero">
     <div class="container">
       <div class="nz-pr-hero" data-nz-animate="fade-up">
         <p class="nz-p-eyebrow">Nazora Tech pricing</p>
-        <h2 class="nz-p-title">Clear starting prices for websites, apps, software and growth</h2>
+        <h1 class="nz-p-title">Website, App &amp; Software Pricing</h1>
         <p class="nz-p-lead">Choose a package from our Kestopur, Kolkata studio. We confirm the final quote after reviewing your scope — <?php echo htmlspecialchars(nz_pricing_summary_line(), ENT_QUOTES, 'UTF-8'); ?>.</p>
         <div class="nz-pr-starts" data-nz-stagger=".nz-pr-start">
           <div class="nz-pr-start"><span>Websites</span><strong><?php echo nz_pricing_format((int) $webFrom['price']); ?></strong><em>from</em></div>
@@ -121,33 +109,6 @@ include 'header.php';
             <?php endforeach; ?>
           </div>
 
-          <?php if ($key === 'website') : ?>
-          <div class="nz-pr-compare" data-nz-animate="fade-up">
-            <h3>Website package comparison</h3>
-            <div class="nz-pr-compare-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Feature</th>
-                    <?php foreach (nz_pricing_by_category('website') as $pkg) : if ($pkg['id'] === 'web-ecommerce') continue; ?>
-                      <th><?php echo htmlspecialchars($pkg['name'], ENT_QUOTES, 'UTF-8'); ?></th>
-                    <?php endforeach; ?>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><th>Pages</th><td>Up to 5</td><td>Up to 10</td><td>Up to 15</td><td>Up to 20</td></tr>
-                  <tr><th>Admin / CMS</th><td>—</td><td>—</td><td>Yes</td><td>Yes</td></tr>
-                  <tr><th>Minor updates</th><td>5</td><td>10</td><td>12</td><td>12</td></tr>
-                  <tr><th>Price</th>
-                    <?php foreach (nz_pricing_by_category('website') as $pkg) : if ($pkg['id'] === 'web-ecommerce') continue; $p = nz_pricing_display_parts($pkg); ?>
-                      <td><?php echo htmlspecialchars($p['amount'], ENT_QUOTES, 'UTF-8'); ?></td>
-                    <?php endforeach; ?>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <?php endif; ?>
         <?php endif; ?>
       </div>
       <?php $i++; endforeach; ?>

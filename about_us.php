@@ -9,23 +9,11 @@ include 'header.php';
 ?>
 
 <main class="nz-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">About Nazora Tech</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">About Us</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-hero">
     <div class="container nz-p-hero-grid">
       <div>
         <p class="nz-p-eyebrow" data-nz-animate="fade-up">Nazora Tech</p>
-        <h2 class="nz-p-title" data-nz-animate="fade-up">A Kolkata studio for websites, apps, and business software</h2>
+        <h1 class="nz-p-title" data-nz-animate="fade-up">A Kolkata studio for websites, apps, and business software</h1>
         <p class="nz-p-lead" data-nz-animate="fade-up">Nazora Tech helps growing businesses turn an idea into a working product. We design and build websites, mobile apps, custom software, and AI automation with a clear scope, regular updates, and support after launch.</p>
         <p class="nz-p-lead" data-nz-animate="fade-up">We work from Kestopur, Kolkata, with startups and established teams that want practical delivery: honest timelines, readable code, and a product people can actually use.</p>
         <div class="nz-p-actions" data-nz-animate="fade-up">

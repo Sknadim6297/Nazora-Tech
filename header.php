@@ -326,7 +326,6 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
   <?php if (empty($loadHomePremium)) : ?>
   <link rel="stylesheet" href="assets/css/nazora-home.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-home.css'); ?>">
   <?php endif; ?>
-  <link rel="stylesheet" href="assets/css/nazora-typography.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-typography.css'); ?>">
   <link rel="stylesheet" href="assets/css/nazora-theme.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-theme.css'); ?>">
   <link rel="stylesheet" href="assets/css/nazora-tokens.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-tokens.css'); ?>">
   <link rel="stylesheet" href="assets/css/nazora-chrome.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-chrome.css'); ?>">
@@ -342,6 +341,8 @@ if (!empty($pageServiceSchema) && is_array($pageServiceSchema)) {
   <?php if (!empty($loadBlogAssets)) : ?>
   <link rel="stylesheet" href="assets/css/blog.css">
   <?php endif; ?>
+  <!-- Typography last: Lexend hierarchy wins over legacy page overrides -->
+  <link rel="stylesheet" href="assets/css/nazora-typography.css?v=<?php echo (int) @filemtime(__DIR__ . '/assets/css/nazora-typography.css'); ?>">
   <?php
     require_once __DIR__ . '/includes/vite_assets.php';
     $nzPremium = vite_entry('src/premium/main.js');

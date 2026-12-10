@@ -12,18 +12,6 @@ include 'header.php';
 ?>
 
 <main class="nz-page nz-error-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Page Not Found</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">404</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-pad nz-error-hero">
     <div class="container">
       <div class="nz-error-panel" data-nz-animate="fade-up">
@@ -34,7 +22,7 @@ include 'header.php';
           </svg>
         </div>
         <p class="nz-p-eyebrow">404 Error</p>
-        <h2 class="nz-p-title">This page could not be found</h2>
+        <h1 class="nz-p-title">Page Not Found</h1>
         <p class="nz-p-lead">The page may have moved or the address may have a typo. Continue with one of the links below.</p>
         <div class="nz-p-actions">
           <a class="nz-btn nz-btn-accent" href="./">Back to Home</a>

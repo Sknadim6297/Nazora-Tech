@@ -9,23 +9,11 @@ include 'header.php';
 ?>
 
 <main class="nz-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Web, App &amp; Software Services in Kolkata</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">Our Services</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-hero">
     <div class="container nz-p-hero-grid">
       <div>
         <p class="nz-p-eyebrow" data-nz-animate="fade-up">What we offer</p>
-        <h2 class="nz-p-title" data-nz-animate="fade-up">Digital products built for businesses that want a clear result</h2>
+        <h1 class="nz-p-title" data-nz-animate="fade-up">Web, App &amp; Software Services in Kolkata</h1>
         <p class="nz-p-lead" data-nz-animate="fade-up">Nazora Tech designs and builds websites, mobile apps, business software, and automation from Kestopur, Kolkata — serving Salt Lake, New Town, West Bengal, and teams across India. Review <a href="pricing">starting pricing</a> before you enquire.</p>
         <div class="nz-p-actions" data-nz-animate="fade-up">
           <a class="nz-btn nz-btn-accent" href="contact">Get a free quote</a>

@@ -27,23 +27,11 @@ include 'header.php';
 ?>
 
 <main class="nz-page nz-portfolio-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Nazora Tech Portfolio</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">Portfolio</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-hero">
     <div class="container">
       <div class="nz-pf-hero" data-nz-animate="fade-up">
         <p class="nz-p-eyebrow">Selected work</p>
-        <h2 class="nz-p-title">Websites, apps, software and brand marks</h2>
+        <h1 class="nz-p-title">Nazora Tech Portfolio</h1>
         <p class="nz-p-lead">Live client work and clearly labelled sample case studies from our Kolkata team. Each project opens a short story of the problem, the build, and what was delivered.</p>
       </div>
     </div>

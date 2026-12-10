@@ -20,25 +20,12 @@ $nzSvcSideCopy = 'Share the screens and goals for version one. App packages ' . 
 ?>
 
 <main class="nz-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Mobile App Development in Kolkata</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li><a href="service">Service</a></li>
-          <li aria-current="page">App Development</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-pad">
     <div class="container nz-p-detail-grid">
       <div>
         <div class="nz-p-block" data-nz-animate="fade-up">
           <p class="nz-p-eyebrow">App development</p>
-          <h2>Mobile App Development Company in Kolkata</h2>
+          <h1>Mobile App Development in Kolkata</h1>
           <p>Turn booking, customer service, or field workflows into a focused mobile app with <?php echo htmlspecialchars(site_company_name(), ENT_QUOTES, 'UTF-8'); ?>. From Kestopur, Kolkata, we build practical Android and iOS apps for businesses across Salt Lake, New Town, West Bengal, and India.</p>
           <p>Start lean with a focused Android release and expand into accounts, push alerts, admin panels, and payments as usage grows. Review <a href="pricing#app">app packages <?php echo htmlspecialchars(nz_pricing_from_text('app'), ENT_QUOTES, 'UTF-8'); ?></a>.</p>
           <div class="nz-p-actions">

@@ -16,7 +16,7 @@ body.nazora-home .nz-home-premium .nz-hp-title,
 body.nazora-home .nz-home-premium .nz-hp-hero-title,
 body.nazora-home .nz-home-premium .nz-card-title {
   font-family: "Lexend", sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 /* Neutralize legacy AOS / nz-reveal / slick conflicts on home */
@@ -50,17 +50,17 @@ body.nazora-home .nz-hp-eyebrow {
   display: inline-block;
   margin: 0 0 0.75rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--nz-red, #c41e3a);
 }
 
 body.nazora-home .nz-hp-title {
   margin: 0 0 1rem;
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.28;
   color: var(--nz-navy, #0b1526);
 }
 
@@ -153,9 +153,10 @@ body.nazora-home .nz-hp-hero-grid {
 
 body.nazora-home .nz-hp-hero-title {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
-  font-weight: 750;
-  line-height: 1.08;
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--nz-navy, #0b1526);
 }
 
@@ -194,6 +195,32 @@ body.nazora-home .nz-hp-hero-note {
 body.nazora-home .nz-hp-hero-note a {
   color: var(--nz-navy, #0b1526);
   font-weight: 600;
+}
+
+body.nazora-home .nz-hp-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.nazora-home .nz-hp-hero-banner {
+  position: relative;
+  margin: 0;
+  width: min(100%, 560px);
+  padding: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  overflow: hidden;
+  box-shadow: 0 28px 56px rgba(11, 21, 38, 0.12);
+}
+
+body.nazora-home .nz-hp-hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  object-fit: contain;
 }
 
 body.nazora-home .nz-hp-stage {
@@ -242,7 +269,7 @@ body.nazora-home .nz-hp-card em {
   margin-top: 0.45rem;
   font-style: normal;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--nz-red, #c41e3a);
@@ -468,16 +495,22 @@ body.nazora-home .nz-hp-stat {
 
 body.nazora-home .nz-hp-stat strong {
   display: block;
-  font-family: \"Lexend\", sans-serif;
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-family: "Lexend", sans-serif;
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
   color: var(--nz-navy, #0b1526);
-  line-height: 1.1;
 }
 
 body.nazora-home .nz-hp-stat span {
   display: block;
   margin-top: 0.35rem;
+  font-family: "Lexend", sans-serif;
   font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--nz-muted, #5f6b7a);
 }
 
@@ -556,8 +589,8 @@ body.nazora-home .nz-hp-timeline-copy em {
   margin-bottom: 0.35rem;
   font-style: normal;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: var(--nz-red, #c41e3a);
 }
 
@@ -873,7 +906,7 @@ body.nazora-home .nz-hp-quote {
 
 body.nazora-home .nz-hp-quote p {
   margin: 0 0 1rem;
-  font-family: \"Lexend\", sans-serif;
+  font-family: "Lexend", sans-serif;
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   line-height: 1.45;
   color: var(--nz-navy, #0b1526);

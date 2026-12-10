@@ -12,25 +12,7 @@ function blog_format_date(?string $date): string
 function blog_render_page_breadcrumb(string $title, array $items): void
 {
     ?>
-    <div class="optech-breadcrumb nz-breadcrumb">
-      <div class="container">
-        <h1 class="post__title"><?php echo blog_escape($title); ?></h1>
-        <nav class="breadcrumbs">
-          <ul>
-            <?php foreach ($items as $index => $item) : ?>
-              <?php $isLast = $index === array_key_last($items); ?>
-              <li>
-                <?php if (!$isLast && !empty($item['url'])) : ?>
-                  <a href="<?php echo blog_escape($item['url']); ?>"><?php echo blog_escape($item['label']); ?></a>
-                <?php else : ?>
-                  <?php echo blog_escape($item['label']); ?>
-                <?php endif; ?>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        </nav>
-      </div>
-    </div>
+    <h1 class="nz-p-title"><?php echo blog_escape($title); ?></h1>
     <?php
 }
 

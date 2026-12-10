@@ -40,53 +40,10 @@ include 'header.php';
 ?>
 
 <main class="nz-page nz-contact-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Contact Nazora Tech</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">Contact us</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
-  <section class="nz-p-hero">
-    <div class="container nz-ct-hero" data-nz-animate="fade-up">
-      <div>
-        <p class="nz-p-eyebrow">Get in touch</p>
-        <h2 class="nz-p-title">Tell us what you want to build</h2>
-        <p class="nz-p-lead">Share a short brief with our Kestopur, Kolkata team. We reply with a practical next step, timeline guidance, and a clear quote — <?php echo htmlspecialchars(nz_pricing_summary_line(), ENT_QUOTES, 'UTF-8'); ?>.</p>
-        <div class="nz-p-actions">
-          <a class="nz-btn nz-btn-accent" href="#nz-inquiry">Start an inquiry</a>
-          <a class="nz-btn nz-btn-outline" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-      </div>
-      <ul class="nz-ct-channels" data-nz-stagger="li">
-        <li>
-          <i data-lucide="phone" aria-hidden="true"></i>
-          <div><strong>Call</strong><a href="<?php echo site_phone_tel(); ?>"><?php echo site_phone_display(); ?></a></div>
-        </li>
-        <li>
-          <i data-lucide="mail" aria-hidden="true"></i>
-          <div><strong>Email</strong><a href="mailto:<?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(site_contact_email(), ENT_QUOTES, 'UTF-8'); ?></a></div>
-        </li>
-        <li>
-          <i data-lucide="message-circle" aria-hidden="true"></i>
-          <div><strong>WhatsApp</strong><a href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">Chat with Nazora Tech</a></div>
-        </li>
-        <li>
-          <i data-lucide="map-pin" aria-hidden="true"></i>
-          <div><strong>Location</strong><span>Kestopur, Kolkata, West Bengal, India</span></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <section class="nz-p-pad" id="nz-inquiry">
     <div class="container nz-ct-layout">
       <div class="nz-ct-form-card" data-nz-animate="fade-up">
+        <h1 class="nz-p-title">Contact Nazora Tech</h1>
         <p class="nz-p-eyebrow">Inquiry form</p>
         <h2 class="nz-p-title">Request a consultation</h2>
         <p class="nz-p-lead">Required fields are marked. Package prices are resolved from our approved catalog when you select a package.</p>
@@ -182,12 +139,6 @@ include 'header.php';
       </div>
 
       <aside class="nz-ct-side" data-nz-animate="fade-left">
-        <div class="nz-ct-side-card">
-          <h3>Business information</h3>
-          <p><strong>Legal name:</strong> SK NADIM</p>
-          <p><strong>Operating area:</strong> Kestopur, Kolkata, West Bengal</p>
-          <p>Serving Salt Lake, New Town, Kolkata, West Bengal, and remote teams across India.</p>
-        </div>
         <div class="nz-ct-side-card is-accent">
           <h3>Prefer a quick chat?</h3>
           <p>Call or WhatsApp for a short consultation before you send a full brief.</p>

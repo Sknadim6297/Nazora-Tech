@@ -20,25 +20,12 @@ $nzSvcSideCopy = 'Tell us your service area and offer. Marketing ' . nz_pricing_
 ?>
 
 <main class="nz-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Digital Marketing &amp; SEO in Kolkata</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li><a href="service">Service</a></li>
-          <li aria-current="page">Digital Marketing &amp; SEO</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-pad">
     <div class="container nz-p-detail-grid">
       <div>
         <div class="nz-p-block" data-nz-animate="fade-up">
           <p class="nz-p-eyebrow">Digital marketing</p>
-          <h2>Local SEO, Paid Campaigns &amp; AI Lead Automation in Kolkata</h2>
+          <h1>Digital Marketing &amp; SEO in Kolkata</h1>
           <p>Having a website is only half the job — local customers also need to find your services and reach you easily. <?php echo htmlspecialchars(site_company_name(), ENT_QUOTES, 'UTF-8'); ?> helps businesses in Kestopur, Salt Lake, New Town, Kolkata, and West Bengal turn search visibility and ad clicks into qualified enquiries.</p>
           <p>We pair clean technical SEO and landing page fixes with Google Ads, Meta campaigns, and practical automation for faster lead handling. Compare <a href="pricing#marketing">marketing packages <?php echo htmlspecialchars(nz_pricing_from_text('marketing'), ENT_QUOTES, 'UTF-8'); ?></a> or see how our <a href="service_details">website builds</a> prepare pages for search.</p>
           <div class="nz-p-actions">

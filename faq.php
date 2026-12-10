@@ -49,23 +49,11 @@ $faqs = [
 ?>
 
 <main class="nz-page nz-faq-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Frequently Asked Questions</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">FAQ</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-pad">
     <div class="container nz-faq-wrap">
       <div class="nz-p-head is-center" data-nz-animate="fade-up">
         <p class="nz-p-eyebrow">FAQ</p>
-        <h2 class="nz-p-title">Clear answers before you enquire</h2>
+        <h1 class="nz-p-title">Frequently Asked Questions</h1>
         <p class="nz-p-lead">Service scope, starting prices from our catalog, timelines, and support — in one place.</p>
       </div>
 

@@ -45,23 +45,11 @@ $team = [
 ?>
 
 <main class="nz-page nz-team-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Our Team at Nazora Tech</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">Our Team</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-hero">
     <div class="container">
       <div class="nz-tm-hero" data-nz-animate="fade-up">
         <p class="nz-p-eyebrow">Leadership</p>
-        <h2 class="nz-p-title">The people behind Nazora Tech</h2>
+        <h1 class="nz-p-title">Our Team at Nazora Tech</h1>
         <p class="nz-p-lead">A small Kolkata leadership team that stays close to the work — from the first brief through launch and growth across Kestopur, Salt Lake, New Town, and West Bengal.</p>
       </div>
     </div>

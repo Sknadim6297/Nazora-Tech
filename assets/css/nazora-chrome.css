@@ -34,11 +34,6 @@ body.nazora-theme.nazora-page {
   padding-top: var(--nz-header-h);
 }
 
-body.nazora-theme.nazora-page .optech-breadcrumb {
-  padding-top: 1.25rem !important;
-  padding-bottom: 1.25rem !important;
-}
-
 body.nazora-theme .nz-site-header.site-header {
   position: fixed !important;
   inset: 0 0 auto 0;
@@ -338,7 +333,7 @@ body.nz-nav-lock {
 /* —— Footer CTA —— */
 .nz-footer-cta {
   position: relative;
-  padding: clamp(2.5rem, 5vw, 3.75rem) 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
   background: var(--nz-chrome-deep);
   color: #fff;
 }
@@ -359,18 +354,18 @@ body.nz-nav-lock {
   margin: 0 0 0.45rem;
   color: #ff8fa0;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .nz-footer-cta-title {
   margin: 0 0 0.55rem;
   font-family: var(--nz-chrome-display);
-  font-size: clamp(1.45rem, 3vw, 2rem);
-  font-weight: 760;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.28;
   color: #fff;
 }
 
@@ -418,24 +413,26 @@ body.nz-nav-lock {
 body.nazora-theme .nz-footer.optech-footer-section {
   background: var(--nz-chrome-navy) !important;
   color: rgba(255, 255, 255, 0.78);
-  padding: clamp(2.75rem, 6vw, 4.5rem) 0 1.5rem !important;
+  padding: clamp(1.75rem, 3vw, 2.25rem) 0 1rem !important;
 }
 
 body.nazora-theme .nz-footer-top {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(14rem, 1.15fr);
   gap: 1.5rem 1.25rem;
-  padding-bottom: 2rem;
+  padding-top: 0 !important;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 body.nazora-theme .nz-footer-heading {
   margin: 0 0 0.85rem;
   font-family: var(--nz-chrome-display);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: #fff;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 body.nazora-theme .nz-footer-col ul {
@@ -527,7 +524,8 @@ body.nazora-theme .nz-footer-bottom {
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem 1.25rem;
-  padding-top: 1.35rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.25rem;
 }
 
 body.nazora-theme .nz-footer-bottom .brand img {

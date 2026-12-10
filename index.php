@@ -10,68 +10,25 @@ include 'header.php';
     <div class="nz-hp-hero-bg" data-nz-parallax="0.12" aria-hidden="true"></div>
     <div class="container nz-hp-hero-grid">
       <div class="nz-hp-hero-copy">
-        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Nazora Tech · Kolkata software studio</p>
         <h1 class="nz-hp-hero-title" data-nz-split>Turn your business idea into a website, app, or software that brings enquiries</h1>
         <p class="nz-hp-lead" data-nz-animate="fade-up" data-nz-delay="0.08"><?php echo htmlspecialchars(nz_pricing_summary_line(), ENT_QUOTES, 'UTF-8'); ?> — with written scope, milestone reviews, and support from our Kestopur, Kolkata team.</p>
-        <ul class="nz-hp-hero-benefits" data-nz-stagger="li" data-nz-animate="fade-up">
-          <li><i data-lucide="globe" aria-hidden="true"></i> Websites that convert visitors into calls and quotes</li>
-          <li><i data-lucide="smartphone" aria-hidden="true"></i> Mobile apps with clear user flows and admin control</li>
-          <li><i data-lucide="database" aria-hidden="true"></i> Business software that replaces scattered sheets</li>
-          <li><i data-lucide="shield" aria-hidden="true"></i> Secure builds with practical after-launch support</li>
-        </ul>
         <div class="nz-hp-actions" data-nz-animate="fade-up" data-nz-delay="0.16">
           <a class="nz-btn nz-btn-accent has-arrow" href="contact" data-nz-magnetic="0.28">Get a Free Quote<span class="nz-btn__arrow" aria-hidden="true"></span></a>
           <a class="nz-btn nz-btn-outline" href="<?php echo site_whatsapp_url(); ?>" target="_blank" rel="noopener">Discuss Your Project</a>
         </div>
         <p class="nz-hp-hero-note" data-nz-animate="fade-up" data-nz-delay="0.22">Transparent starting plans on <a href="pricing">pricing</a> · Or <a href="service">explore services</a></p>
       </div>
-      <div class="nz-hp-hero-visual" data-nz-animate="scale" data-nz-start="top 95%" aria-hidden="true">
-        <div class="nz-hp-stage">
-          <svg class="nz-hp-stage-links" viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path class="nz-hp-draw" data-nz-draw d="M150 120C210 120 230 190 240 210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <path class="nz-hp-draw" data-nz-draw d="M330 130C280 130 255 185 240 210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <path class="nz-hp-draw" data-nz-draw d="M240 210V280" stroke="currentColor" stroke-width="1.5"/>
-            <path class="nz-hp-draw" data-nz-draw d="M240 280C180 300 150 320 130 340" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <path class="nz-hp-draw" data-nz-draw d="M240 280C300 300 330 320 350 340" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
-          </svg>
-
-          <div class="nz-hp-card nz-hp-card--browser">
-            <div class="nz-hp-card-chrome"><i></i><i></i><i></i><span>nazoratech.in</span></div>
-            <div class="nz-hp-card-body">
-              <span class="nz-hp-skel nz-hp-skel--accent"></span>
-              <span class="nz-hp-skel"></span>
-              <span class="nz-hp-skel nz-hp-skel--short"></span>
-              <div class="nz-hp-card-grid"><span></span><span></span><span></span></div>
-            </div>
-            <em>Website</em>
-          </div>
-
-          <div class="nz-hp-card nz-hp-card--phone">
-            <div class="nz-hp-phone-notch"></div>
-            <div class="nz-hp-card-body">
-              <span class="nz-hp-skel nz-hp-skel--accent"></span>
-              <span class="nz-hp-skel"></span>
-              <span class="nz-hp-skel nz-hp-skel--short"></span>
-              <span class="nz-hp-pill"></span>
-            </div>
-            <em>Mobile App</em>
-          </div>
-
-          <div class="nz-hp-card nz-hp-card--hub">
-            <i data-lucide="cpu" aria-hidden="true"></i>
-            <strong>Software</strong>
-          </div>
-
-          <div class="nz-hp-card nz-hp-card--cloud">
-            <i data-lucide="cloud" aria-hidden="true"></i>
-            <div><strong>Cloud</strong><span>Reliable hosting &amp; sync</span></div>
-          </div>
-
-          <div class="nz-hp-card nz-hp-card--secure">
-            <i data-lucide="shield-check" aria-hidden="true"></i>
-            <div><strong>Security</strong><span>Protected access &amp; data</span></div>
-          </div>
-        </div>
+      <div class="nz-hp-hero-visual" data-nz-animate="scale" data-nz-start="top 95%">
+        <figure class="nz-hp-hero-banner">
+          <img
+            src="assets/images/home/hero-devices.png"
+            alt="Nazora Tech websites, mobile apps and business software shown across desktop, tablet and phone"
+            width="506"
+            height="400"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </figure>
       </div>
     </div>
   </section>
@@ -342,23 +299,6 @@ include 'header.php';
         <article class="nz-hp-scale-card"><h3>Small &amp; Micro Business</h3><p>Practical tools for sales, branding, and day-to-day digital presence.</p><a href="pricing">Learn more →</a></article>
         <article class="nz-hp-scale-card"><h3>Medium Enterprise</h3><p>Custom software, integrations, and reporting for growing teams.</p><a href="contact">Learn more →</a></article>
         <article class="nz-hp-scale-card"><h3>Multi-Branch</h3><p>Centralized systems that keep locations, data, and teams in sync.</p><a href="contact">Learn more →</a></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="nz-hp-quotes nz-section-pad-sm">
-    <div class="container">
-      <div class="nz-hp-head is-center">
-        <p class="nz-hp-eyebrow" data-nz-animate="fade-up">Client work</p>
-        <h2 class="nz-hp-title" data-nz-animate="fade-up">Built for clarity and accountability</h2>
-      </div>
-      <div class="swiper nz-hp-swiper" data-nz-swiper='{"loop":true,"autoplay":{"delay":4500},"pagination":{"el":".nz-hp-swiper-dots"}}'>
-        <div class="swiper-wrapper">
-          <div class="swiper-slide"><blockquote class="nz-hp-quote"><p>Written scope, clear starting plans, and milestone reviews in plain language — before build starts.</p><cite>Delivery principles · Nazora Tech</cite></blockquote></div>
-          <div class="swiper-slide"><blockquote class="nz-hp-quote"><p>Direct Kolkata &amp; Kestopur team for websites, apps, software, and AI automation across India.</p><cite>Local accountability · Nazora Tech</cite></blockquote></div>
-          <div class="swiper-slide"><blockquote class="nz-hp-quote"><p>Mobile-first, SEO-ready builds engineered to turn local visitors into real enquiries.</p><cite>Product craft · Nazora Tech</cite></blockquote></div>
-        </div>
-        <div class="nz-hp-swiper-dots swiper-pagination" aria-hidden="true"></div>
       </div>
     </div>
   </section>

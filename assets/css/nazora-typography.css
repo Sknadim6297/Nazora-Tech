@@ -3,6 +3,9 @@
  *
  * Single family: Lexend variable (wght 100–900).
  * Local WOFF2 only (latin + latin-ext). SIL OFL — assets/fonts/licenses/lexend-OFL.txt
+ *
+ * Hierarchy (premium corporate, not dense):
+ *   Hero 600–700 · Sections 500–600 · Cards 500–600 · Body 400 · Nav 400–500 · Buttons 500 · Prices 600
  */
 
 @font-face {
@@ -33,29 +36,30 @@
   --nz-font-weight-medium: 500;
   --nz-font-weight-semibold: 600;
   --nz-font-weight-bold: 700;
-  --nz-font-weight-extrabold: 800;
+  /* Keep token for legacy refs — do not use for UI headings */
+  --nz-font-weight-extrabold: 700;
 
   --nz-leading-none: 1;
-  --nz-leading-tight: 1.12;
-  --nz-leading-snug: 1.28;
+  --nz-leading-tight: 1.22;
+  --nz-leading-snug: 1.3;
   --nz-leading-normal: 1.55;
   --nz-leading-relaxed: 1.7;
 
-  --nz-tracking-tighter: -0.03em;
-  --nz-tracking-tight: -0.02em;
-  --nz-tracking-display: -0.02em;
-  --nz-tracking-heading: -0.015em;
+  --nz-tracking-tighter: -0.015em;
+  --nz-tracking-tight: -0.01em;
+  --nz-tracking-display: -0.01em;
+  --nz-tracking-heading: -0.01em;
   --nz-tracking-normal: 0;
   --nz-tracking-wide: 0.04em;
-  --nz-tracking-eyebrow: 0.12em;
+  --nz-tracking-eyebrow: 0.1em;
 
-  --nz-font-size-hero: clamp(2.05rem, 4.6vw, 3.35rem);
-  --nz-font-size-display: clamp(1.85rem, 3.8vw, 2.85rem);
-  --nz-font-size-h1: clamp(1.85rem, 3.6vw, 2.75rem);
-  --nz-font-size-h2: clamp(1.65rem, 3.2vw, 2.35rem);
-  --nz-font-size-h3: clamp(1.35rem, 2.5vw, 1.75rem);
-  --nz-font-size-h4: clamp(1.15rem, 2vw, 1.35rem);
-  --nz-font-size-h5: clamp(1.05rem, 1.6vw, 1.2rem);
+  --nz-font-size-hero: clamp(2rem, 4.2vw, 3.1rem);
+  --nz-font-size-display: clamp(1.75rem, 3.4vw, 2.65rem);
+  --nz-font-size-h1: clamp(1.75rem, 3.2vw, 2.55rem);
+  --nz-font-size-h2: clamp(1.55rem, 2.8vw, 2.15rem);
+  --nz-font-size-h3: clamp(1.25rem, 2.2vw, 1.6rem);
+  --nz-font-size-h4: clamp(1.1rem, 1.8vw, 1.3rem);
+  --nz-font-size-h5: clamp(1.05rem, 1.5vw, 1.15rem);
   --nz-font-size-h6: 1rem;
   --nz-font-size-body-lg: clamp(1.05rem, 1.2vw, 1.125rem);
   --nz-font-size-body: 1rem;
@@ -66,9 +70,9 @@
   --nz-font-size-button: 0.9375rem;
   --nz-font-size-label: 0.875rem;
   --nz-font-size-helper: 0.8125rem;
-  --nz-font-size-stat: clamp(2rem, 4vw, 3rem);
-  --nz-font-size-price: clamp(1.75rem, 3vw, 2.5rem);
-  --nz-font-size-card-title: clamp(1.1rem, 1.8vw, 1.35rem);
+  --nz-font-size-stat: clamp(1.85rem, 3.5vw, 2.65rem);
+  --nz-font-size-price: clamp(1.65rem, 2.8vw, 2.25rem);
+  --nz-font-size-card-title: clamp(1.05rem, 1.6vw, 1.25rem);
 
   --nz-measure-narrow: 36ch;
   --nz-measure: 62ch;
@@ -79,14 +83,43 @@
   --nz-split-char-gap: 0;
 }
 
+/* Prevent faux-bold / stroke artifacts on Lexend */
+body.nazora-theme,
+body.nazora-home,
+body.nazora-page {
+  font-family: var(--nz-font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.nazora-theme h1,
+body.nazora-theme h2,
+body.nazora-theme h3,
+body.nazora-theme h4,
+body.nazora-theme h5,
+body.nazora-theme h6,
+body.nazora-theme p,
+body.nazora-theme li,
+body.nazora-theme a,
+body.nazora-theme button,
+body.nazora-theme input,
+body.nazora-theme select,
+body.nazora-theme textarea,
+body.nazora-theme .btn,
+body.nazora-theme .optech-default-btn {
+  font-family: var(--nz-font-body);
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+
 .nz-typo {
   font-family: var(--nz-font-body);
   font-weight: var(--nz-font-weight-regular);
   font-size: var(--nz-font-size-body);
   line-height: var(--nz-leading-relaxed);
   color: var(--nz-color-text-primary, #121826);
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
 }
 
 .nz-typo-hero,
@@ -107,74 +140,75 @@
 
 .nz-typo-hero {
   font-size: var(--nz-font-size-hero);
-  font-weight: var(--nz-font-weight-extrabold);
+  font-weight: var(--nz-font-weight-bold);
   line-height: var(--nz-leading-tight);
-  letter-spacing: var(--nz-tracking-tight);
+  letter-spacing: var(--nz-tracking-display);
 }
 
 .nz-typo-display {
   font-size: var(--nz-font-size-display);
-  font-weight: var(--nz-font-weight-extrabold);
+  font-weight: var(--nz-font-weight-semibold);
   line-height: var(--nz-leading-tight);
   letter-spacing: var(--nz-tracking-display);
 }
 
 .nz-typo-h1 {
   font-size: var(--nz-font-size-h1);
-  font-weight: var(--nz-font-weight-bold);
+  font-weight: var(--nz-font-weight-semibold);
   line-height: var(--nz-leading-tight);
-  letter-spacing: var(--nz-tracking-tight);
+  letter-spacing: var(--nz-tracking-heading);
 }
 
 .nz-typo-h2 {
   font-size: var(--nz-font-size-h2);
-  font-weight: var(--nz-font-weight-bold);
+  font-weight: var(--nz-font-weight-semibold);
   line-height: var(--nz-leading-snug);
   letter-spacing: var(--nz-tracking-heading);
 }
 
 .nz-typo-h3 {
   font-size: var(--nz-font-size-h3);
-  font-weight: var(--nz-font-weight-semibold);
+  font-weight: var(--nz-font-weight-medium);
   line-height: var(--nz-leading-snug);
   letter-spacing: var(--nz-tracking-heading);
 }
 
 .nz-typo-h4 {
   font-size: var(--nz-font-size-h4);
-  font-weight: var(--nz-font-weight-semibold);
+  font-weight: var(--nz-font-weight-medium);
   line-height: var(--nz-leading-snug);
-  letter-spacing: var(--nz-tracking-heading);
+  letter-spacing: var(--nz-tracking-normal);
 }
 
 .nz-typo-h5 {
   font-size: var(--nz-font-size-h5);
-  font-weight: var(--nz-font-weight-semibold);
+  font-weight: var(--nz-font-weight-medium);
   line-height: var(--nz-leading-snug);
 }
 
 .nz-typo-h6 {
   font-size: var(--nz-font-size-h6);
-  font-weight: var(--nz-font-weight-semibold);
+  font-weight: var(--nz-font-weight-medium);
   line-height: var(--nz-leading-snug);
 }
 
 .nz-typo-card-title {
   font-size: var(--nz-font-size-card-title);
-  font-weight: var(--nz-font-weight-bold);
+  font-weight: var(--nz-font-weight-medium);
   line-height: var(--nz-leading-snug);
 }
 
 .nz-typo-stat {
   font-size: var(--nz-font-size-stat);
-  font-weight: var(--nz-font-weight-bold);
-  line-height: var(--nz-leading-none);
+  font-weight: var(--nz-font-weight-semibold);
+  line-height: var(--nz-leading-tight);
+  letter-spacing: var(--nz-tracking-tight);
 }
 
 .nz-typo-price {
   font-size: var(--nz-font-size-price);
-  font-weight: var(--nz-font-weight-bold);
-  line-height: var(--nz-leading-none);
+  font-weight: var(--nz-font-weight-semibold);
+  line-height: var(--nz-leading-tight);
   letter-spacing: var(--nz-tracking-tight);
 }
 
@@ -195,12 +229,13 @@
 .nz-typo-helper {
   font-size: var(--nz-font-size-caption);
   line-height: var(--nz-leading-normal);
+  font-weight: var(--nz-font-weight-medium);
 }
 
 .nz-typo-eyebrow {
   font-family: var(--nz-font-body);
   font-size: var(--nz-font-size-eyebrow);
-  font-weight: var(--nz-font-weight-semibold);
+  font-weight: var(--nz-font-weight-medium);
   letter-spacing: var(--nz-tracking-eyebrow);
   text-transform: uppercase;
 }
@@ -214,5 +249,118 @@
 .nz-typo-button {
   font-family: var(--nz-font-body);
   font-size: var(--nz-font-size-button);
-  font-weight: var(--nz-font-weight-semibold);
+  font-weight: var(--nz-font-weight-medium);
+}
+
+/* ——— Global site hierarchy (loaded last via header.php) ——— */
+body.nazora-theme h1,
+body.nazora-theme .post__title,
+body.nazora-theme .nz-hero h1,
+body.nazora-home .nz-hp-hero-title,
+body.nazora-page .nz-p-hero-title {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+}
+
+body.nazora-theme h2,
+body.nazora-theme .nz-title,
+body.nazora-theme .nz-hp-title,
+body.nazora-home .nz-hp-title,
+body.nazora-page .nz-p-title,
+body.nazora-theme .nz-footer-cta-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.28;
+}
+
+body.nazora-theme h3,
+body.nazora-theme h4,
+body.nazora-theme .nz-card-title,
+body.nazora-theme .nz-pillar-card h3,
+body.nazora-theme .nz-tool-card h3,
+body.nazora-theme .nz-scale-card h3,
+body.nazora-theme .faq-item .init-header,
+body.nazora-home .nz-card-title,
+body.nazora-page .nz-p-card-title {
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  line-height: 1.32;
+}
+
+body.nazora-theme h5,
+body.nazora-theme h6,
+body.nazora-theme .nz-kicker,
+body.nazora-theme .nz-hp-eyebrow,
+body.nazora-theme .nz-p-eyebrow,
+body.nazora-theme .nz-footer-cta-kicker,
+body.nazora-theme .nz-footer-heading {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+body.nazora-theme p,
+body.nazora-theme li,
+body.nazora-theme .nz-lead,
+body.nazora-theme .nz-hero-lead,
+body.nazora-theme .nz-hp-lead,
+body.nazora-theme .nz-hp-text,
+body.nazora-theme .nz-p-lead {
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+body.nazora-theme .site-menu-main .nav-link-item,
+body.nazora-theme .nz-navbar .nav-link-item {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+body.nazora-theme .optech-default-btn,
+body.nazora-theme .nz-header-btn,
+body.nazora-theme .nz-solid-btn,
+body.nazora-theme .nz-outline-btn,
+body.nazora-theme .nz-btn-red,
+body.nazora-theme button[type="submit"],
+body.nazora-theme .nz-mobile-cta {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+body.nazora-theme .nz-price,
+body.nazora-theme .nz-typo-price,
+body.nazora-theme .pricing-amount,
+body.nazora-theme .nz-plan-price,
+body.nazora-theme .nz-pr-start strong,
+body.nazora-theme .nz-pr-amount strong,
+body.nazora-theme .nz-pr-addon-price,
+body.nazora-home .nz-hp-stat strong,
+body.nazora-page .nz-pr-start strong,
+body.nazora-page .nz-pr-amount strong,
+body.nazora-page .nz-pr-addon-price,
+body.nazora-theme [class*="price-value"],
+body.nazora-theme [class*="plan-price"] {
+  font-family: "Lexend", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+body.nazora-page .nz-pr-start span,
+body.nazora-page .nz-pr-start em,
+body.nazora-page .nz-pr-amount span,
+body.nazora-home .nz-hp-stat span {
+  font-family: "Lexend", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+body.nazora-theme .nz-hero-brand {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }

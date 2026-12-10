@@ -169,20 +169,20 @@ body.nazora-home [data-aos] {
 .nz-hero-brand {
   margin: 0 0 14px;
   color: #fff;
-  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .nz-hero h1 {
   margin: 0 0 18px;
   color: #fff;
-  font-size: clamp(2.05rem, 4.6vw, 3.35rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-  max-width: 15ch;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+  max-width: 18ch;
 }
 
 .nz-hero-lead,

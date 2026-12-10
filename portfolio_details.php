@@ -50,19 +50,6 @@ include 'header.php';
 ?>
 
 <main class="nz-page nz-case-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title"><?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li><a href="portfolio">Portfolio</a></li>
-          <li aria-current="page"><?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-pad">
     <div class="container">
       <div class="nz-case" data-nz-animate="fade-up">
@@ -80,7 +67,7 @@ include 'header.php';
 
           <div class="nz-case-copy">
             <p class="nz-p-eyebrow"><?php echo htmlspecialchars($kindLabel, ENT_QUOTES, 'UTF-8'); ?></p>
-            <h2 class="nz-p-title"><?php echo htmlspecialchars($isSample ? 'About this sample case study' : 'Project overview', ENT_QUOTES, 'UTF-8'); ?></h2>
+            <h1 class="nz-p-title"><?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
             <?php if ($isSample) : ?>
               <p class="nz-case-note"><strong>Sample project:</strong> this is a demonstration case study, not work for a named client. It shows how we would scope and build a similar <?php echo htmlspecialchars(strtolower(portfolio_kind_label(['category' => $project['category']])), ENT_QUOTES, 'UTF-8'); ?>.</p>
             <?php endif; ?>

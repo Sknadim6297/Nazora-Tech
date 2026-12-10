@@ -11,24 +11,12 @@ $applyMail = 'mailto:' . rawurlencode(site_contact_email()) . '?subject=' . rawu
 ?>
 
 <main class="nz-page nz-careers-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Careers at Nazora Tech</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li aria-current="page">Careers</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-hero nz-p-pad-sm">
     <div class="container">
       <div class="nz-p-hero-grid">
         <div data-nz-animate="fade-up">
           <p class="nz-p-eyebrow">We're hiring</p>
-          <h2 class="nz-p-title">Build with a Kolkata product team</h2>
+          <h1 class="nz-p-title">Careers at Nazora Tech</h1>
           <p class="nz-p-lead">Join a studio shipping websites, apps, software, and AI automation for real businesses. We value clear communication, craft, and ownership.</p>
           <div class="nz-p-actions">
             <a class="nz-btn nz-btn-accent" href="#open-roles">View open roles</a>

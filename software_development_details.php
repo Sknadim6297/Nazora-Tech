@@ -20,25 +20,12 @@ $nzSvcSideCopy = 'Tell us the workflows you want to replace. Software ' . nz_pri
 ?>
 
 <main class="nz-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Custom Software Development in Kolkata</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li><a href="service">Service</a></li>
-          <li aria-current="page">Custom Software Development</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-pad">
     <div class="container nz-p-detail-grid">
       <div>
         <div class="nz-p-block" data-nz-animate="fade-up">
           <p class="nz-p-eyebrow">Software solutions</p>
-          <h2>Custom Software &amp; AI Automation Services for Kolkata &amp; Salt Lake Businesses</h2>
+          <h1>Custom Software Development in Kolkata</h1>
           <p>When off-the-shelf tools force messy workarounds or duplicate spreadsheets, custom software saves hours every week. <?php echo htmlspecialchars(site_company_name(), ENT_QUOTES, 'UTF-8'); ?> builds software for teams across Salt Lake, Sector V, New Town, Kestopur, and West Bengal.</p>
           <p>From billing and customer ledgers to role-based CRM portals and workflow automation, every module is scoped around how your business works. View <a href="pricing#software">software packages <?php echo htmlspecialchars(nz_pricing_from_text('software'), ENT_QUOTES, 'UTF-8'); ?></a>.</p>
           <div class="nz-p-actions">

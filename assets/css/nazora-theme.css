@@ -76,17 +76,17 @@ body.nazora-theme th {
   font-family: var(--nz-font);
 }
 
-/* Bold, tightly spaced headings (extra-bold on the main title) */
+/* Heading weight/tracking owned by nazora-typography.css (loaded last) */
 body.nazora-theme h2,
 body.nazora-theme h3 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 body.nazora-theme h1,
 body.nazora-theme .post__title {
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 /* ——— Preloader ——— */
@@ -639,29 +639,6 @@ body.nazora-theme .post__title {
   }
 }
 
-/* ——— Breadcrumbs (all inner pages) ——— */
-.nazora-theme .optech-breadcrumb {
-  background: linear-gradient(120deg, #07101c 0%, #0b1526 45%, #163056 100%) !important;
-  background-image: none !important;
-  background-color: #0b1526 !important;
-  padding-top: calc(var(--nz-header-h) + 36px) !important;
-  padding-bottom: 56px !important;
-  margin: 0;
-}
-
-.nazora-theme .optech-breadcrumb .post__title,
-.nazora-theme .optech-breadcrumb h1 {
-  color: #fff !important;
-}
-
-.nazora-theme .optech-breadcrumb .breadcrumbs a,
-.nazora-theme .optech-breadcrumb .breadcrumbs li {
-  color: rgba(255, 255, 255, 0.82) !important;
-}
-
-.nazora-theme .optech-breadcrumb .breadcrumbs a:hover {
-  color: #fff !important;
-}
 
 /* ——— Buttons & accents sitewide ——— */
 .nazora-theme .optech-default-btn {

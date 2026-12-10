@@ -21,21 +21,10 @@ include 'header.php';
 ?>
 
 <main class="nz-page nz-legal-page" id="nz-top">
-<div class="optech-breadcrumb nz-breadcrumb">
-  <div class="container">
-    <h1 class="post__title">Cancellation Policy</h1>
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ul>
-        <li><a href="./">Home</a></li>
-        <li aria-current="page">Cancellation Policy</li>
-      </ul>
-    </nav>
-  </div>
-</div>
-
 <div class="section optech-section-padding">
   <div class="container">
     <article class="optech-default-content nz-legal" data-nz-animate="fade-up">
+      <h1 class="nz-p-title">Cancellation Policy</h1>
       <p class="nz-legal-updated">Last updated: <?php echo legal_e(LEGAL_LAST_UPDATED); ?></p>
       <p class="nz-legal-lead">This Cancellation Policy explains how to cancel a project or service with <?php echo legal_e(site_company_name()); ?> and what happens next. It works together with the written quotation, proposal or agreement for your project.</p>
 

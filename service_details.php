@@ -20,25 +20,12 @@ $nzSvcSideCopy = 'Share your page list and goals for a clear scope. Website pack
 ?>
 
 <main class="nz-page" id="nz-top">
-  <div class="optech-breadcrumb nz-breadcrumb">
-    <div class="container">
-      <h1 class="post__title">Website Design and Development in Kolkata</h1>
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li><a href="service">Service</a></li>
-          <li aria-current="page">Website Design and Development</li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
   <section class="nz-p-pad">
     <div class="container nz-p-detail-grid">
       <div>
         <div class="nz-p-block" data-nz-animate="fade-up">
           <p class="nz-p-eyebrow">Website development</p>
-          <h2>Website Development Company in Kolkata &amp; Affordable Developer in Kestopur</h2>
+          <h1>Website Design and Development in Kolkata</h1>
           <p>Your website is often the first place a customer checks before calling or requesting a quote. At <?php echo htmlspecialchars(site_company_name(), ENT_QUOTES, 'UTF-8'); ?> in Kestopur, Kolkata, we build business websites for startups, local service firms, and growing teams across Salt Lake, New Town, West Bengal, and India.</p>
           <p>Whether you need an affordable starter site or a multi-page corporate site with admin controls, we build fast pages structured for search engines and phone visitors. Compare <a href="pricing#website">website packages <?php echo htmlspecialchars(nz_pricing_from_text('website'), ENT_QUOTES, 'UTF-8'); ?></a>.</p>
           <div class="nz-p-actions">
