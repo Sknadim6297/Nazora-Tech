@@ -26,7 +26,7 @@ Google frequently autocorrects “Nazora Tech” / “Nazora Tech Kolkata” tow
 | Incorrect spelling `Nazara` | **Not present** in site source |
 | Social `sameAs` | No verified Facebook/Instagram/LinkedIn company URLs on site — **not invented** |
 | Sitemap | 22 absolute `https://nazora.tech/...` URLs |
-| Verified contacts | Phone `+91 9332016918`, WhatsApp `wa.me`, email `skonlineitsolution@gmail.com`, location Kestopur / Kolkata |
+| Verified contacts | Phone `+91 9332016918`, WhatsApp `wa.me`, email `info@nazora.tech`, location Kestopur / Kolkata |
 
 ## After (local)
 

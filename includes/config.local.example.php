@@ -6,20 +6,20 @@
  *   1. Preferred: save a copy one folder ABOVE public_html as `nazora-config.php`
  *      (for example: /home/<user>/domains/nazora.tech/nazora-config.php).
  *      Fallback: save as `storage/config.local.php` inside the project (blocked by .htaccess and .gitignore).
- *   2. Wait until info@nazora.tech is created, verified, and tested in Hostinger Email before switching
- *      SMTP_FROM_EMAIL / CONTACT_NOTIFY_EMAIL to info@nazora.tech.
+ *   2. Create and verify the info@nazora.tech mailbox in Hostinger Email, then fill SMTP_PASSWORD on the server.
  *   3. Fill in the real mailbox password only on the server, never in the repository.
  */
 
 return [
-   'SMTP_HOST' => 'smtp.hostinger.com',
+    'SITE_CONTACT_EMAIL' => 'info@nazora.tech',
+    'SMTP_HOST' => 'smtp.hostinger.com',
     'SMTP_PORT' => '465',
     'SMTP_ENCRYPTION' => 'ssl',
     'SMTP_USERNAME' => 'info@nazora.tech',
     'SMTP_PASSWORD' => 'REPLACE_WITH_MAILBOX_PASSWORD', // mailbox password, typed only on the server
     'SMTP_FROM_EMAIL' => 'info@nazora.tech',
     'SMTP_FROM_NAME' => 'Nazora Tech',
-    'CONTACT_NOTIFY_EMAIL' => 'skonlineitsolution@gmail.com',       // blank = uses skonlineitsolution@gmail.com until info@ works
+    'CONTACT_NOTIFY_EMAIL' => 'info@nazora.tech', // enquiry notifications land here
     'CONTACT_AUTOREPLY' => '1',
     // Backups (defaults to ../nazora-backups outside public_html on Hostinger, or storage/backups)
     'BACKUP_DIR' => '',

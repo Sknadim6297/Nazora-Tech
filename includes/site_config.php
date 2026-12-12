@@ -15,8 +15,8 @@ if (!defined('SITE_COMPANY_NAME')) {
     define('SITE_COMPANY_NAME', 'Nazora Tech');
     define('SITE_COMPANY_BLOG', 'Nazora Tech Blog');
     define('SITE_COMPANY_TEAM', 'Nazora Tech Team');
-    // Fallback contact inbox until info@nazora.tech is confirmed active in Hostinger Email.
-    define('SITE_CONTACT_EMAIL', 'skonlineitsolution@gmail.com');
+    // Public contact + enquiry notify inbox (override via SITE_CONTACT_EMAIL / CONTACT_NOTIFY_EMAIL in server config).
+    define('SITE_CONTACT_EMAIL', 'info@nazora.tech');
     define('SITE_WHATSAPP_MESSAGE', 'Hi Nazora Tech, I need a quote.');
     define('SITE_PHONE_E164', '+919332016918');
     define('SITE_PHONE_DISPLAY', '+91 9332016918');
